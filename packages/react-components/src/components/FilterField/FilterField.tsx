@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   Box,
   Stack,
@@ -12,11 +12,7 @@ import { CheckboxList } from '../CheckboxList';
 import { RangeSlider } from '../RangeSlider';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useFilters } from '../FilterContext/useFilters';
-import {
-  FilterComponent,
-  FilterOperator,
-  FilterValue,
-} from '../../types/filters.types';
+import { FilterComponent, FilterOperator } from '../../types/filters.types';
 import { hasValue } from '../../utils';
 
 export interface FilterFieldProps extends StackProps {
@@ -44,16 +40,7 @@ export const FilterField: React.FC<FilterFieldProps> = ({
   ...rest
 }) => {
   const { activeFilters, dispatch } = useFilters();
-  const [value, setValue] = useState<FilterValue<typeof filterComponent>>(
-    () => {
-      if (filterComponent === 'RangeSlider') {
-        return [filterProps.min, filterProps.max] as FilterValue<
-          typeof filterComponent
-        >;
-      }
-      return null as FilterValue<typeof filterComponent>;
-    }
-  );
+  const [sliderDraft, setSliderDraft] = useState<number[] | null>(null);
   const currentFilter = activeFilters.find((filter) => filter.field === field);
   const isActive = hasValue(currentFilter?.value);
 
@@ -63,28 +50,12 @@ export const FilterField: React.FC<FilterFieldProps> = ({
    * In the activeFilters variable, empty filters will always be marked as null.
    */
   const handleCancelFilter = useCallback(() => {
-    switch (filterComponent) {
-      case 'CheckboxList':
-        setValue(null);
-        break;
-      case 'RangeSlider':
-        setValue([filterProps.min, filterProps.max]);
-        break;
-      case 'DateRange':
-        setValue([filterProps?.min || null, filterProps?.max || null]);
-        break;
-      case 'TextField':
-        setValue(null);
-        break;
-      default:
-        throw new Error('Unknown filter type');
-    }
-
+    setSliderDraft(null);
     dispatch({
       type: 'SET_FILTER',
       payload: { field: field, value: null, operator },
     });
-  }, [field, operator, filterProps, filterComponent, dispatch]);
+  }, [field, operator, dispatch]);
 
   /**
    * Render filter component based on the `filterComponent` prop.
@@ -94,7 +65,9 @@ export const FilterField: React.FC<FilterFieldProps> = ({
       case 'CheckboxList': {
         return (
           <CheckboxList
-            values={value as string[] | number[] | null}
+            values={
+              (currentFilter?.value as string[] | number[] | null) ?? null
+            }
             options={filterProps.options}
             onChange={(values) =>
               dispatch({
@@ -119,11 +92,18 @@ export const FilterField: React.FC<FilterFieldProps> = ({
           if (values[0] === filterProps.min && values[1] === filterProps.max) {
             newValues = null;
           }
+          setSliderDraft(null);
           dispatch({
             type: 'SET_FILTER',
             payload: { field: field, value: newValues, operator },
           });
         };
+
+        const sliderValue =
+          sliderDraft ??
+          (isActive
+            ? (currentFilter?.value as number[])
+            : [filterProps.min, filterProps.max]);
 
         return (
           <RangeSlider
@@ -131,8 +111,8 @@ export const FilterField: React.FC<FilterFieldProps> = ({
             valueLabelDisplay="auto"
             min={filterProps.min}
             max={filterProps.max}
-            value={value}
-            onChange={(_e, v) => setValue(v as number[])}
+            value={sliderValue}
+            onChange={(_e, v) => setSliderDraft(v as number[])}
             onChangeCommitted={handleSliderChange}
             {...filterProps}
           />
@@ -199,7 +179,7 @@ export const FilterField: React.FC<FilterFieldProps> = ({
       case 'TextField': {
         return (
           <TextField
-            value={value || ''}
+            value={(currentFilter?.value as string) || ''}
             onChange={(e) =>
               dispatch({
                 type: 'SET_FILTER',
@@ -213,34 +193,6 @@ export const FilterField: React.FC<FilterFieldProps> = ({
       }
     }
   };
-
-  /**
-   * When activeFilters changes, make sure the value changes accordingly.
-   * This primarily happens when filters are reset from the top.
-   */
-  useEffect(() => {
-    if (isActive) {
-      setValue(currentFilter?.value || null);
-    } else if (filterComponent === 'RangeSlider') {
-      /** RangeSliders should be considered off if both values are min and max */
-      if (
-        value &&
-        (value[0] !== filterProps.min || value[1] !== filterProps.max)
-      ) {
-        handleCancelFilter();
-      }
-    } else if (hasValue(value)) {
-      handleCancelFilter();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    currentFilter?.value,
-    filterComponent,
-    filterProps?.max,
-    filterProps?.min,
-    handleCancelFilter,
-    isActive,
-  ]);
 
   return (
     <Stack
