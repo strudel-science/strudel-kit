@@ -10,8 +10,6 @@ import {
   RouterProvider,
 } from '@tanstack/react-router';
 import React from 'react';
-import { ApiModal } from './components/ApiModal';
-import { AppProvider } from './context/ContextProvider';
 import { routeTree } from './routeTree.gen';
 import { theme } from './theme';
 
@@ -46,10 +44,7 @@ const App: React.FC = () => {
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <ThemeProvider theme={theme}>
           <CssBaseline />
-          <AppProvider>
-            <RouterProvider router={router} context={{ queryClient }} />
-            <ApiModal />
-          </AppProvider>
+          <RouterProvider router={router} context={{ queryClient }} />
         </ThemeProvider>
       </LocalizationProvider>
     </QueryClientProvider>

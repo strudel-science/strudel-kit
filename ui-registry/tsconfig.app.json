@@ -28,5 +28,10 @@
     "noUncheckedSideEffectImports": true
   },
   "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx", "src/**/*.test.tsx", "src/stories/**/*"]
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/**/*.test.tsx",
+    "src/stories/**/*",
+    "src/blocks/**/pages/*.tsx"
+  ]
 }

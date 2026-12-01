@@ -342,6 +342,257 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "query-params-utils",
+      "type": "registry:lib",
+      "title": "Query Params Utilities",
+      "description": "Utility functions for building filter URL query parameters and fetching local CSV/TSV/JSON or remote API data.",
+      "dependencies": ["d3-fetch"],
+      "devDependencies": ["@types/d3-fetch"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/filter-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/query-params.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "filter-utils",
+      "type": "registry:lib",
+      "title": "Filter Utilities",
+      "description": "Client-side data filtering utilities for search text and STRUDEL FilterConfig definitions.",
+      "dependencies": ["dayjs"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/filter-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/filters.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "string-utils",
+      "type": "registry:lib",
+      "title": "String & Route Utilities",
+      "description": "String formatting and TanStack Router route classification utilities.",
+      "dependencies": ["@tanstack/react-router"],
+      "files": [
+        {
+          "path": "src/lib/string.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-list-query",
+      "type": "registry:hook",
+      "title": "useListQuery Hook",
+      "description": "TanStack Query hook for fetching paginated and filtered list data in client or server mode.",
+      "dependencies": ["@tanstack/react-query"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/filter-types.json",
+        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/hooks/useListQuery.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-detail-query",
+      "type": "registry:hook",
+      "title": "useDetailQuery Hook",
+      "description": "TanStack Query hook for fetching a single detail record by ID in client or server mode.",
+      "dependencies": ["@tanstack/react-query"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/hooks/useDetailQuery.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:component",
+      "title": "App Link",
+      "description": "In-app link component connecting TanStack Router links to MUI Link.",
+      "dependencies": [
+        "@mui/material",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "files": [
+        {
+          "path": "src/components/AppLink/AppLink.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/AppLink/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "MUI page header with breadcrumbs, title, description, and optional action slot.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/PageHeader/PageHeader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/PageHeader/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "top-bar",
+      "type": "registry:component",
+      "title": "Top Bar",
+      "description": "Application top navigation bar with project logo, title, and account button.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/image-wrapper.json",
+        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/TopBar/TopBar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/TopBar/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "Application footer with navigation links, project description, and logo.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/image-wrapper.json",
+        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Footer/Footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/Footer/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "type": "registry:component",
+      "title": "Layout",
+      "description": "Basic full-height page layout combining TopBar, main content area, and Footer.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/top-bar.json",
+        "https://strudel.science/strudel-kit/r/footer.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Layout/Layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/Layout/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "explore-data",
+      "type": "registry:block",
+      "title": "Explore Data Task Flow",
+      "description": "STRUDEL Explore Data Task Flow with filterable ScientificDataGrid, row preview panel, detail page, and sample exoplanets dataset.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/filter-context.json",
+        "https://strudel.science/strudel-kit/r/filter-types.json",
+        "https://strudel.science/strudel-kit/r/filter-utils.json",
+        "https://strudel.science/strudel-kit/r/filters-panel.json",
+        "https://strudel.science/strudel-kit/r/label-value-table.json",
+        "https://strudel.science/strudel-kit/r/page-header.json",
+        "https://strudel.science/strudel-kit/r/scientific-data-grid.json",
+        "https://strudel.science/strudel-kit/r/use-detail-query.json",
+        "https://strudel.science/strudel-kit/r/use-list-query.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/explore-data/pages/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/explore-data/index.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/$id.tsx",
+          "type": "registry:page",
+          "target": "src/pages/explore-data/$id.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/DataView.tsx",
+          "type": "registry:component",
+          "target": "src/pages/explore-data/-components/DataView.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/DataViewHeader.tsx",
+          "type": "registry:component",
+          "target": "src/pages/explore-data/-components/DataViewHeader.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/PreviewPanel.tsx",
+          "type": "registry:component",
+          "target": "src/pages/explore-data/-components/PreviewPanel.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/data/exoplanets.csv",
+          "type": "registry:file",
+          "target": "public/dummy-data/exoplanets.csv"
+        }
+      ]
     }
   ]
 }

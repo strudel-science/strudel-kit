@@ -34,13 +34,17 @@ Create a `components.json` file at the root of your project with the `@strudel` 
 {
   "$schema": "https://ui.shadcn.com/schema.json",
   "style": "default",
+  "rsc": false,
+  "tsx": true,
   "tailwind": {
+    "config": "",
     "css": "",
     "baseColor": "neutral",
     "cssVariables": false
   },
   "aliases": {
     "components": "@/components",
+    "hooks": "@/hooks",
     "utils": "@/lib/utils",
     "lib": "@/lib"
   },
@@ -129,14 +133,36 @@ function MyApp() {
 | :----------------- | :------------------------------------------------- |
 | `chemical-formula` | Render chemical formulas with formatted subscripts |
 
-### Utilities & Types
+### Utilities, Hooks & Types
 
-These are installed automatically when needed by a component, or can be added standalone:
+These are installed automatically when needed by a component or block, or can be added standalone:
 
-| Registry Item   | Installed File         | Description                                                                                               |
-| :-------------- | :--------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `strudel-utils` | `lib/strudel-utils.ts` | `VALID_ELEMENTS`, `ELEMENTS_REGEX`, `ELEMENTS_SPLIT_REGEX`, `hasValue`, `rangeHasValue`                   |
-| `filter-types`  | `lib/filters.types.ts` | `ParamType`, `FilterOperator`, `FilterComponent`, `FilterValue`, `DataFilter`, `FilterConfig`, `DataCard` |
+| Registry Item        | Installed File              | Description                                                                                               |
+| :------------------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `strudel-utils`      | `lib/strudel-utils.ts`      | `VALID_ELEMENTS`, `ELEMENTS_REGEX`, `ELEMENTS_SPLIT_REGEX`, `hasValue`, `rangeHasValue`                   |
+| `filter-types`       | `lib/filters.types.ts`      | `ParamType`, `FilterOperator`, `FilterComponent`, `FilterValue`, `DataFilter`, `FilterConfig`, `DataCard` |
+| `filter-utils`       | `lib/filters.utils.ts`      | `filterBySearchText`, `filterByDataFilters`, `filterData`                                                 |
+| `query-params-utils` | `lib/query-params.utils.ts` | `buildParamsString`, `createFilterParams`, `cleanUrl`, `cleanPath`, `fetchData`                           |
+| `string-utils`       | `lib/string.utils.ts`       | String formatting and TanStack Router route classification helpers                                        |
+| `use-list-query`     | `hooks/useListQuery.ts`     | TanStack Query hook for paginated, filtered list queries (client or server mode)                          |
+| `use-detail-query`   | `hooks/useDetailQuery.ts`   | TanStack Query hook for single-item detail queries (client or server mode)                                |
+
+### Task Flow Blocks
+
+Full-page Task Flow blocks designed for apps scaffolded with `templates/base-app`, using TanStack Router file-based routing (`src/pages/...`) and bundled sample datasets (`public/dummy-data/...`):
+
+```bash
+npx shadcn@latest add @strudel/explore-data
+```
+
+| Registry Item  | Description                                                                                             |
+| :------------- | :------------------------------------------------------------------------------------------------------ |
+| `explore-data` | Explore Data Task Flow with filterable `ScientificDataGrid`, preview panel, detail page, and sample CSV |
+| `app-link`     | TanStack Router link connected to MUI `Link`                                                            |
+| `page-header`  | MUI page header with breadcrumbs, title, description, and action slot                                   |
+| `top-bar`      | Top navigation bar with project logo and title                                                          |
+| `footer`       | Application footer with navigation links and logo                                                       |
+| `layout`       | Basic full-height layout combining `TopBar`, main content, and `Footer`                                 |
 
 ## Development & Building the Registry
 

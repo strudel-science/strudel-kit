@@ -19,7 +19,7 @@
     },
     {
       "path": "src/components/FilterContext/index.tsx",
-      "content": "export { FilterContext } from './FilterContext';\n",
+      "content": "export { FilterContext } from './FilterContext';\nexport { useFilters } from './useFilters';\n",
       "type": "registry:component"
     }
   ],
