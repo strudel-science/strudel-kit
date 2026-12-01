@@ -137,32 +137,44 @@ function MyApp() {
 
 These are installed automatically when needed by a component or block, or can be added standalone:
 
-| Registry Item        | Installed File              | Description                                                                                               |
-| :------------------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `strudel-utils`      | `lib/strudel-utils.ts`      | `VALID_ELEMENTS`, `ELEMENTS_REGEX`, `ELEMENTS_SPLIT_REGEX`, `hasValue`, `rangeHasValue`                   |
-| `filter-types`       | `lib/filters.types.ts`      | `ParamType`, `FilterOperator`, `FilterComponent`, `FilterValue`, `DataFilter`, `FilterConfig`, `DataCard` |
-| `filter-utils`       | `lib/filters.utils.ts`      | `filterBySearchText`, `filterByDataFilters`, `filterData`                                                 |
-| `query-params-utils` | `lib/query-params.utils.ts` | `buildParamsString`, `createFilterParams`, `cleanUrl`, `cleanPath`, `fetchData`                           |
-| `string-utils`       | `lib/string.utils.ts`       | String formatting and TanStack Router route classification helpers                                        |
-| `use-list-query`     | `hooks/useListQuery.ts`     | TanStack Query hook for paginated, filtered list queries (client or server mode)                          |
-| `use-detail-query`   | `hooks/useDetailQuery.ts`   | TanStack Query hook for single-item detail queries (client or server mode)                                |
+| Registry Item          | Installed File                | Description                                                                                               |
+| :--------------------- | :---------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `strudel-utils`        | `lib/strudel-utils.ts`        | `VALID_ELEMENTS`, `ELEMENTS_REGEX`, `ELEMENTS_SPLIT_REGEX`, `hasValue`, `rangeHasValue`                   |
+| `filter-types`         | `lib/filters.types.ts`        | `ParamType`, `FilterOperator`, `FilterComponent`, `FilterValue`, `DataFilter`, `FilterConfig`, `DataCard` |
+| `filter-utils`         | `lib/filters.utils.ts`        | `filterBySearchText`, `filterByDataFilters`, `filterData`                                                 |
+| `query-params-utils`   | `lib/query-params.utils.ts`   | `buildParamsString`, `createFilterParams`, `cleanUrl`, `cleanPath`, `fetchData`                           |
+| `string-utils`         | `lib/string.utils.ts`         | String formatting and TanStack Router route classification helpers                                        |
+| `use-list-query`       | `hooks/useListQuery.ts`       | TanStack Query hook for paginated, filtered list queries (client or server mode)                          |
+| `use-detail-query`     | `hooks/useDetailQuery.ts`     | TanStack Query hook for single-item detail queries (client or server mode)                                |
+| `use-data-from-source` | `hooks/useDataFromSource.tsx` | React hook for fetching local CSV, TSV, or JSON data or external REST API JSON                            |
 
 ### Task Flow Blocks
 
 Full-page Task Flow blocks designed for apps scaffolded with `templates/base-app`, using TanStack Router file-based routing (`src/pages/...`) and bundled sample datasets (`public/dummy-data/...`):
 
 ```bash
+npx shadcn@latest add @strudel/compare-data
+npx shadcn@latest add @strudel/contribute-data
 npx shadcn@latest add @strudel/explore-data
+npx shadcn@latest add @strudel/monitor-activities
+npx shadcn@latest add @strudel/run-computation
+npx shadcn@latest add @strudel/search-data-repositories
 ```
 
-| Registry Item  | Description                                                                                             |
-| :------------- | :------------------------------------------------------------------------------------------------------ |
-| `explore-data` | Explore Data Task Flow with filterable `ScientificDataGrid`, preview panel, detail page, and sample CSV |
-| `app-link`     | TanStack Router link connected to MUI `Link`                                                            |
-| `page-header`  | MUI page header with breadcrumbs, title, description, and action slot                                   |
-| `top-bar`      | Top navigation bar with project logo and title                                                          |
-| `footer`       | Application footer with navigation links and logo                                                       |
-| `layout`       | Basic full-height layout combining `TopBar`, main content, and `Footer`                                 |
+| Registry Item              | Description                                                                                               |
+| :------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `compare-data`             | Compare Data Task Flow with scenario table, side-by-side metric comparison view, and sample scenarios     |
+| `contribute-data`          | Contribute Data Task Flow with contributor portal, upload/metadata/validation workflow, and review page   |
+| `explore-data`             | Explore Data Task Flow with filterable `ScientificDataGrid`, preview panel, detail page, and sample CSV   |
+| `monitor-activities`       | Monitor Activities Task Flow with experiment list, calendar view, Plotly detail charts, and sample data   |
+| `run-computation`          | Run Computation Task Flow with scenario list, inputs, settings, running status, and Plotly results views  |
+| `search-data-repositories` | Search Data Repositories Task Flow with faceted filters, dataset cards, preview panel, and tabbed details |
+| `app-link`                 | TanStack Router link connected to MUI `Link`                                                              |
+| `page-header`              | MUI page header with breadcrumbs, title, description, and action slot                                     |
+| `tab-panel`                | Accessible MUI tab panel wrapper and `a11yProps` helper                                                   |
+| `top-bar`                  | Top navigation bar with project logo and title                                                            |
+| `footer`                   | Application footer with navigation links and logo                                                         |
+| `layout`                   | Basic full-height layout combining `TopBar`, main content, and `Footer`                                   |
 
 ## Development & Building the Registry
 

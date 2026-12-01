@@ -537,6 +537,181 @@
       ]
     },
     {
+      "name": "tab-panel",
+      "type": "registry:component",
+      "title": "Tab Panel",
+      "description": "Accessible MUI tab panel wrapper and a11yProps helper.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/TabPanel/TabPanel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/TabPanel/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-data-from-source",
+      "type": "registry:hook",
+      "title": "useDataFromSource Hook",
+      "description": "React hook for fetching local CSV, TSV, or JSON data or external REST API JSON.",
+      "dependencies": ["d3-fetch"],
+      "devDependencies": ["@types/d3-fetch"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/hooks/useDataFromSource.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "compare-data",
+      "type": "registry:block",
+      "title": "Compare Data Task Flow",
+      "description": "STRUDEL Compare Data Task Flow with scenario table, side-by-side metric comparison view, new scenario page, and sample scenarios dataset.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/page-header.json",
+        "https://strudel.science/strudel-kit/r/scientific-data-grid.json",
+        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/compare-data/pages/_layout.tsx",
+          "type": "registry:page",
+          "target": "src/pages/compare-data/_layout.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/_layout/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/compare-data/_layout/index.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/_layout/compare.tsx",
+          "type": "registry:page",
+          "target": "src/pages/compare-data/_layout/compare.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/_layout/new.tsx",
+          "type": "registry:page",
+          "target": "src/pages/compare-data/_layout/new.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "src/pages/compare-data/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "src/pages/compare-data/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/compare-data/data/scenarios.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/scenarios.json"
+        }
+      ]
+    },
+    {
+      "name": "contribute-data",
+      "type": "registry:block",
+      "title": "Contribute Data Task Flow",
+      "description": "STRUDEL Contribute Data Task Flow with registration, contributor portal, dataset upload/metadata/validation workflow, review page, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@mui/x-date-pickers",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "dayjs"
+      ],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/label-value-table.json",
+        "https://strudel.science/strudel-kit/r/linear-meter.json",
+        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/contribute-data/pages/_layout.tsx",
+          "type": "registry:page",
+          "target": "src/pages/contribute-data/_layout.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/_layout/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/contribute-data/_layout/index.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/_layout/portal.tsx",
+          "type": "registry:page",
+          "target": "src/pages/contribute-data/_layout/portal.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/_layout/new.tsx",
+          "type": "registry:page",
+          "target": "src/pages/contribute-data/_layout/new.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/_layout/review.tsx",
+          "type": "registry:page",
+          "target": "src/pages/contribute-data/_layout/review.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/DataFilesPanel.tsx",
+          "type": "registry:component",
+          "target": "src/pages/contribute-data/-components/DataFilesPanel.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/DatasetView.tsx",
+          "type": "registry:component",
+          "target": "src/pages/contribute-data/-components/DatasetView.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/MetadataPanel.tsx",
+          "type": "registry:component",
+          "target": "src/pages/contribute-data/-components/MetadataPanel.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/ValidationChecks.tsx",
+          "type": "registry:component",
+          "target": "src/pages/contribute-data/-components/ValidationChecks.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "src/pages/contribute-data/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "src/pages/contribute-data/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/contribute-data/data/contributor_datasets.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/contributor_datasets.json"
+        }
+      ]
+    },
+    {
       "name": "explore-data",
       "type": "registry:block",
       "title": "Explore Data Task Flow",
@@ -591,6 +766,212 @@
           "path": "src/blocks/explore-data/data/exoplanets.csv",
           "type": "registry:file",
           "target": "public/dummy-data/exoplanets.csv"
+        }
+      ]
+    },
+    {
+      "name": "monitor-activities",
+      "type": "registry:block",
+      "title": "Monitor Activities Task Flow",
+      "description": "STRUDEL Monitor Activities Task Flow with experiment activity list, calendar view, detail page with Plotly charts, and sample experiment datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "dayjs",
+        "plotly.js",
+        "react-plotly.js"
+      ],
+      "devDependencies": ["@types/react-plotly.js"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/label-value-table.json",
+        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/monitor-activities/pages/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/monitor-activities/index.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/pages/calendar.tsx",
+          "type": "registry:page",
+          "target": "src/pages/monitor-activities/calendar.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/pages/detail.tsx",
+          "type": "registry:page",
+          "target": "src/pages/monitor-activities/detail.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/data/experiments.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/experiments.json"
+        },
+        {
+          "path": "src/blocks/monitor-activities/data/experiment_detail.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/experiment_detail.json"
+        }
+      ]
+    },
+    {
+      "name": "run-computation",
+      "type": "registry:block",
+      "title": "Run Computation Task Flow",
+      "description": "STRUDEL Run Computation Task Flow with optimization scenario list, data inputs, settings, running status, Plotly results views, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "plotly.js",
+        "react-plotly.js"
+      ],
+      "devDependencies": ["@types/react-plotly.js"],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/run-computation/pages/_layout.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/index.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/$id/_layout.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/$id/_layout.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/data-inputs.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/$id/_layout/data-inputs.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/settings.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/$id/_layout/settings.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/running.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/$id/_layout/running.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/results.tsx",
+          "type": "registry:page",
+          "target": "src/pages/run-computation/_layout/$id/_layout/results.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",
+          "type": "registry:component",
+          "target": "src/pages/run-computation/-components/NewScenarioModal.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "src/pages/run-computation/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "src/pages/run-computation/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/run-computation/data/list.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/list.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/inputs.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/inputs.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_table.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/results_table.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_line_chart.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/results_line_chart.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_bar_chart.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/results_bar_chart.json"
+        }
+      ]
+    },
+    {
+      "name": "search-data-repositories",
+      "type": "registry:block",
+      "title": "Search Data Repositories Task Flow",
+      "description": "STRUDEL Search Data Repositories Task Flow with faceted filters, paginated dataset cards, preview panel, tabbed detail view, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "https://strudel.science/strudel-kit/r/app-link.json",
+        "https://strudel.science/strudel-kit/r/filter-context.json",
+        "https://strudel.science/strudel-kit/r/filter-types.json",
+        "https://strudel.science/strudel-kit/r/filter-utils.json",
+        "https://strudel.science/strudel-kit/r/filters-panel.json",
+        "https://strudel.science/strudel-kit/r/label-value-table.json",
+        "https://strudel.science/strudel-kit/r/page-header.json",
+        "https://strudel.science/strudel-kit/r/tab-panel.json",
+        "https://strudel.science/strudel-kit/r/use-detail-query.json",
+        "https://strudel.science/strudel-kit/r/use-list-query.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/search-data-repositories/pages/index.tsx",
+          "type": "registry:page",
+          "target": "src/pages/search-data-repositories/index.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/$id.tsx",
+          "type": "registry:page",
+          "target": "src/pages/search-data-repositories/$id.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/DataListCard.tsx",
+          "type": "registry:component",
+          "target": "src/pages/search-data-repositories/-components/DataListCard.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/DataListPanel.tsx",
+          "type": "registry:component",
+          "target": "src/pages/search-data-repositories/-components/DataListPanel.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/PreviewPanel.tsx",
+          "type": "registry:component",
+          "target": "src/pages/search-data-repositories/-components/PreviewPanel.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/data/datasets.json",
+          "type": "registry:file",
+          "target": "public/dummy-data/datasets.json"
         }
       ]
     }

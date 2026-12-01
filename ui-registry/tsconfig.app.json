@@ -32,6 +32,7 @@
     "src/**/*.stories.tsx",
     "src/**/*.test.tsx",
     "src/stories/**/*",
-    "src/blocks/**/pages/*.tsx"
+    "src/blocks/**/pages/*.tsx",
+    "src/blocks/**/pages/_layout/**/*.tsx"
   ]
 }
