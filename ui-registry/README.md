@@ -68,7 +68,7 @@ npx shadcn@latest add @strudel/filters-panel
 
 ### Using a Direct URL
 
-You can also install any component directly by URL without configuring `registries` in `components.json`:
+With `@strudel` configured in `components.json`, you can also install a component by direct URL (items with internal STRUDEL dependencies resolve them via the `@strudel` namespace):
 
 ```bash
 npx shadcn@latest add https://strudel.science/strudel-kit/r/chemical-formula.json

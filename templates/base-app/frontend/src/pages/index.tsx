@@ -27,7 +27,7 @@ export const Route = createFileRoute('/')({
  */
 function Index() {
   const topLevelRoutes = getTopLevelRoutes(Object.values(router.routesById));
-  const taskflowRoutes = getTaskFlowRoutes(Object.values(router.routesById));
+  const taskFlowRoutes = getTaskFlowRoutes(Object.values(router.routesById));
 
   const PaperWithHover: React.FC<PropsWithChildren> = ({ children }) => (
     <Paper
@@ -120,9 +120,9 @@ function Index() {
           </Box>
           <Divider />
           <Box>
-            {taskflowRoutes.length > 0 && (
+            {taskFlowRoutes.length > 0 && (
               <Grid container spacing={1}>
-                {taskflowRoutes.map((route) => (
+                {taskFlowRoutes.map((route) => (
                   <Grid key={route.id} size={{ sm: 6 }}>
                     <AppLink to={route.fullPath}>
                       <PaperWithHover>
@@ -147,7 +147,7 @@ function Index() {
                 ))}
               </Grid>
             )}
-            {taskflowRoutes.length === 0 && (
+            {taskFlowRoutes.length === 0 && (
               <Typography>No Task Flows configured in your app.</Typography>
             )}
           </Box>

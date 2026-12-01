@@ -85,7 +85,7 @@
       "description": "Render chemical formulas with properly formatted subscripts using MUI Typography.",
       "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/strudel-utils.json"
+        "@strudel/strudel-utils"
       ],
       "files": [
         {
@@ -104,7 +104,7 @@
       "title": "Filter Context",
       "description": "React context provider and useFilters hook for managing active filter state.",
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-types.json"
+        "@strudel/filter-types"
       ],
       "files": [
         {
@@ -152,11 +152,11 @@
         "dayjs"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/checkbox-list.json",
-        "https://strudel.science/strudel-kit/r/range-slider.json",
-        "https://strudel.science/strudel-kit/r/filter-context.json",
-        "https://strudel.science/strudel-kit/r/filter-types.json",
-        "https://strudel.science/strudel-kit/r/strudel-utils.json"
+        "@strudel/checkbox-list",
+        "@strudel/range-slider",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/strudel-utils"
       ],
       "files": [
         {
@@ -181,9 +181,9 @@
         "@emotion/styled"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-context.json",
-        "https://strudel.science/strudel-kit/r/filter-field.json",
-        "https://strudel.science/strudel-kit/r/strudel-utils.json"
+        "@strudel/filter-context",
+        "@strudel/filter-field",
+        "@strudel/strudel-utils"
       ],
       "files": [
         {
@@ -208,8 +208,8 @@
         "@emotion/styled"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-context.json",
-        "https://strudel.science/strudel-kit/r/strudel-utils.json"
+        "@strudel/filter-context",
+        "@strudel/strudel-utils"
       ],
       "files": [
         {
@@ -228,9 +228,9 @@
       "title": "Filters Panel",
       "description": "Config-driven filter panel that renders Filters and FilterField components from FilterConfig definitions.",
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filters.json",
-        "https://strudel.science/strudel-kit/r/filter-field.json",
-        "https://strudel.science/strudel-kit/r/filter-types.json"
+        "@strudel/filters",
+        "@strudel/filter-field",
+        "@strudel/filter-types"
       ],
       "files": [
         {
@@ -327,10 +327,10 @@
         "@emotion/styled"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/array-with-popover.json",
-        "https://strudel.science/strudel-kit/r/cell-with-popover.json",
-        "https://strudel.science/strudel-kit/r/chemical-formula.json",
-        "https://strudel.science/strudel-kit/r/strudel-utils.json"
+        "@strudel/array-with-popover",
+        "@strudel/cell-with-popover",
+        "@strudel/chemical-formula",
+        "@strudel/strudel-utils"
       ],
       "files": [
         {
@@ -351,7 +351,7 @@
       "dependencies": ["d3-fetch"],
       "devDependencies": ["@types/d3-fetch"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-types.json"
+        "@strudel/filter-types"
       ],
       "files": [
         {
@@ -367,7 +367,7 @@
       "description": "Client-side data filtering utilities for search text and STRUDEL FilterConfig definitions.",
       "dependencies": ["dayjs"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-types.json"
+        "@strudel/filter-types"
       ],
       "files": [
         {
@@ -396,8 +396,8 @@
       "description": "TanStack Query hook for fetching paginated and filtered list data in client or server mode.",
       "dependencies": ["@tanstack/react-query"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/filter-types.json",
-        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+        "@strudel/filter-types",
+        "@strudel/query-params-utils"
       ],
       "files": [
         {
@@ -413,7 +413,7 @@
       "description": "TanStack Query hook for fetching a single detail record by ID in client or server mode.",
       "dependencies": ["@tanstack/react-query"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+        "@strudel/query-params-utils"
       ],
       "files": [
         {
@@ -478,9 +478,9 @@
         "@emotion/styled"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/image-wrapper.json",
-        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+        "@strudel/app-link",
+        "@strudel/image-wrapper",
+        "@strudel/query-params-utils"
       ],
       "files": [
         {
@@ -500,9 +500,9 @@
       "description": "Application footer with navigation links, project description, and logo.",
       "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/image-wrapper.json",
-        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+        "@strudel/app-link",
+        "@strudel/image-wrapper",
+        "@strudel/query-params-utils"
       ],
       "files": [
         {
@@ -522,8 +522,8 @@
       "description": "Basic full-height page layout combining TopBar, main content area, and Footer.",
       "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/top-bar.json",
-        "https://strudel.science/strudel-kit/r/footer.json"
+        "@strudel/top-bar",
+        "@strudel/footer"
       ],
       "files": [
         {
@@ -561,7 +561,7 @@
       "dependencies": ["d3-fetch"],
       "devDependencies": ["@types/d3-fetch"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/query-params-utils.json"
+        "@strudel/query-params-utils"
       ],
       "files": [
         {
@@ -584,46 +584,46 @@
         "@tanstack/react-router"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/page-header.json",
-        "https://strudel.science/strudel-kit/r/scientific-data-grid.json",
-        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+        "@strudel/app-link",
+        "@strudel/page-header",
+        "@strudel/scientific-data-grid",
+        "@strudel/use-data-from-source"
       ],
       "files": [
         {
           "path": "src/blocks/compare-data/pages/_layout.tsx",
           "type": "registry:page",
-          "target": "src/pages/compare-data/_layout.tsx"
+          "target": "~/src/pages/compare-data/_layout.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/_layout/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/compare-data/_layout/index.tsx"
+          "target": "~/src/pages/compare-data/_layout/index.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/_layout/compare.tsx",
           "type": "registry:page",
-          "target": "src/pages/compare-data/_layout/compare.tsx"
+          "target": "~/src/pages/compare-data/_layout/compare.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/_layout/new.tsx",
           "type": "registry:page",
-          "target": "src/pages/compare-data/_layout/new.tsx"
+          "target": "~/src/pages/compare-data/_layout/new.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/-context/ContextProvider.tsx",
           "type": "registry:component",
-          "target": "src/pages/compare-data/-context/ContextProvider.tsx"
+          "target": "~/src/pages/compare-data/-context/ContextProvider.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/-context/actions.ts",
           "type": "registry:file",
-          "target": "src/pages/compare-data/-context/actions.ts"
+          "target": "~/src/pages/compare-data/-context/actions.ts"
         },
         {
           "path": "src/blocks/compare-data/data/scenarios.json",
           "type": "registry:file",
-          "target": "public/dummy-data/scenarios.json"
+          "target": "~/public/dummy-data/scenarios.json"
         }
       ]
     },
@@ -643,71 +643,71 @@
         "dayjs"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/label-value-table.json",
-        "https://strudel.science/strudel-kit/r/linear-meter.json",
-        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+        "@strudel/app-link",
+        "@strudel/label-value-table",
+        "@strudel/linear-meter",
+        "@strudel/use-data-from-source"
       ],
       "files": [
         {
           "path": "src/blocks/contribute-data/pages/_layout.tsx",
           "type": "registry:page",
-          "target": "src/pages/contribute-data/_layout.tsx"
+          "target": "~/src/pages/contribute-data/_layout.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/_layout/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/contribute-data/_layout/index.tsx"
+          "target": "~/src/pages/contribute-data/_layout/index.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/_layout/portal.tsx",
           "type": "registry:page",
-          "target": "src/pages/contribute-data/_layout/portal.tsx"
+          "target": "~/src/pages/contribute-data/_layout/portal.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/_layout/new.tsx",
           "type": "registry:page",
-          "target": "src/pages/contribute-data/_layout/new.tsx"
+          "target": "~/src/pages/contribute-data/_layout/new.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/_layout/review.tsx",
           "type": "registry:page",
-          "target": "src/pages/contribute-data/_layout/review.tsx"
+          "target": "~/src/pages/contribute-data/_layout/review.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-components/DataFilesPanel.tsx",
           "type": "registry:component",
-          "target": "src/pages/contribute-data/-components/DataFilesPanel.tsx"
+          "target": "~/src/pages/contribute-data/-components/DataFilesPanel.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-components/DatasetView.tsx",
           "type": "registry:component",
-          "target": "src/pages/contribute-data/-components/DatasetView.tsx"
+          "target": "~/src/pages/contribute-data/-components/DatasetView.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-components/MetadataPanel.tsx",
           "type": "registry:component",
-          "target": "src/pages/contribute-data/-components/MetadataPanel.tsx"
+          "target": "~/src/pages/contribute-data/-components/MetadataPanel.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-components/ValidationChecks.tsx",
           "type": "registry:component",
-          "target": "src/pages/contribute-data/-components/ValidationChecks.tsx"
+          "target": "~/src/pages/contribute-data/-components/ValidationChecks.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-context/ContextProvider.tsx",
           "type": "registry:component",
-          "target": "src/pages/contribute-data/-context/ContextProvider.tsx"
+          "target": "~/src/pages/contribute-data/-context/ContextProvider.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-context/actions.ts",
           "type": "registry:file",
-          "target": "src/pages/contribute-data/-context/actions.ts"
+          "target": "~/src/pages/contribute-data/-context/actions.ts"
         },
         {
           "path": "src/blocks/contribute-data/data/contributor_datasets.json",
           "type": "registry:file",
-          "target": "public/dummy-data/contributor_datasets.json"
+          "target": "~/public/dummy-data/contributor_datasets.json"
         }
       ]
     },
@@ -725,47 +725,47 @@
         "@tanstack/react-router"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/filter-context.json",
-        "https://strudel.science/strudel-kit/r/filter-types.json",
-        "https://strudel.science/strudel-kit/r/filter-utils.json",
-        "https://strudel.science/strudel-kit/r/filters-panel.json",
-        "https://strudel.science/strudel-kit/r/label-value-table.json",
-        "https://strudel.science/strudel-kit/r/page-header.json",
-        "https://strudel.science/strudel-kit/r/scientific-data-grid.json",
-        "https://strudel.science/strudel-kit/r/use-detail-query.json",
-        "https://strudel.science/strudel-kit/r/use-list-query.json"
+        "@strudel/app-link",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/filter-utils",
+        "@strudel/filters-panel",
+        "@strudel/label-value-table",
+        "@strudel/page-header",
+        "@strudel/scientific-data-grid",
+        "@strudel/use-detail-query",
+        "@strudel/use-list-query"
       ],
       "files": [
         {
           "path": "src/blocks/explore-data/pages/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/explore-data/index.tsx"
+          "target": "~/src/pages/explore-data/index.tsx"
         },
         {
           "path": "src/blocks/explore-data/pages/$id.tsx",
           "type": "registry:page",
-          "target": "src/pages/explore-data/$id.tsx"
+          "target": "~/src/pages/explore-data/$id.tsx"
         },
         {
           "path": "src/blocks/explore-data/pages/-components/DataView.tsx",
           "type": "registry:component",
-          "target": "src/pages/explore-data/-components/DataView.tsx"
+          "target": "~/src/pages/explore-data/-components/DataView.tsx"
         },
         {
           "path": "src/blocks/explore-data/pages/-components/DataViewHeader.tsx",
           "type": "registry:component",
-          "target": "src/pages/explore-data/-components/DataViewHeader.tsx"
+          "target": "~/src/pages/explore-data/-components/DataViewHeader.tsx"
         },
         {
           "path": "src/blocks/explore-data/pages/-components/PreviewPanel.tsx",
           "type": "registry:component",
-          "target": "src/pages/explore-data/-components/PreviewPanel.tsx"
+          "target": "~/src/pages/explore-data/-components/PreviewPanel.tsx"
         },
         {
           "path": "src/blocks/explore-data/data/exoplanets.csv",
           "type": "registry:file",
-          "target": "public/dummy-data/exoplanets.csv"
+          "target": "~/public/dummy-data/exoplanets.csv"
         }
       ]
     },
@@ -787,35 +787,35 @@
       ],
       "devDependencies": ["@types/react-plotly.js"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/label-value-table.json",
-        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+        "@strudel/app-link",
+        "@strudel/label-value-table",
+        "@strudel/use-data-from-source"
       ],
       "files": [
         {
           "path": "src/blocks/monitor-activities/pages/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/monitor-activities/index.tsx"
+          "target": "~/src/pages/monitor-activities/index.tsx"
         },
         {
           "path": "src/blocks/monitor-activities/pages/calendar.tsx",
           "type": "registry:page",
-          "target": "src/pages/monitor-activities/calendar.tsx"
+          "target": "~/src/pages/monitor-activities/calendar.tsx"
         },
         {
           "path": "src/blocks/monitor-activities/pages/detail.tsx",
           "type": "registry:page",
-          "target": "src/pages/monitor-activities/detail.tsx"
+          "target": "~/src/pages/monitor-activities/detail.tsx"
         },
         {
           "path": "src/blocks/monitor-activities/data/experiments.json",
           "type": "registry:file",
-          "target": "public/dummy-data/experiments.json"
+          "target": "~/public/dummy-data/experiments.json"
         },
         {
           "path": "src/blocks/monitor-activities/data/experiment_detail.json",
           "type": "registry:file",
-          "target": "public/dummy-data/experiment_detail.json"
+          "target": "~/public/dummy-data/experiment_detail.json"
         }
       ]
     },
@@ -836,84 +836,84 @@
       ],
       "devDependencies": ["@types/react-plotly.js"],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/use-data-from-source.json"
+        "@strudel/app-link",
+        "@strudel/use-data-from-source"
       ],
       "files": [
         {
           "path": "src/blocks/run-computation/pages/_layout.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout.tsx"
+          "target": "~/src/pages/run-computation/_layout.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/index.tsx"
+          "target": "~/src/pages/run-computation/_layout/index.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/$id/_layout.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/$id/_layout.tsx"
+          "target": "~/src/pages/run-computation/_layout/$id/_layout.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/$id/_layout/data-inputs.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/$id/_layout/data-inputs.tsx"
+          "target": "~/src/pages/run-computation/_layout/$id/_layout/data-inputs.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/$id/_layout/settings.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/$id/_layout/settings.tsx"
+          "target": "~/src/pages/run-computation/_layout/$id/_layout/settings.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/$id/_layout/running.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/$id/_layout/running.tsx"
+          "target": "~/src/pages/run-computation/_layout/$id/_layout/running.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/_layout/$id/_layout/results.tsx",
           "type": "registry:page",
-          "target": "src/pages/run-computation/_layout/$id/_layout/results.tsx"
+          "target": "~/src/pages/run-computation/_layout/$id/_layout/results.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",
           "type": "registry:component",
-          "target": "src/pages/run-computation/-components/NewScenarioModal.tsx"
+          "target": "~/src/pages/run-computation/-components/NewScenarioModal.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-context/ContextProvider.tsx",
           "type": "registry:component",
-          "target": "src/pages/run-computation/-context/ContextProvider.tsx"
+          "target": "~/src/pages/run-computation/-context/ContextProvider.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-context/actions.ts",
           "type": "registry:file",
-          "target": "src/pages/run-computation/-context/actions.ts"
+          "target": "~/src/pages/run-computation/-context/actions.ts"
         },
         {
           "path": "src/blocks/run-computation/data/list.json",
           "type": "registry:file",
-          "target": "public/dummy-data/list.json"
+          "target": "~/public/dummy-data/list.json"
         },
         {
           "path": "src/blocks/run-computation/data/inputs.json",
           "type": "registry:file",
-          "target": "public/dummy-data/inputs.json"
+          "target": "~/public/dummy-data/inputs.json"
         },
         {
           "path": "src/blocks/run-computation/data/results_table.json",
           "type": "registry:file",
-          "target": "public/dummy-data/results_table.json"
+          "target": "~/public/dummy-data/results_table.json"
         },
         {
           "path": "src/blocks/run-computation/data/results_line_chart.json",
           "type": "registry:file",
-          "target": "public/dummy-data/results_line_chart.json"
+          "target": "~/public/dummy-data/results_line_chart.json"
         },
         {
           "path": "src/blocks/run-computation/data/results_bar_chart.json",
           "type": "registry:file",
-          "target": "public/dummy-data/results_bar_chart.json"
+          "target": "~/public/dummy-data/results_bar_chart.json"
         }
       ]
     },
@@ -931,47 +931,47 @@
         "@tanstack/react-router"
       ],
       "registryDependencies": [
-        "https://strudel.science/strudel-kit/r/app-link.json",
-        "https://strudel.science/strudel-kit/r/filter-context.json",
-        "https://strudel.science/strudel-kit/r/filter-types.json",
-        "https://strudel.science/strudel-kit/r/filter-utils.json",
-        "https://strudel.science/strudel-kit/r/filters-panel.json",
-        "https://strudel.science/strudel-kit/r/label-value-table.json",
-        "https://strudel.science/strudel-kit/r/page-header.json",
-        "https://strudel.science/strudel-kit/r/tab-panel.json",
-        "https://strudel.science/strudel-kit/r/use-detail-query.json",
-        "https://strudel.science/strudel-kit/r/use-list-query.json"
+        "@strudel/app-link",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/filter-utils",
+        "@strudel/filters-panel",
+        "@strudel/label-value-table",
+        "@strudel/page-header",
+        "@strudel/tab-panel",
+        "@strudel/use-detail-query",
+        "@strudel/use-list-query"
       ],
       "files": [
         {
           "path": "src/blocks/search-data-repositories/pages/index.tsx",
           "type": "registry:page",
-          "target": "src/pages/search-data-repositories/index.tsx"
+          "target": "~/src/pages/search-data-repositories/index.tsx"
         },
         {
           "path": "src/blocks/search-data-repositories/pages/$id.tsx",
           "type": "registry:page",
-          "target": "src/pages/search-data-repositories/$id.tsx"
+          "target": "~/src/pages/search-data-repositories/$id.tsx"
         },
         {
           "path": "src/blocks/search-data-repositories/pages/-components/DataListCard.tsx",
           "type": "registry:component",
-          "target": "src/pages/search-data-repositories/-components/DataListCard.tsx"
+          "target": "~/src/pages/search-data-repositories/-components/DataListCard.tsx"
         },
         {
           "path": "src/blocks/search-data-repositories/pages/-components/DataListPanel.tsx",
           "type": "registry:component",
-          "target": "src/pages/search-data-repositories/-components/DataListPanel.tsx"
+          "target": "~/src/pages/search-data-repositories/-components/DataListPanel.tsx"
         },
         {
           "path": "src/blocks/search-data-repositories/pages/-components/PreviewPanel.tsx",
           "type": "registry:component",
-          "target": "src/pages/search-data-repositories/-components/PreviewPanel.tsx"
+          "target": "~/src/pages/search-data-repositories/-components/PreviewPanel.tsx"
         },
         {
           "path": "src/blocks/search-data-repositories/data/datasets.json",
           "type": "registry:file",
-          "target": "public/dummy-data/datasets.json"
+          "target": "~/public/dummy-data/datasets.json"
         }
       ]
     }
