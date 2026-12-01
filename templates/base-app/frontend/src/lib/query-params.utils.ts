@@ -1,5 +1,5 @@
-import { DataFilter, FilterConfig } from '../types/filters.types';
 import * as d3 from 'd3-fetch';
+import { DataFilter, FilterConfig } from '@/lib/filters.types';
 
 /**
  * Convert an array of values to a URL param by
@@ -12,9 +12,8 @@ const toParamArrayString = (
 ) => {
   if (Array.isArray(value)) {
     return `${field}=${value.join(separator)}`;
-  } else {
-    return '';
   }
+  return '';
 };
 
 /**
@@ -24,7 +23,7 @@ const toParamArrayString = (
 const toParamRepeated = (field: string, value: DataFilter['value']) => {
   let paramsString = '';
   if (Array.isArray(value)) {
-    const valuesLength = value?.length;
+    const valuesLength = value.length;
     value.forEach((optionValue, k) => {
       paramsString = paramsString.concat(`${field}=${optionValue}`);
       if (k < valuesLength - 1) {
@@ -40,7 +39,6 @@ const toParamRepeated = (field: string, value: DataFilter['value']) => {
  * one for the min value and one for the max value.
  */
 const toParamMinMax = (
-  field: string,
   value: DataFilter['value'],
   minParam?: string,
   maxParam?: string
@@ -49,9 +47,8 @@ const toParamMinMax = (
     const minParamString = `${minParam}=${value[0]}`;
     const maxParamString = `${maxParam}=${value[1]}`;
     return `${minParamString}&${maxParamString}`;
-  } else {
-    return '';
   }
+  return '';
 };
 
 /**
@@ -71,7 +68,7 @@ export const buildParamsString = (
           toParamArrayString(
             filter.field,
             filter.value,
-            filterConfig.paramTypeOptions.separator
+            filterConfig.paramTypeOptions?.separator
           )
         );
         break;
@@ -83,10 +80,9 @@ export const buildParamsString = (
       case 'minmax':
         paramsString = paramsString.concat(
           toParamMinMax(
-            filter.field,
             filter.value,
-            filterConfig.paramTypeOptions.minParam,
-            filterConfig.paramTypeOptions.maxParam
+            filterConfig.paramTypeOptions?.minParam,
+            filterConfig.paramTypeOptions?.maxParam
           )
         );
         break;
@@ -118,8 +114,8 @@ export const createFilterParams = (
       case 'minmax':
         if (
           Array.isArray(filter.value) &&
-          options.minParam &&
-          options.maxParam
+          options?.minParam &&
+          options?.maxParam
         ) {
           params.append(options.minParam, filter.value[0].toString());
           params.append(options.maxParam, filter.value[1].toString());
@@ -153,7 +149,9 @@ export const cleanPath = (url: string) => {
  * Fetch data from a local CSV, TSV, or JSON, or an external API
  * that returns JSON.
  */
-export const fetchData = async (dataSource: string) => {
+export const fetchData = async (
+  dataSource: string
+): Promise<Record<string, unknown>[]> => {
   // Get the base portion of the URL. Will be blank when running locally.
   const base = document.querySelector('base')?.getAttribute('href') ?? '';
   // Use the VITE_BASE_URL env variable to specify a path prefix that
@@ -166,14 +164,20 @@ export const fetchData = async (dataSource: string) => {
   const dataSourcePath = isExternal
     ? cleanUrl(dataSource)
     : cleanUrl(`${basename}/${dataSource}`);
-  let data: any = [];
+  let data: Record<string, unknown>[] = [];
   if (fileExtension === 'csv') {
-    data = await d3.csv(dataSourcePath);
+    data = (await d3.csv(dataSourcePath)) as unknown as Record<
+      string,
+      unknown
+    >[];
   } else if (fileExtension === 'tsv') {
-    data = await d3.tsv(dataSourcePath);
+    data = (await d3.tsv(dataSourcePath)) as unknown as Record<
+      string,
+      unknown
+    >[];
   } else if (fileExtension === 'json' || isExternal) {
     const response = await fetch(dataSourcePath);
-    data = await response.json();
+    data = (await response.json()) as Record<string, unknown>[];
   }
   return data;
 };

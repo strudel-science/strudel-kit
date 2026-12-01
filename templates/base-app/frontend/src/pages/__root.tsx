@@ -1,7 +1,7 @@
 import { Box, Stack } from '@mui/material';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { QueryClient } from '@tanstack/react-query';
-import { TopBar } from '../components/TopBar';
+import { TopBar } from '@/components/TopBar';
 
 interface RouterContext {
   queryClient: QueryClient;

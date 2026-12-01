@@ -22,13 +22,11 @@ export const getSubRoutes = (flatRoutes: AnyRoute[], subRouteName: string) => {
   return flatRoutes.filter((route: AnyRoute) => {
     const pathParts = route.fullPath.split('/').filter((d: string) => d);
     const lastCharacter = route.fullPath[route.fullPath.length - 1];
-    if (
+    return (
       pathParts.length === 2 &&
       pathParts[0] === subRouteName &&
       lastCharacter === '/'
-    ) {
-      return route;
-    }
+    );
   });
 };
 
@@ -36,14 +34,12 @@ export const getTaskFlowRoutes = (flatRoutes: AnyRoute[]) => {
   return flatRoutes.filter((route: AnyRoute) => {
     const pathParts = route.fullPath.split('/').filter((d: string) => d);
     const lastCharacter = route.fullPath[route.fullPath.length - 1];
-    if (
+    return (
       pathParts.length === 1 &&
       pathParts[0] !== 'playground' &&
       pathParts[0] !== undefined &&
       lastCharacter === '/'
-    ) {
-      return route;
-    }
+    );
   });
 };
 
@@ -51,12 +47,10 @@ export const getTopLevelRoutes = (flatRoutes: AnyRoute[]) => {
   return flatRoutes.filter((route: AnyRoute) => {
     const pathParts = route.fullPath.split('/').filter((d: string) => d);
     const lastCharacter = route.fullPath[route.fullPath.length - 1];
-    if (
+    return (
       pathParts.length === 1 &&
       (pathParts[0] === 'playground' || pathParts[0] === undefined) &&
       lastCharacter === '/'
-    ) {
-      return route;
-    }
+    );
   });
 };

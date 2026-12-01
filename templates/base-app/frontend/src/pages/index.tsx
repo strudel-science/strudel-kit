@@ -7,16 +7,16 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { ImageWrapper } from '@strudel-science/components';
 import { createFileRoute } from '@tanstack/react-router';
 import { PropsWithChildren } from 'react';
 import { router } from '../App';
-import { AppLink } from '../components/AppLink';
+import { AppLink } from '@/components/AppLink';
+import { ImageWrapper } from '@/components/ImageWrapper';
 import {
   getNameFromPath,
   getTopLevelRoutes,
   getTaskFlowRoutes,
-} from '../utils/string.utils';
+} from '@/lib/string.utils';
 
 export const Route = createFileRoute('/')({
   component: Index,

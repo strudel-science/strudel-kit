@@ -1,9 +1,9 @@
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { AppBar, IconButton, Stack, Toolbar, Typography } from '@mui/material';
 import React from 'react';
-import { cleanPath } from '../utils/queryParams.utils';
-import { AppLink } from './AppLink';
-import { ImageWrapper } from '@strudel-science/components';
+import { AppLink } from '@/components/AppLink';
+import { ImageWrapper } from '@/components/ImageWrapper';
+import { cleanPath } from '@/lib/query-params.utils';
 
 /**
  * Top navigation bar component
@@ -35,6 +35,7 @@ export const TopBar: React.FC = () => {
                 src={cleanPath(
                   `${import.meta.env.BASE_URL}/strudel-logo-icon.png`
                 )}
+                alt="STRUDEL logo"
               />
             </ImageWrapper>
           </AppLink>
