@@ -4,7 +4,7 @@ import {
   FormGroup,
   FormGroupProps,
 } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 export type CheckboxOptionValue = string | number;
 
@@ -31,35 +31,29 @@ export const CheckboxList: React.FC<CheckboxListProps> = ({
   sx,
   ...rest
 }) => {
-  const [checkValues, setCheckValues] = useState<CheckboxOptionValue[] | null>(
-    values
-  );
+  const [internalValues, setInternalValues] = useState<
+    CheckboxOptionValue[] | null
+  >(values);
+
+  const checkValues = onChange ? values : internalValues;
 
   const handleChange = (checked: boolean, value: CheckboxOption['value']) => {
+    let newValues: CheckboxOptionValue[] | null = checkValues;
     if (checkValues === null && checked) {
-      setCheckValues([value]);
+      newValues = [value];
     } else if (checkValues !== null && checked) {
-      setCheckValues([...checkValues, value]);
+      newValues = [...checkValues, value];
     } else if (checkValues !== null && !checked) {
-      const newValues = checkValues.filter((v) => v !== value);
-      if (newValues.length > 0) {
-        setCheckValues(newValues);
-      } else {
-        setCheckValues(null);
-      }
+      const filtered = checkValues.filter((v) => v !== value);
+      newValues = filtered.length > 0 ? filtered : null;
+    }
+
+    if (onChange) {
+      onChange(newValues);
+    } else {
+      setInternalValues(newValues);
     }
   };
-
-  useEffect(() => {
-    if (onChange && checkValues?.length !== values?.length) {
-      onChange(checkValues);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkValues]);
-
-  useEffect(() => {
-    setCheckValues(values);
-  }, [values]);
 
   return (
     <FormGroup
