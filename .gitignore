@@ -61,3 +61,5 @@ _*.config.ts
 .venv
 
 *.db
+
+public/r
