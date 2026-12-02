@@ -974,6 +974,84 @@
           "target": "~/public/dummy-data/datasets.json"
         }
       ]
+    },
+    {
+      "name": "all-components",
+      "type": "registry:item",
+      "title": "All Components",
+      "description": "Installs all components from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/array-with-popover",
+        "@strudel/cell-with-popover",
+        "@strudel/checkbox-list",
+        "@strudel/chemical-formula",
+        "@strudel/filter-context",
+        "@strudel/range-slider",
+        "@strudel/filter-field",
+        "@strudel/filter-group",
+        "@strudel/filters",
+        "@strudel/filters-panel",
+        "@strudel/image-wrapper",
+        "@strudel/label-value-table",
+        "@strudel/linear-meter",
+        "@strudel/link-card",
+        "@strudel/scientific-data-grid",
+        "@strudel/app-link",
+        "@strudel/page-header",
+        "@strudel/top-bar",
+        "@strudel/footer",
+        "@strudel/layout",
+        "@strudel/tab-panel"
+      ]
+    },
+    {
+      "name": "all-lib",
+      "type": "registry:item",
+      "title": "All Library Utilities",
+      "description": "Installs all library utilities and types from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/strudel-utils",
+        "@strudel/filter-types",
+        "@strudel/query-params-utils",
+        "@strudel/filter-utils",
+        "@strudel/string-utils"
+      ]
+    },
+    {
+      "name": "all-hooks",
+      "type": "registry:item",
+      "title": "All Hooks",
+      "description": "Installs all React hooks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/use-list-query",
+        "@strudel/use-detail-query",
+        "@strudel/use-data-from-source"
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "All Components, Utilities & Hooks",
+      "description": "Installs all components, library utilities, and hooks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/all-components",
+        "@strudel/all-lib",
+        "@strudel/all-hooks"
+      ]
+    },
+    {
+      "name": "all-blocks",
+      "type": "registry:item",
+      "title": "All Task Flow Blocks",
+      "description": "Installs all Task Flow blocks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/compare-data",
+        "@strudel/contribute-data",
+        "@strudel/explore-data",
+        "@strudel/monitor-activities",
+        "@strudel/run-computation",
+        "@strudel/search-data-repositories"
+      ]
     }
   ]
 }
