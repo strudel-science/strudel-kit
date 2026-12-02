@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, BoxProps } from '@mui/material';
 import React from 'react';
-import './ImageWrapper.css';
+import '@/components/ImageWrapper/ImageWrapper.css';
 
 interface ImageWrapperProps extends BoxProps {
   height?: string | number;

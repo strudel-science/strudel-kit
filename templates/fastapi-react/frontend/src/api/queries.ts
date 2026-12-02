@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
-import { client } from './client';
-import { User } from './types';
+import { client } from '@/api/client';
+import { User } from '@/api/types';
 
 export const getUsersOptions = () =>
   queryOptions({

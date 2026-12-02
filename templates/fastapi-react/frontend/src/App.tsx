@@ -10,8 +10,8 @@ import {
   RouterProvider,
 } from '@tanstack/react-router';
 import React from 'react';
-import { routeTree } from './routeTree.gen';
-import { theme } from './theme';
+import { routeTree } from '@/routeTree.gen';
+import { theme } from '@/theme';
 
 const hashHistory = createHashHistory();
 const queryClient = new QueryClient();
