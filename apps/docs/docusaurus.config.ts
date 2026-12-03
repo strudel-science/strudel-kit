@@ -91,12 +91,16 @@ const config: Config = {
           title: "Docs",
           items: [
             {
-              label: "Getting Started",
+              label: "Overview",
               to: "/",
             },
             {
-              label: "Guides",
-              to: "/guides/combine-sections",
+              label: "Installation",
+              to: "/installation",
+            },
+            {
+              label: "Templates",
+              to: "/templates/overview",
             },
             {
               label: "Task Flows",
@@ -105,10 +109,6 @@ const config: Config = {
             {
               label: "Components",
               to: "/components/overview",
-            },
-            {
-              label: "CLI",
-              to: "/cli/reference",
             },
           ],
         },
