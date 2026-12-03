@@ -1,6 +1,31 @@
+import path from "path";
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+
+function registryAliasPlugin() {
+  const registrySrc = path.resolve(__dirname, "../registry/src");
+  const docsNodeModules = path.resolve(__dirname, "node_modules");
+
+  return {
+    name: "registry-alias-plugin",
+    configureWebpack() {
+      return {
+        resolve: {
+          alias: {
+            "@registry": registrySrc,
+            "@": registrySrc,
+            react: path.resolve(docsNodeModules, "react"),
+            "react-dom": path.resolve(docsNodeModules, "react-dom"),
+            "@mui/material": path.resolve(docsNodeModules, "@mui/material"),
+            "@emotion/react": path.resolve(docsNodeModules, "@emotion/react"),
+            "@emotion/styled": path.resolve(docsNodeModules, "@emotion/styled"),
+          },
+        },
+      };
+    },
+  };
+}
 
 const options: any = {
   // pass in a single string or an array of strings
@@ -170,7 +195,10 @@ const config: Config = {
     "@saucelabs/theme-github-codeblock",
     "@docusaurus/theme-live-codeblock",
   ],
-  plugins: [["docusaurus-plugin-react-docgen-typescript", options]],
+  plugins: [
+    ["docusaurus-plugin-react-docgen-typescript", options],
+    registryAliasPlugin,
+  ],
 };
 
 export default config;

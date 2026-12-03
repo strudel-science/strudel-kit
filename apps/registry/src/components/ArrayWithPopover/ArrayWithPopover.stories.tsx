@@ -1,10 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrayWithPopover } from './ArrayWithPopover';
-import { Box, BoxProps } from '@mui/material';
-
-// Named wrapper component for better code display in Storybook
-const BoxWrapper = (props: BoxProps) => <Box {...props} />;
-BoxWrapper.displayName = 'Box';
+import ArrayWithPopoverBasic from './examples/ArrayWithPopoverBasic';
+import ArrayWithPopoverBasicSource from './examples/ArrayWithPopoverBasic.tsx?raw';
 
 const meta = {
   title: 'Components/ArrayWithPopover',
@@ -18,13 +15,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    values: ['option1', 'option2', 'option3', 'option4', 'option5', 'option6'],
+export const Basic: Story = {
+  render: () => <ArrayWithPopoverBasic />,
+  args: { values: []},
+  parameters: {
+    docs: {
+      source: {
+        code: ArrayWithPopoverBasicSource,
+      },
+    },
   },
-  render: (args) => (
-    <BoxWrapper sx={{ width: 250, overflow: 'hidden' }}>
-      <ArrayWithPopover {...args} />
-    </BoxWrapper>
-  ),
 };

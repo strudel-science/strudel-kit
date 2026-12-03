@@ -139,7 +139,7 @@ const filterConfigsWithDateRange: FilterConfig[] = [
   },
 ];
 
-export const Default: Story = {
+export const Basic: Story = {
   args: {
     filterConfigs: filterConfigs,
   },

@@ -86,7 +86,7 @@ const columnsWithArray = [
   { field: 'value', headerName: 'Value', width: 100, hasPopover: true },
 ];
 
-export const Default: Story = {
+export const Basic: Story = {
   args: {
     rows: rows,
     columns: columns,
