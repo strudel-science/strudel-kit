@@ -101,3 +101,7 @@ html[data-theme='dark'] .footer--dark {
 [class*='docs-doc-id-task-flows/'] .container .row .col {
   max-width: 100% !important;
 }
+
+.theme-code-block {
+  font-size: 0.85rem;
+}

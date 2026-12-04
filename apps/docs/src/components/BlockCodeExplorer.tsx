@@ -50,7 +50,7 @@ interface TreeNode {
   file?: NormalizedFile;
 }
 
-const HEADER_HEIGHT = 36;
+const HEADER_HEIGHT = 40;
 
 function normalizePath(file: RegistryBlockFile): string {
   const raw = file.target || file.path;
@@ -204,7 +204,7 @@ function TreeBranch({
                   primaryTypographyProps={{
                     variant: "body2",
                     noWrap: true,
-                    sx: { fontSize: "0.82rem", fontFamily: "var(--ifm-font-family-monospace)" },
+                    // sx: { fontSize: "0.82rem" },
                   }}
                 />
               </ListItemButton>
@@ -249,8 +249,7 @@ function TreeBranch({
                 variant: "body2",
                 noWrap: true,
                 sx: {
-                  fontSize: "0.82rem",
-                  fontFamily: "var(--ifm-font-family-monospace)",
+                  // fontSize: "0.82rem",
                   fontWeight: isSelected ? 600 : 400,
                 },
               }}
@@ -264,7 +263,7 @@ function TreeBranch({
 
 export default function BlockCodeExplorer({
   block,
-  height = 560,
+  height = 610,
 }: BlockCodeExplorerProps) {
   const { colorMode } = useColorMode();
 
@@ -409,12 +408,11 @@ export default function BlockCodeExplorer({
             }}
           >
             <Typography
-              variant="caption"
               noWrap
               sx={{
                 display: "block",
-                fontFamily: "var(--ifm-font-family-monospace)",
                 color: "text.secondary",
+                fontSize: "0.875rem",
               }}
             >
               {activeFile.displayPath}
