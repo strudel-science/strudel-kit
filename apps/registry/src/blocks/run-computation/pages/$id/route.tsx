@@ -10,7 +10,7 @@ import {
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 
-export const Route = createFileRoute('/run-computation/_layout/$id/_layout')({
+export const Route = createFileRoute('/run-computation/$id')({
   component: ComputationLayout,
 });
 

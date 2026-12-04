@@ -15,16 +15,16 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import Plot from 'react-plotly.js';
 import { AppLink } from '@/components/AppLink';
-import { useRunComputation } from '../../../-context/ContextProvider';
+import { useRunComputation } from '../-context/ContextProvider';
 import {
   setResultsBarChartData,
   setResultsLineChartData,
   setResultsTableData,
-} from '../../../-context/actions';
+} from '../-context/actions';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 
 export const Route = createFileRoute(
-  '/run-computation/_layout/$id/_layout/results'
+  '/run-computation/$id/results'
 )({
   component: ResultsPage,
 });

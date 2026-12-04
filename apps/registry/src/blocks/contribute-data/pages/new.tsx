@@ -1,10 +1,10 @@
 import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
-import { MetadataPanel } from '../-components/MetadataPanel';
-import { DataFilesPanel } from '../-components/DataFilesPanel';
+import { MetadataPanel } from './-components/MetadataPanel';
+import { DataFilesPanel } from './-components/DataFilesPanel';
 
-export const Route = createFileRoute('/contribute-data/_layout/new')({
+export const Route = createFileRoute('/contribute-data/new')({
   component: NewDataset,
 });
 

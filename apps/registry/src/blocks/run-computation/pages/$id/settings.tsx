@@ -19,7 +19,7 @@ import { AppLink } from '@/components/AppLink';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute(
-  '/run-computation/_layout/$id/_layout/settings'
+  '/run-computation/$id/settings'
 )({
   component: SettingsPage,
 });

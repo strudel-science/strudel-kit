@@ -7,7 +7,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { AppLink } from '@/components/AppLink';
 
-export const Route = createFileRoute('/contribute-data/_layout/portal')({
+export const Route = createFileRoute('/contribute-data/portal')({
   component: ContributorPortal,
 });
 

@@ -12,13 +12,13 @@ import {
 import { useEffect } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
-import { useRunComputation } from '../../../-context/ContextProvider';
-import { setInputsTableData } from '../../../-context/actions';
+import { useRunComputation } from '../-context/ContextProvider';
+import { setInputsTableData } from '../-context/actions';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 
 export const Route = createFileRoute(
-  '/run-computation/_layout/$id/_layout/data-inputs'
+  '/run-computation/$id/data-inputs'
 )({
   component: DataInputsPage,
 });

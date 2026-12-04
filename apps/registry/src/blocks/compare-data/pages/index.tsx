@@ -4,11 +4,11 @@ import { GridToolbar } from '@mui/x-data-grid';
 import { PageHeader } from '@/components/PageHeader';
 import { AppLink } from '@/components/AppLink';
 import { createFileRoute } from '@tanstack/react-router';
-import { useCompareData } from '../-context/ContextProvider';
-import { setSelectedRows } from '../-context/actions';
+import { useCompareData } from './-context/ContextProvider';
+import { setSelectedRows } from './-context/actions';
 import { ScientificDataGrid } from '@/components/ScientificDataGrid';
 
-export const Route = createFileRoute('/compare-data/_layout/')({
+export const Route = createFileRoute('/compare-data/')({
   component: ScenarioList,
 });
 

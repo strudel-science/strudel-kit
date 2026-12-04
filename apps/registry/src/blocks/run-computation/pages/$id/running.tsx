@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react';
 import { AppLink } from '@/components/AppLink';
 
 export const Route = createFileRoute(
-  '/run-computation/_layout/$id/_layout/running'
+  '/run-computation/$id/running'
 )({
   component: RunningComputationPage,
 });

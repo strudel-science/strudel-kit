@@ -3,10 +3,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { AppLink } from '@/components/AppLink';
 import { PageHeader } from '@/components/PageHeader';
-import { useCompareData } from '../-context/ContextProvider';
-import { setComparing } from '../-context/actions';
+import { useCompareData } from './-context/ContextProvider';
+import { setComparing } from './-context/actions';
 
-export const Route = createFileRoute('/compare-data/_layout/new')({
+export const Route = createFileRoute('/compare-data/new')({
   component: NewScenario,
 });
 

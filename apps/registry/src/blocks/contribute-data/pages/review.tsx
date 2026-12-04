@@ -12,13 +12,13 @@ import {
 } from '@mui/material';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { DatasetView } from '../-components/DatasetView';
-import { ValidationChecks } from '../-components/ValidationChecks';
-import { useContributeData } from '../-context/ContextProvider';
-import { finishChecks, runChecks } from '../-context/actions';
+import { DatasetView } from './-components/DatasetView';
+import { ValidationChecks } from './-components/ValidationChecks';
+import { useContributeData } from './-context/ContextProvider';
+import { finishChecks, runChecks } from './-context/actions';
 import { AppLink } from '@/components/AppLink';
 
-export const Route = createFileRoute('/contribute-data/_layout/review')({
+export const Route = createFileRoute('/contribute-data/review')({
   component: ReviewDataset,
 });
 

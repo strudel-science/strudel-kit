@@ -7,7 +7,7 @@ import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { RunComputationProvider } from './-context/ContextProvider';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/run-computation/_layout')({
+export const Route = createFileRoute('/run-computation')({
   component: RunComputationLayout,
 });
 

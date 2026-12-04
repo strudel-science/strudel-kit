@@ -11,7 +11,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 import { LabelValueTable } from '@/components/LabelValueTable';
 
-export const Route = createFileRoute('/contribute-data/_layout/')({
+export const Route = createFileRoute('/contribute-data/')({
   component: Register,
 });
 

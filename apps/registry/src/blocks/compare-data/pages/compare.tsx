@@ -5,10 +5,10 @@ import { PageHeader } from '@/components/PageHeader';
 import { DataGrid } from '@mui/x-data-grid';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
-import { setComparing } from '../-context/actions';
-import { useCompareData } from '../-context/ContextProvider';
+import { setComparing } from './-context/actions';
+import { useCompareData } from './-context/ContextProvider';
 
-export const Route = createFileRoute('/compare-data/_layout/compare')({
+export const Route = createFileRoute('/compare-data/compare')({
   component: ScenarioComparison,
 });
 

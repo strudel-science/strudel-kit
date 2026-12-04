@@ -8,11 +8,11 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
-import { NewScenarioModal } from '../-components/NewScenarioModal';
-import { useRunComputation } from '../-context/ContextProvider';
+import { NewScenarioModal } from './-components/NewScenarioModal';
+import { useRunComputation } from './-context/ContextProvider';
 import { createFileRoute } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/run-computation/_layout/')({
+export const Route = createFileRoute('/run-computation/')({
   component: ListPage,
 });
 

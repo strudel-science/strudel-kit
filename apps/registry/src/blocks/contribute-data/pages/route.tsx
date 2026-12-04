@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 import { ContributeDataProvider } from './-context/ContextProvider';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/contribute-data/_layout')({
+export const Route = createFileRoute('/contribute-data')({
   component: ContributeDataLayout,
 });
 

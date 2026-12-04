@@ -591,24 +591,24 @@
       ],
       "files": [
         {
-          "path": "src/blocks/compare-data/pages/_layout.tsx",
+          "path": "src/blocks/compare-data/pages/route.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/compare-data/_layout.tsx"
+          "target": "~/src/pages/compare-data/route.tsx"
         },
         {
-          "path": "src/blocks/compare-data/pages/_layout/index.tsx",
+          "path": "src/blocks/compare-data/pages/index.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/compare-data/_layout/index.tsx"
+          "target": "~/src/pages/compare-data/index.tsx"
         },
         {
-          "path": "src/blocks/compare-data/pages/_layout/compare.tsx",
+          "path": "src/blocks/compare-data/pages/compare.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/compare-data/_layout/compare.tsx"
+          "target": "~/src/pages/compare-data/compare.tsx"
         },
         {
-          "path": "src/blocks/compare-data/pages/_layout/new.tsx",
+          "path": "src/blocks/compare-data/pages/new.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/compare-data/_layout/new.tsx"
+          "target": "~/src/pages/compare-data/new.tsx"
         },
         {
           "path": "src/blocks/compare-data/pages/-context/ContextProvider.tsx",
@@ -650,29 +650,29 @@
       ],
       "files": [
         {
-          "path": "src/blocks/contribute-data/pages/_layout.tsx",
+          "path": "src/blocks/contribute-data/pages/route.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/contribute-data/_layout.tsx"
+          "target": "~/src/pages/contribute-data/route.tsx"
         },
         {
-          "path": "src/blocks/contribute-data/pages/_layout/index.tsx",
+          "path": "src/blocks/contribute-data/pages/index.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/contribute-data/_layout/index.tsx"
+          "target": "~/src/pages/contribute-data/index.tsx"
         },
         {
-          "path": "src/blocks/contribute-data/pages/_layout/portal.tsx",
+          "path": "src/blocks/contribute-data/pages/portal.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/contribute-data/_layout/portal.tsx"
+          "target": "~/src/pages/contribute-data/portal.tsx"
         },
         {
-          "path": "src/blocks/contribute-data/pages/_layout/new.tsx",
+          "path": "src/blocks/contribute-data/pages/new.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/contribute-data/_layout/new.tsx"
+          "target": "~/src/pages/contribute-data/new.tsx"
         },
         {
-          "path": "src/blocks/contribute-data/pages/_layout/review.tsx",
+          "path": "src/blocks/contribute-data/pages/review.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/contribute-data/_layout/review.tsx"
+          "target": "~/src/pages/contribute-data/review.tsx"
         },
         {
           "path": "src/blocks/contribute-data/pages/-components/DataFilesPanel.tsx",
@@ -841,39 +841,39 @@
       ],
       "files": [
         {
-          "path": "src/blocks/run-computation/pages/_layout.tsx",
+          "path": "src/blocks/run-computation/pages/route.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout.tsx"
+          "target": "~/src/pages/run-computation/route.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/index.tsx",
+          "path": "src/blocks/run-computation/pages/index.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/index.tsx"
+          "target": "~/src/pages/run-computation/index.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/$id/_layout.tsx",
+          "path": "src/blocks/run-computation/pages/$id/route.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/$id/_layout.tsx"
+          "target": "~/src/pages/run-computation/$id/route.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/data-inputs.tsx",
+          "path": "src/blocks/run-computation/pages/$id/data-inputs.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/$id/_layout/data-inputs.tsx"
+          "target": "~/src/pages/run-computation/$id/data-inputs.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/settings.tsx",
+          "path": "src/blocks/run-computation/pages/$id/settings.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/$id/_layout/settings.tsx"
+          "target": "~/src/pages/run-computation/$id/settings.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/running.tsx",
+          "path": "src/blocks/run-computation/pages/$id/running.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/$id/_layout/running.tsx"
+          "target": "~/src/pages/run-computation/$id/running.tsx"
         },
         {
-          "path": "src/blocks/run-computation/pages/_layout/$id/_layout/results.tsx",
+          "path": "src/blocks/run-computation/pages/$id/results.tsx",
           "type": "registry:page",
-          "target": "~/src/pages/run-computation/_layout/$id/_layout/results.tsx"
+          "target": "~/src/pages/run-computation/$id/results.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",

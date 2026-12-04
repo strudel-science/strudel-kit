@@ -3,7 +3,7 @@ import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { CompareDataProvider } from './-context/ContextProvider';
 
-export const Route = createFileRoute('/compare-data/_layout')({
+export const Route = createFileRoute('/compare-data')({
   component: CompareDataWrapper,
 });
 
