@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LabelValueTable } from './LabelValueTable';
+import LabelValueTableBasic from './examples/LabelValueTableBasic';
+import labelValueTableBasicSource from './examples/LabelValueTableBasic.tsx?raw';
+import LabelValueTableWithLabelWidth from './examples/LabelValueTableWithLabelWidth';
+import labelValueTableWithLabelWidthSource from './examples/LabelValueTableWithLabelWidth.tsx?raw';
 
 const meta = {
   title: 'Components/LabelValueTable',
@@ -14,22 +18,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  args: {
-    rows: [
-      { label: 'Gene Symbol', value: 'LOC100737821' },
-      { label: 'Gene type', value: 'protein coding' },
-      { label: 'Organism', value: 'Sus scrofa' },
-    ],
+  render: () => <LabelValueTableBasic />,
+  parameters: {
+    docs: {
+      source: {
+        code: labelValueTableBasicSource,
+      },
+    },
   },
 };
 
 export const WithLabelWidth: Story = {
-  args: {
-    rows: [
-      { label: 'Gene Symbol', value: 'LOC100737821' },
-      { label: 'Gene type', value: 'protein coding' },
-      { label: 'Organism', value: 'Sus scrofa' },
-    ],
-    labelWidth: 200,
+  render: () => <LabelValueTableWithLabelWidth />,
+  parameters: {
+    docs: {
+      source: {
+        code: labelValueTableWithLabelWidthSource,
+      },
+    },
   },
 };

@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Filters } from './Filters';
-import { FilterContext } from '../FilterContext/FilterContext';
-import { FilterField } from '../FilterField';
-import { FilterGroup } from '../FilterGroup';
+import FiltersBasic from './examples/FiltersBasic';
+import filtersBasicSource from './examples/FiltersBasic.tsx?raw';
+import FiltersWithGroups from './examples/FiltersWithGroups';
+import filtersWithGroupsSource from './examples/FiltersWithGroups.tsx?raw';
 
 const meta = {
   title: 'Components/Filters',
@@ -17,91 +18,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  args: {
-    grouped: false,
+  render: () => <FiltersBasic />,
+  parameters: {
+    docs: {
+      source: {
+        code: filtersBasicSource,
+      },
+    },
   },
-  render: (args) => (
-    <FilterContext>
-      <Filters {...args}>
-        <FilterField
-          field="name"
-          label="Name"
-          operator="contains"
-          filterComponent="TextField"
-        />
-        <FilterField
-          field="status"
-          label="Status"
-          operator="contains-one-of"
-          filterComponent="CheckboxList"
-          filterProps={{
-            options: [
-              { label: 'Active', value: 'active' },
-              { label: 'Inactive', value: 'inactive' },
-              { label: 'Pending', value: 'pending' },
-            ],
-          }}
-        />
-        <FilterField
-          field="volume"
-          label="Volume"
-          tooltip="Volume calculated by workflow"
-          units="mL"
-          operator="between-inclusive"
-          filterComponent="RangeSlider"
-          filterProps={{
-            min: 0,
-            max: 1000,
-          }}
-        />
-      </Filters>
-    </FilterContext>
-  ),
 };
 
 export const WithGroups: Story = {
-  args: {
-    grouped: false,
+  render: () => <FiltersWithGroups />,
+  parameters: {
+    docs: {
+      source: {
+        code: filtersWithGroupsSource,
+      },
+    },
   },
-  render: (args) => (
-    <FilterContext>
-      <Filters {...args}>
-        <FilterGroup label="Basic Info" groupId="basic-info">
-          <FilterField
-            field="name"
-            label="Name"
-            operator="contains"
-            filterComponent="TextField"
-          />
-          <FilterField
-            field="status"
-            label="Status"
-            operator="contains-one-of"
-            filterComponent="CheckboxList"
-            filterProps={{
-              options: [
-                { label: 'Active', value: 'active' },
-                { label: 'Inactive', value: 'inactive' },
-                { label: 'Pending', value: 'pending' },
-              ],
-            }}
-          />
-        </FilterGroup>
-        <FilterGroup label="Metrics" groupId="metrics">
-          <FilterField
-            field="volume"
-            label="Volume"
-            tooltip="Volume calculated by workflow"
-            units="mL"
-            operator="between-inclusive"
-            filterComponent="RangeSlider"
-            filterProps={{
-              min: 0,
-              max: 1000,
-            }}
-          />
-        </FilterGroup>
-      </Filters>
-    </FilterContext>
-  ),
 };

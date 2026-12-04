@@ -1,0 +1,31 @@
+---
+title: Filters
+---
+
+import ComponentExample from '@site/src/components/ComponentExample';
+import FiltersBasic from '@registry/components/Filters/examples/FiltersBasic';
+import FiltersBasicSource from '!!raw-loader!@registry/components/Filters/examples/FiltersBasic.tsx';
+import FiltersWithGroups from '@registry/components/Filters/examples/FiltersWithGroups';
+import FiltersWithGroupsSource from '!!raw-loader!@registry/components/Filters/examples/FiltersWithGroups.tsx';
+
+# Filters
+
+Container component for filter controls with active count, reset, and optional close action.
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/filters
+```
+
+## Basic Usage
+
+<ComponentExample code={FiltersBasicSource} title="FiltersBasic.tsx">
+  <FiltersBasic />
+</ComponentExample>
+
+## With Groups
+
+<ComponentExample code={FiltersWithGroupsSource} title="FiltersWithGroups.tsx">
+  <FiltersWithGroups />
+</ComponentExample>

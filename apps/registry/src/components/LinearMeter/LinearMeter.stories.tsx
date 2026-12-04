@@ -1,10 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LinearMeter } from './LinearMeter';
-import { Box, BoxProps } from '@mui/material';
-
-// Named wrapper component for better code display in Storybook
-const BoxWrapper = (props: BoxProps) => <Box {...props} />;
-BoxWrapper.displayName = 'Box';
+import LinearMeterBasic from './examples/LinearMeterBasic';
+import linearMeterBasicSource from './examples/LinearMeterBasic.tsx?raw';
 
 const meta = {
   title: 'Components/LinearMeter',
@@ -19,12 +16,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  args: {
-    value: 75,
+  render: () => <LinearMeterBasic />,
+  parameters: {
+    docs: {
+      source: {
+        code: linearMeterBasicSource,
+      },
+    },
   },
-  render: (args) => (
-    <BoxWrapper sx={{ width: '200px' }}>
-      <LinearMeter {...args} />
-    </BoxWrapper>
-  ),
 };

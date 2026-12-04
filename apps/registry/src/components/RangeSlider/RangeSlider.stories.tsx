@@ -1,10 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RangeSlider } from './RangeSlider';
-import { Box, BoxProps } from '@mui/material';
-
-// Named wrapper component for better code display in Storybook
-const BoxWrapper = (props: BoxProps) => <Box {...props} />;
-BoxWrapper.displayName = 'Box';
+import RangeSliderBasic from './examples/RangeSliderBasic';
+import rangeSliderBasicSource from './examples/RangeSliderBasic.tsx?raw';
 
 const meta = {
   title: 'Components/RangeSlider',
@@ -19,13 +16,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  args: {
-    min: 0,
-    max: 5000,
+  render: () => <RangeSliderBasic />,
+  parameters: {
+    docs: {
+      source: {
+        code: rangeSliderBasicSource,
+      },
+    },
   },
-  render: (args) => (
-    <BoxWrapper sx={{ width: 300 }}>
-      <RangeSlider {...args} />
-    </BoxWrapper>
-  ),
 };

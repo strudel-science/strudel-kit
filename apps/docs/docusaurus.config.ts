@@ -18,6 +18,19 @@ function registryAliasPlugin() {
             react: path.resolve(docsNodeModules, "react"),
             "react-dom": path.resolve(docsNodeModules, "react-dom"),
             "@mui/material": path.resolve(docsNodeModules, "@mui/material"),
+            "@mui/icons-material": path.resolve(
+              docsNodeModules,
+              "@mui/icons-material"
+            ),
+            "@mui/x-data-grid": path.resolve(
+              docsNodeModules,
+              "@mui/x-data-grid"
+            ),
+            "@mui/x-date-pickers": path.resolve(
+              docsNodeModules,
+              "@mui/x-date-pickers"
+            ),
+            dayjs: path.resolve(docsNodeModules, "dayjs"),
             "@emotion/react": path.resolve(docsNodeModules, "@emotion/react"),
             "@emotion/styled": path.resolve(docsNodeModules, "@emotion/styled"),
           },
