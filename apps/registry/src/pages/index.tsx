@@ -55,10 +55,10 @@ function HomePage() {
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       <Typography variant="h4" gutterBottom fontWeight={600}>
-        STRUDEL Block Previews
+        STRUDEL Task Flow Previews
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-        Select a block below to interactively preview its pages.
+        Select a task flow below to interactively preview its pages.
       </Typography>
       <Grid container spacing={3}>
         {BLOCKS.map((block) => (

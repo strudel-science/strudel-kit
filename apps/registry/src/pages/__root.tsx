@@ -33,7 +33,7 @@ function RootLayout() {
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <CssBaseline />
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-          <AppBar position="static" color="default" elevation={1}>
+          <AppBar position="static" color="default" elevation={0}>
             <Toolbar variant="dense" sx={{ gap: 2, flexWrap: 'wrap' }}>
               <Typography
                 component={Link}
@@ -46,7 +46,7 @@ function RootLayout() {
                   mr: 1,
                 }}
               >
-                STRUDEL Blocks
+                STRUDEL Task Flows
               </Typography>
               <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
                 {BLOCK_LINKS.map((item) => (
@@ -64,7 +64,7 @@ function RootLayout() {
               </Stack>
             </Toolbar>
           </AppBar>
-          <Box sx={{ flex: 1 }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <Outlet />
           </Box>
         </Box>
