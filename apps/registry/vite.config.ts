@@ -1,20 +1,73 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
+import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
+import type { Plugin } from 'vite';
 const dirname =
   typeof __dirname !== 'undefined'
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url));
 
+/**
+ * Serves `/dummy-data/*` requests directly from `src/blocks/<block>/data/*`
+ * so block pages can be previewed interactively without duplicating data files.
+ */
+function serveBlockDummyData(): Plugin {
+  const blocksDir = path.resolve(dirname, './src/blocks');
+  const contentTypes: Record<string, string> = {
+    '.json': 'application/json; charset=utf-8',
+    '.csv': 'text/csv; charset=utf-8',
+    '.tsv': 'text/tab-separated-values; charset=utf-8',
+  };
+
+  return {
+    name: 'serve-block-dummy-data',
+    configureServer(server) {
+      server.middlewares.use('/dummy-data', (req, res, next) => {
+        const requestedFile = (req.url ?? '').split('?')[0].replace(/^\/+/, '');
+        if (!requestedFile || requestedFile.includes('..')) {
+          return next();
+        }
+        const blockDirs = fs.readdirSync(blocksDir, { withFileTypes: true });
+        for (const entry of blockDirs) {
+          if (!entry.isDirectory()) continue;
+          const candidate = path.join(blocksDir, entry.name, 'data', requestedFile);
+          if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+            const ext = path.extname(candidate).toLowerCase();
+            res.setHeader(
+              'Content-Type',
+              contentTypes[ext] ?? 'application/octet-stream'
+            );
+            fs.createReadStream(candidate).pipe(res);
+            return;
+          }
+        }
+        next();
+      });
+    },
+  };
+}
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    tanstackRouter({
+      target: 'react',
+      routesDirectory: './src',
+      virtualRouteConfig: './src/pages/routes.ts',
+      generatedRouteTree: './src/routeTree.gen.ts',
+      autoCodeSplitting: true,
+    }),
+    react(),
+    serveBlockDummyData(),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(dirname, './src'),

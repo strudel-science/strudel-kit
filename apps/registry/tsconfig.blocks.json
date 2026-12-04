@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.blocks.tsbuildinfo"
+  },
+  "include": [
+    "src/blocks/**/pages/*.tsx",
+    "src/blocks/**/pages/_layout/**/*.tsx",
+    "src/vite-env.d.ts"
+  ],
+  "exclude": []
+}
