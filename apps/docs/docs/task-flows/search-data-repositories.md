@@ -1,5 +1,6 @@
 ---
 title: Search Data Repositories
+hide_table_of_contents: true
 ---
 
 # Search Data Repositories

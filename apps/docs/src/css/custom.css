@@ -95,6 +95,9 @@ html[data-theme='dark'] .footer--dark {
 .docs-doc-id-examples\/basic-sandbox .container .row .col,
 .docs-doc-id-examples\/climate-data-analysis-platform .container,
 .docs-doc-id-examples\/climate-data-analysis-platform .container .row,
-.docs-doc-id-examples\/climate-data-analysis-platform .container .row .col {
+.docs-doc-id-examples\/climate-data-analysis-platform .container .row .col,
+[class*='docs-doc-id-task-flows/'] .container,
+[class*='docs-doc-id-task-flows/'] .container .row,
+[class*='docs-doc-id-task-flows/'] .container .row .col {
   max-width: 100% !important;
 }

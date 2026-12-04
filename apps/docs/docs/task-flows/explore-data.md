@@ -1,5 +1,6 @@
 ---
 title: Explore Data
+hide_table_of_contents: true
 ---
 
 # Explore Data

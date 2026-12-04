@@ -14,6 +14,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import FolderOpenOutlinedIcon from "@mui/icons-material/FolderOpenOutlined";
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
+import { Stack } from "@mui/material";
 
 export interface RegistryBlockFile {
   path: string;
@@ -48,6 +49,8 @@ interface TreeNode {
   children: TreeNode[];
   file?: NormalizedFile;
 }
+
+const HEADER_HEIGHT = 36;
 
 function normalizePath(file: RegistryBlockFile): string {
   const raw = file.target || file.path;
@@ -343,21 +346,23 @@ export default function BlockCodeExplorer({
           sx={{
             width: { xs: "100%", md: 270 },
             flexShrink: 0,
-            borderRight: { xs: 0, md: 1 },
-            borderBottom: { xs: 1, md: 0 },
+            borderRightWidth: { xs: 0, md: 1 },
+            borderRightStyle: "solid",
+            borderBottomWidth: { xs: 1, md: 0 },
             borderColor: "divider",
             display: "flex",
             flexDirection: "column",
             maxHeight: { xs: 240, md: "100%" },
           }}
         >
-          <Box
+          <Stack
             sx={{
               px: 1.5,
               py: 1,
               borderBottom: 1,
               borderColor: "divider",
               bgcolor: "action.hover",
+              height: HEADER_HEIGHT,
             }}
           >
             <Typography
@@ -365,13 +370,12 @@ export default function BlockCodeExplorer({
               sx={{
                 fontWeight: 600,
                 textTransform: "uppercase",
-                letterSpacing: "0.05em",
                 color: "text.secondary",
               }}
             >
               Files ({normalizedFiles.length})
             </Typography>
-          </Box>
+          </Stack>
           <Box sx={{ overflowY: "auto", flex: 1, py: 0.5 }}>
             <TreeBranch
               nodes={roots}
@@ -394,13 +398,14 @@ export default function BlockCodeExplorer({
             overflow: "hidden",
           }}
         >
-          <Box
+          <Stack
             sx={{
               px: 2,
               py: 1,
               borderBottom: 1,
               borderColor: "divider",
               bgcolor: "action.hover",
+              height: HEADER_HEIGHT,
             }}
           >
             <Typography
@@ -414,7 +419,7 @@ export default function BlockCodeExplorer({
             >
               {activeFile.displayPath}
             </Typography>
-          </Box>
+          </Stack>
           <Box
             sx={{
               flex: 1,
