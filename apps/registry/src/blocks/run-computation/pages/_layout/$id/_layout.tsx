@@ -60,5 +60,3 @@ function ComputationLayout() {
     </Stack>
   );
 }
-
-export default ComputationLayout;

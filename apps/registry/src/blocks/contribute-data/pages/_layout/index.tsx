@@ -138,5 +138,3 @@ function Register() {
     </Container>
   );
 }
-
-export default Register;

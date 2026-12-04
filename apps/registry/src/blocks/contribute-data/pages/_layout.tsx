@@ -19,5 +19,3 @@ function ContributeDataLayout() {
     </Box>
   );
 }
-
-export default ContributeDataLayout;

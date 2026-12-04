@@ -136,5 +136,3 @@ function RunningComputationPage() {
     </Stack>
   );
 }
-
-export default RunningComputationPage;

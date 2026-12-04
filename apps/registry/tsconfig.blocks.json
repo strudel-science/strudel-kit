@@ -6,6 +6,7 @@
   "include": [
     "src/blocks/**/pages/*.tsx",
     "src/blocks/**/pages/_layout/**/*.tsx",
+    "src/routeTree.gen.ts",
     "src/vite-env.d.ts"
   ],
   "exclude": []
