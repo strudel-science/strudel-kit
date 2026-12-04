@@ -5,6 +5,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 function registryAliasPlugin() {
   const registrySrc = path.resolve(__dirname, "../registry/src");
+  const registryPublicR = path.resolve(__dirname, "../registry/public/r");
   const docsNodeModules = path.resolve(__dirname, "node_modules");
 
   return {
@@ -14,6 +15,7 @@ function registryAliasPlugin() {
         resolve: {
           alias: {
             "@registry": registrySrc,
+            "@registry-r": registryPublicR,
             "@": registrySrc,
             react: path.resolve(docsNodeModules, "react"),
             "react-dom": path.resolve(docsNodeModules, "react-dom"),
