@@ -13,8 +13,7 @@ const sidebars: SidebarsConfig = {
         'templates/overview',
         'task-flows/overview',
         'components/overview',
-        'hooks',
-        'utils',
+        'hooks-and-utils',
       ],
     },
     {

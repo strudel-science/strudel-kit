@@ -4,9 +4,17 @@ STRUDEL Kit requires Node.js with npm to run the web applications you build. If 
 
 - [Node.js 18+ with npm and npx](https://nodejs.org/en/download)
 
-**Mac and Linux Users**: It is recommended to use nvm to install node, npm, and npx.
+<details>
+  <summary>**Mac and Linux Users**</summary>
 
-**Windows Users**: You have two recommended options for installing node and npm. If you use Powershell, the recommended way is to install using fnm. If you do not use Powershell, the recommended way is to download and run the Windows Installer from the nodejs download page. After running the installer, you will need to either completely reboot your terminal application or run `SET PATH=C:\Program Files\nodejs;%PATH%` in order to use the node and npm commands on the command line.
+  It is recommended to use nvm to install node, npm, and npx.
+</details>
+
+<details>
+  <summary>**Windows Users**</summary>
+
+  You have two recommended options for installing node and npm. If you use Powershell, the recommended way is to install using fnm. If you do not use Powershell, the recommended way is to download and run the Windows Installer from the nodejs download page. After running the installer, you will need to either completely reboot your terminal application or run `SET PATH=C:\Program Files\nodejs;%PATH%` in order to use the node and npm commands on the command line.
+</details>
 
 ## Create a new project
 

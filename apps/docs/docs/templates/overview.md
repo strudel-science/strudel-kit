@@ -4,6 +4,6 @@ title: Templates
 
 # Templates
 
-Starter templates preconfigured with the `@strudel` registry and project scaffolding.
+Starter code templates that provide basic project scaffolding and curated tech stacks. The templates are designed to integrate with the components and task flows from the STRUDEL Kit registry out of the box.
 
 - [FastAPI + React](/templates/fastapi-react)
