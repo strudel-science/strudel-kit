@@ -1,33 +1,15 @@
-import { experimental_extendTheme as extendTheme, Experimental_CssVarsProvider as CssVarsProvider, getInitColorSchemeScript } from '@mui/material';
+import {
+  Experimental_CssVarsProvider as CssVarsProvider,
+  getInitColorSchemeScript,
+} from '@mui/material';
 import React from 'react';
+import { muiTheme } from './muiTheme';
 
-const theme = extendTheme({
-  colorSchemes: {
-    light: {
-      palette: {
-        primary: {
-          main: '#ff5252',
-        },
-        // ...
-      },
-    },
-    dark: {
-      palette: {
-        primary: {
-          main: '#52ffff',
-        },
-        // ...
-      },
-    },
-  },
-  // ...other properties
-});
-
-function Root({ children }) {
+function Root({ children }: { children: React.ReactNode }) {
   return (
     <>
       {getInitColorSchemeScript()}
-      <CssVarsProvider theme={theme}>{children}</CssVarsProvider>
+      <CssVarsProvider theme={muiTheme}>{children}</CssVarsProvider>
     </>
   );
 }
