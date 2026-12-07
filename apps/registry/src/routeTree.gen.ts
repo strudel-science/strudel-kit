@@ -10,44 +10,84 @@
 
 import { Route as rootRouteImport } from './pages/__root'
 import { Route as pagesIndexRouteImport } from './pages/index'
-import { Route as CompareDataLayoutRouteImport } from './blocks/compare-data/pages/_layout'
-import { Route as ContributeDataLayoutRouteImport } from './blocks/contribute-data/pages/_layout'
+import { Route as CompareDataRouteRouteImport } from './blocks/compare-data/pages/route'
+import { Route as ContributeDataRouteRouteImport } from './blocks/contribute-data/pages/route'
+import { Route as RunComputationRouteRouteImport } from './blocks/run-computation/pages/route'
+import { Route as CompareDataIndexRouteImport } from './blocks/compare-data/pages/index'
+import { Route as CompareDataCompareRouteImport } from './blocks/compare-data/pages/compare'
+import { Route as CompareDataNewRouteImport } from './blocks/compare-data/pages/new'
+import { Route as ContributeDataIndexRouteImport } from './blocks/contribute-data/pages/index'
+import { Route as ContributeDataNewRouteImport } from './blocks/contribute-data/pages/new'
+import { Route as ContributeDataPortalRouteImport } from './blocks/contribute-data/pages/portal'
+import { Route as ContributeDataReviewRouteImport } from './blocks/contribute-data/pages/review'
 import { Route as ExploreDataIndexRouteImport } from './blocks/explore-data/pages/index'
 import { Route as ExploreDataIdRouteImport } from './blocks/explore-data/pages/$id'
 import { Route as MonitorActivitiesIndexRouteImport } from './blocks/monitor-activities/pages/index'
 import { Route as MonitorActivitiesCalendarRouteImport } from './blocks/monitor-activities/pages/calendar'
 import { Route as MonitorActivitiesDetailRouteImport } from './blocks/monitor-activities/pages/detail'
-import { Route as RunComputationLayoutRouteImport } from './blocks/run-computation/pages/_layout'
+import { Route as RunComputationIndexRouteImport } from './blocks/run-computation/pages/index'
+import { Route as RunComputationIdRouteRouteImport } from './blocks/run-computation/pages/$id/route'
 import { Route as SearchDataRepositoriesIndexRouteImport } from './blocks/search-data-repositories/pages/index'
 import { Route as SearchDataRepositoriesIdRouteImport } from './blocks/search-data-repositories/pages/$id'
-import { Route as CompareDataLayoutIndexRouteImport } from './blocks/compare-data/pages/_layout/index'
-import { Route as CompareDataLayoutCompareRouteImport } from './blocks/compare-data/pages/_layout/compare'
-import { Route as CompareDataLayoutNewRouteImport } from './blocks/compare-data/pages/_layout/new'
-import { Route as ContributeDataLayoutIndexRouteImport } from './blocks/contribute-data/pages/_layout/index'
-import { Route as ContributeDataLayoutNewRouteImport } from './blocks/contribute-data/pages/_layout/new'
-import { Route as ContributeDataLayoutPortalRouteImport } from './blocks/contribute-data/pages/_layout/portal'
-import { Route as ContributeDataLayoutReviewRouteImport } from './blocks/contribute-data/pages/_layout/review'
-import { Route as RunComputationLayoutIndexRouteImport } from './blocks/run-computation/pages/_layout/index'
-import { Route as RunComputationLayoutIdLayoutRouteImport } from './blocks/run-computation/pages/_layout/$id/_layout'
-import { Route as RunComputationLayoutIdLayoutDataInputsRouteImport } from './blocks/run-computation/pages/_layout/$id/_layout/data-inputs'
-import { Route as RunComputationLayoutIdLayoutResultsRouteImport } from './blocks/run-computation/pages/_layout/$id/_layout/results'
-import { Route as RunComputationLayoutIdLayoutRunningRouteImport } from './blocks/run-computation/pages/_layout/$id/_layout/running'
-import { Route as RunComputationLayoutIdLayoutSettingsRouteImport } from './blocks/run-computation/pages/_layout/$id/_layout/settings'
+import { Route as RunComputationIdDataInputsRouteImport } from './blocks/run-computation/pages/$id/data-inputs'
+import { Route as RunComputationIdResultsRouteImport } from './blocks/run-computation/pages/$id/results'
+import { Route as RunComputationIdRunningRouteImport } from './blocks/run-computation/pages/$id/running'
+import { Route as RunComputationIdSettingsRouteImport } from './blocks/run-computation/pages/$id/settings'
 
 const pagesIndexRoute = pagesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompareDataLayoutRoute = CompareDataLayoutRouteImport.update({
-  id: '/compare-data/_layout',
+const CompareDataRouteRoute = CompareDataRouteRouteImport.update({
+  id: '/compare-data',
   path: '/compare-data',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContributeDataLayoutRoute = ContributeDataLayoutRouteImport.update({
-  id: '/contribute-data/_layout',
+const ContributeDataRouteRoute = ContributeDataRouteRouteImport.update({
+  id: '/contribute-data',
   path: '/contribute-data',
   getParentRoute: () => rootRouteImport,
+} as any)
+const RunComputationRouteRoute = RunComputationRouteRouteImport.update({
+  id: '/run-computation',
+  path: '/run-computation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareDataIndexRoute = CompareDataIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CompareDataRouteRoute,
+} as any)
+const CompareDataCompareRoute = CompareDataCompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => CompareDataRouteRoute,
+} as any)
+const CompareDataNewRoute = CompareDataNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => CompareDataRouteRoute,
+} as any)
+const ContributeDataIndexRoute = ContributeDataIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ContributeDataRouteRoute,
+} as any)
+const ContributeDataNewRoute = ContributeDataNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ContributeDataRouteRoute,
+} as any)
+const ContributeDataPortalRoute = ContributeDataPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => ContributeDataRouteRoute,
+} as any)
+const ContributeDataReviewRoute = ContributeDataReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => ContributeDataRouteRoute,
 } as any)
 const ExploreDataIndexRoute = ExploreDataIndexRouteImport.update({
   id: '/explore-data/',
@@ -75,10 +115,15 @@ const MonitorActivitiesDetailRoute = MonitorActivitiesDetailRouteImport.update({
   path: '/monitor-activities/detail',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RunComputationLayoutRoute = RunComputationLayoutRouteImport.update({
-  id: '/run-computation/_layout',
-  path: '/run-computation',
-  getParentRoute: () => rootRouteImport,
+const RunComputationIndexRoute = RunComputationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RunComputationRouteRoute,
+} as any)
+const RunComputationIdRouteRoute = RunComputationIdRouteRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => RunComputationRouteRoute,
 } as any)
 const SearchDataRepositoriesIndexRoute =
   SearchDataRepositoriesIndexRouteImport.update({
@@ -92,157 +137,104 @@ const SearchDataRepositoriesIdRoute =
     path: '/search-data-repositories/$id',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CompareDataLayoutIndexRoute = CompareDataLayoutIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => CompareDataLayoutRoute,
-} as any)
-const CompareDataLayoutCompareRoute =
-  CompareDataLayoutCompareRouteImport.update({
-    id: '/compare',
-    path: '/compare',
-    getParentRoute: () => CompareDataLayoutRoute,
-  } as any)
-const CompareDataLayoutNewRoute = CompareDataLayoutNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => CompareDataLayoutRoute,
-} as any)
-const ContributeDataLayoutIndexRoute =
-  ContributeDataLayoutIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => ContributeDataLayoutRoute,
-  } as any)
-const ContributeDataLayoutNewRoute = ContributeDataLayoutNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => ContributeDataLayoutRoute,
-} as any)
-const ContributeDataLayoutPortalRoute =
-  ContributeDataLayoutPortalRouteImport.update({
-    id: '/portal',
-    path: '/portal',
-    getParentRoute: () => ContributeDataLayoutRoute,
-  } as any)
-const ContributeDataLayoutReviewRoute =
-  ContributeDataLayoutReviewRouteImport.update({
-    id: '/review',
-    path: '/review',
-    getParentRoute: () => ContributeDataLayoutRoute,
-  } as any)
-const RunComputationLayoutIndexRoute =
-  RunComputationLayoutIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => RunComputationLayoutRoute,
-  } as any)
-const RunComputationLayoutIdLayoutRoute =
-  RunComputationLayoutIdLayoutRouteImport.update({
-    id: '/$id/_layout',
-    path: '/$id',
-    getParentRoute: () => RunComputationLayoutRoute,
-  } as any)
-const RunComputationLayoutIdLayoutDataInputsRoute =
-  RunComputationLayoutIdLayoutDataInputsRouteImport.update({
+const RunComputationIdDataInputsRoute =
+  RunComputationIdDataInputsRouteImport.update({
     id: '/data-inputs',
     path: '/data-inputs',
-    getParentRoute: () => RunComputationLayoutIdLayoutRoute,
+    getParentRoute: () => RunComputationIdRouteRoute,
   } as any)
-const RunComputationLayoutIdLayoutResultsRoute =
-  RunComputationLayoutIdLayoutResultsRouteImport.update({
-    id: '/results',
-    path: '/results',
-    getParentRoute: () => RunComputationLayoutIdLayoutRoute,
-  } as any)
-const RunComputationLayoutIdLayoutRunningRoute =
-  RunComputationLayoutIdLayoutRunningRouteImport.update({
-    id: '/running',
-    path: '/running',
-    getParentRoute: () => RunComputationLayoutIdLayoutRoute,
-  } as any)
-const RunComputationLayoutIdLayoutSettingsRoute =
-  RunComputationLayoutIdLayoutSettingsRouteImport.update({
+const RunComputationIdResultsRoute = RunComputationIdResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => RunComputationIdRouteRoute,
+} as any)
+const RunComputationIdRunningRoute = RunComputationIdRunningRouteImport.update({
+  id: '/running',
+  path: '/running',
+  getParentRoute: () => RunComputationIdRouteRoute,
+} as any)
+const RunComputationIdSettingsRoute =
+  RunComputationIdSettingsRouteImport.update({
     id: '/settings',
     path: '/settings',
-    getParentRoute: () => RunComputationLayoutIdLayoutRoute,
+    getParentRoute: () => RunComputationIdRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof pagesIndexRoute
-  '/compare-data': typeof CompareDataLayoutRouteWithChildren
-  '/contribute-data': typeof ContributeDataLayoutRouteWithChildren
+  '/compare-data': typeof CompareDataRouteRouteWithChildren
+  '/contribute-data': typeof ContributeDataRouteRouteWithChildren
+  '/run-computation': typeof RunComputationRouteRouteWithChildren
+  '/run-computation/$id': typeof RunComputationIdRouteRouteWithChildren
+  '/compare-data/compare': typeof CompareDataCompareRoute
+  '/compare-data/new': typeof CompareDataNewRoute
+  '/contribute-data/new': typeof ContributeDataNewRoute
+  '/contribute-data/portal': typeof ContributeDataPortalRoute
+  '/contribute-data/review': typeof ContributeDataReviewRoute
   '/explore-data/$id': typeof ExploreDataIdRoute
   '/monitor-activities/calendar': typeof MonitorActivitiesCalendarRoute
   '/monitor-activities/detail': typeof MonitorActivitiesDetailRoute
-  '/run-computation': typeof RunComputationLayoutRouteWithChildren
   '/search-data-repositories/$id': typeof SearchDataRepositoriesIdRoute
+  '/compare-data/': typeof CompareDataIndexRoute
+  '/contribute-data/': typeof ContributeDataIndexRoute
   '/explore-data/': typeof ExploreDataIndexRoute
   '/monitor-activities/': typeof MonitorActivitiesIndexRoute
+  '/run-computation/': typeof RunComputationIndexRoute
   '/search-data-repositories/': typeof SearchDataRepositoriesIndexRoute
-  '/compare-data/compare': typeof CompareDataLayoutCompareRoute
-  '/compare-data/new': typeof CompareDataLayoutNewRoute
-  '/contribute-data/new': typeof ContributeDataLayoutNewRoute
-  '/contribute-data/portal': typeof ContributeDataLayoutPortalRoute
-  '/contribute-data/review': typeof ContributeDataLayoutReviewRoute
-  '/compare-data/': typeof CompareDataLayoutIndexRoute
-  '/contribute-data/': typeof ContributeDataLayoutIndexRoute
-  '/run-computation/': typeof RunComputationLayoutIndexRoute
-  '/run-computation/$id': typeof RunComputationLayoutIdLayoutRouteWithChildren
-  '/run-computation/$id/data-inputs': typeof RunComputationLayoutIdLayoutDataInputsRoute
-  '/run-computation/$id/results': typeof RunComputationLayoutIdLayoutResultsRoute
-  '/run-computation/$id/running': typeof RunComputationLayoutIdLayoutRunningRoute
-  '/run-computation/$id/settings': typeof RunComputationLayoutIdLayoutSettingsRoute
+  '/run-computation/$id/data-inputs': typeof RunComputationIdDataInputsRoute
+  '/run-computation/$id/results': typeof RunComputationIdResultsRoute
+  '/run-computation/$id/running': typeof RunComputationIdRunningRoute
+  '/run-computation/$id/settings': typeof RunComputationIdSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof pagesIndexRoute
+  '/run-computation/$id': typeof RunComputationIdRouteRouteWithChildren
+  '/compare-data/compare': typeof CompareDataCompareRoute
+  '/compare-data/new': typeof CompareDataNewRoute
+  '/contribute-data/new': typeof ContributeDataNewRoute
+  '/contribute-data/portal': typeof ContributeDataPortalRoute
+  '/contribute-data/review': typeof ContributeDataReviewRoute
   '/explore-data/$id': typeof ExploreDataIdRoute
   '/monitor-activities/calendar': typeof MonitorActivitiesCalendarRoute
   '/monitor-activities/detail': typeof MonitorActivitiesDetailRoute
   '/search-data-repositories/$id': typeof SearchDataRepositoriesIdRoute
+  '/compare-data': typeof CompareDataIndexRoute
+  '/contribute-data': typeof ContributeDataIndexRoute
   '/explore-data': typeof ExploreDataIndexRoute
   '/monitor-activities': typeof MonitorActivitiesIndexRoute
+  '/run-computation': typeof RunComputationIndexRoute
   '/search-data-repositories': typeof SearchDataRepositoriesIndexRoute
-  '/compare-data/compare': typeof CompareDataLayoutCompareRoute
-  '/compare-data/new': typeof CompareDataLayoutNewRoute
-  '/contribute-data/new': typeof ContributeDataLayoutNewRoute
-  '/contribute-data/portal': typeof ContributeDataLayoutPortalRoute
-  '/contribute-data/review': typeof ContributeDataLayoutReviewRoute
-  '/compare-data': typeof CompareDataLayoutIndexRoute
-  '/contribute-data': typeof ContributeDataLayoutIndexRoute
-  '/run-computation': typeof RunComputationLayoutIndexRoute
-  '/run-computation/$id': typeof RunComputationLayoutIdLayoutRouteWithChildren
-  '/run-computation/$id/data-inputs': typeof RunComputationLayoutIdLayoutDataInputsRoute
-  '/run-computation/$id/results': typeof RunComputationLayoutIdLayoutResultsRoute
-  '/run-computation/$id/running': typeof RunComputationLayoutIdLayoutRunningRoute
-  '/run-computation/$id/settings': typeof RunComputationLayoutIdLayoutSettingsRoute
+  '/run-computation/$id/data-inputs': typeof RunComputationIdDataInputsRoute
+  '/run-computation/$id/results': typeof RunComputationIdResultsRoute
+  '/run-computation/$id/running': typeof RunComputationIdRunningRoute
+  '/run-computation/$id/settings': typeof RunComputationIdSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof pagesIndexRoute
-  '/compare-data/_layout': typeof CompareDataLayoutRouteWithChildren
-  '/contribute-data/_layout': typeof ContributeDataLayoutRouteWithChildren
+  '/compare-data': typeof CompareDataRouteRouteWithChildren
+  '/contribute-data': typeof ContributeDataRouteRouteWithChildren
+  '/run-computation': typeof RunComputationRouteRouteWithChildren
+  '/run-computation/$id': typeof RunComputationIdRouteRouteWithChildren
+  '/compare-data/compare': typeof CompareDataCompareRoute
+  '/compare-data/new': typeof CompareDataNewRoute
+  '/contribute-data/new': typeof ContributeDataNewRoute
+  '/contribute-data/portal': typeof ContributeDataPortalRoute
+  '/contribute-data/review': typeof ContributeDataReviewRoute
   '/explore-data/$id': typeof ExploreDataIdRoute
   '/monitor-activities/calendar': typeof MonitorActivitiesCalendarRoute
   '/monitor-activities/detail': typeof MonitorActivitiesDetailRoute
-  '/run-computation/_layout': typeof RunComputationLayoutRouteWithChildren
   '/search-data-repositories/$id': typeof SearchDataRepositoriesIdRoute
+  '/compare-data/': typeof CompareDataIndexRoute
+  '/contribute-data/': typeof ContributeDataIndexRoute
   '/explore-data/': typeof ExploreDataIndexRoute
   '/monitor-activities/': typeof MonitorActivitiesIndexRoute
+  '/run-computation/': typeof RunComputationIndexRoute
   '/search-data-repositories/': typeof SearchDataRepositoriesIndexRoute
-  '/compare-data/_layout/compare': typeof CompareDataLayoutCompareRoute
-  '/compare-data/_layout/new': typeof CompareDataLayoutNewRoute
-  '/contribute-data/_layout/new': typeof ContributeDataLayoutNewRoute
-  '/contribute-data/_layout/portal': typeof ContributeDataLayoutPortalRoute
-  '/contribute-data/_layout/review': typeof ContributeDataLayoutReviewRoute
-  '/compare-data/_layout/': typeof CompareDataLayoutIndexRoute
-  '/contribute-data/_layout/': typeof ContributeDataLayoutIndexRoute
-  '/run-computation/_layout/': typeof RunComputationLayoutIndexRoute
-  '/run-computation/_layout/$id/_layout': typeof RunComputationLayoutIdLayoutRouteWithChildren
-  '/run-computation/_layout/$id/_layout/data-inputs': typeof RunComputationLayoutIdLayoutDataInputsRoute
-  '/run-computation/_layout/$id/_layout/results': typeof RunComputationLayoutIdLayoutResultsRoute
-  '/run-computation/_layout/$id/_layout/running': typeof RunComputationLayoutIdLayoutRunningRoute
-  '/run-computation/_layout/$id/_layout/settings': typeof RunComputationLayoutIdLayoutSettingsRoute
+  '/run-computation/$id/data-inputs': typeof RunComputationIdDataInputsRoute
+  '/run-computation/$id/results': typeof RunComputationIdResultsRoute
+  '/run-computation/$id/running': typeof RunComputationIdRunningRoute
+  '/run-computation/$id/settings': typeof RunComputationIdSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -250,23 +242,23 @@ export interface FileRouteTypes {
     | '/'
     | '/compare-data'
     | '/contribute-data'
-    | '/explore-data/$id'
-    | '/monitor-activities/calendar'
-    | '/monitor-activities/detail'
     | '/run-computation'
-    | '/search-data-repositories/$id'
-    | '/explore-data/'
-    | '/monitor-activities/'
-    | '/search-data-repositories/'
+    | '/run-computation/$id'
     | '/compare-data/compare'
     | '/compare-data/new'
     | '/contribute-data/new'
     | '/contribute-data/portal'
     | '/contribute-data/review'
+    | '/explore-data/$id'
+    | '/monitor-activities/calendar'
+    | '/monitor-activities/detail'
+    | '/search-data-repositories/$id'
     | '/compare-data/'
     | '/contribute-data/'
+    | '/explore-data/'
+    | '/monitor-activities/'
     | '/run-computation/'
-    | '/run-computation/$id'
+    | '/search-data-repositories/'
     | '/run-computation/$id/data-inputs'
     | '/run-computation/$id/results'
     | '/run-computation/$id/running'
@@ -274,22 +266,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/explore-data/$id'
-    | '/monitor-activities/calendar'
-    | '/monitor-activities/detail'
-    | '/search-data-repositories/$id'
-    | '/explore-data'
-    | '/monitor-activities'
-    | '/search-data-repositories'
+    | '/run-computation/$id'
     | '/compare-data/compare'
     | '/compare-data/new'
     | '/contribute-data/new'
     | '/contribute-data/portal'
     | '/contribute-data/review'
+    | '/explore-data/$id'
+    | '/monitor-activities/calendar'
+    | '/monitor-activities/detail'
+    | '/search-data-repositories/$id'
     | '/compare-data'
     | '/contribute-data'
+    | '/explore-data'
+    | '/monitor-activities'
     | '/run-computation'
-    | '/run-computation/$id'
+    | '/search-data-repositories'
     | '/run-computation/$id/data-inputs'
     | '/run-computation/$id/results'
     | '/run-computation/$id/running'
@@ -297,39 +289,39 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/compare-data/_layout'
-    | '/contribute-data/_layout'
+    | '/compare-data'
+    | '/contribute-data'
+    | '/run-computation'
+    | '/run-computation/$id'
+    | '/compare-data/compare'
+    | '/compare-data/new'
+    | '/contribute-data/new'
+    | '/contribute-data/portal'
+    | '/contribute-data/review'
     | '/explore-data/$id'
     | '/monitor-activities/calendar'
     | '/monitor-activities/detail'
-    | '/run-computation/_layout'
     | '/search-data-repositories/$id'
+    | '/compare-data/'
+    | '/contribute-data/'
     | '/explore-data/'
     | '/monitor-activities/'
+    | '/run-computation/'
     | '/search-data-repositories/'
-    | '/compare-data/_layout/compare'
-    | '/compare-data/_layout/new'
-    | '/contribute-data/_layout/new'
-    | '/contribute-data/_layout/portal'
-    | '/contribute-data/_layout/review'
-    | '/compare-data/_layout/'
-    | '/contribute-data/_layout/'
-    | '/run-computation/_layout/'
-    | '/run-computation/_layout/$id/_layout'
-    | '/run-computation/_layout/$id/_layout/data-inputs'
-    | '/run-computation/_layout/$id/_layout/results'
-    | '/run-computation/_layout/$id/_layout/running'
-    | '/run-computation/_layout/$id/_layout/settings'
+    | '/run-computation/$id/data-inputs'
+    | '/run-computation/$id/results'
+    | '/run-computation/$id/running'
+    | '/run-computation/$id/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   pagesIndexRoute: typeof pagesIndexRoute
-  CompareDataLayoutRoute: typeof CompareDataLayoutRouteWithChildren
-  ContributeDataLayoutRoute: typeof ContributeDataLayoutRouteWithChildren
+  CompareDataRouteRoute: typeof CompareDataRouteRouteWithChildren
+  ContributeDataRouteRoute: typeof ContributeDataRouteRouteWithChildren
+  RunComputationRouteRoute: typeof RunComputationRouteRouteWithChildren
   ExploreDataIdRoute: typeof ExploreDataIdRoute
   MonitorActivitiesCalendarRoute: typeof MonitorActivitiesCalendarRoute
   MonitorActivitiesDetailRoute: typeof MonitorActivitiesDetailRoute
-  RunComputationLayoutRoute: typeof RunComputationLayoutRouteWithChildren
   SearchDataRepositoriesIdRoute: typeof SearchDataRepositoriesIdRoute
   ExploreDataIndexRoute: typeof ExploreDataIndexRoute
   MonitorActivitiesIndexRoute: typeof MonitorActivitiesIndexRoute
@@ -345,19 +337,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof pagesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/compare-data/_layout': {
-      id: '/compare-data/_layout'
+    '/compare-data': {
+      id: '/compare-data'
       path: '/compare-data'
       fullPath: '/compare-data'
-      preLoaderRoute: typeof CompareDataLayoutRouteImport
+      preLoaderRoute: typeof CompareDataRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contribute-data/_layout': {
-      id: '/contribute-data/_layout'
+    '/contribute-data': {
+      id: '/contribute-data'
       path: '/contribute-data'
       fullPath: '/contribute-data'
-      preLoaderRoute: typeof ContributeDataLayoutRouteImport
+      preLoaderRoute: typeof ContributeDataRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/run-computation': {
+      id: '/run-computation'
+      path: '/run-computation'
+      fullPath: '/run-computation'
+      preLoaderRoute: typeof RunComputationRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare-data/': {
+      id: '/compare-data/'
+      path: '/'
+      fullPath: '/compare-data/'
+      preLoaderRoute: typeof CompareDataIndexRouteImport
+      parentRoute: typeof CompareDataRouteRoute
+    }
+    '/compare-data/compare': {
+      id: '/compare-data/compare'
+      path: '/compare'
+      fullPath: '/compare-data/compare'
+      preLoaderRoute: typeof CompareDataCompareRouteImport
+      parentRoute: typeof CompareDataRouteRoute
+    }
+    '/compare-data/new': {
+      id: '/compare-data/new'
+      path: '/new'
+      fullPath: '/compare-data/new'
+      preLoaderRoute: typeof CompareDataNewRouteImport
+      parentRoute: typeof CompareDataRouteRoute
+    }
+    '/contribute-data/': {
+      id: '/contribute-data/'
+      path: '/'
+      fullPath: '/contribute-data/'
+      preLoaderRoute: typeof ContributeDataIndexRouteImport
+      parentRoute: typeof ContributeDataRouteRoute
+    }
+    '/contribute-data/new': {
+      id: '/contribute-data/new'
+      path: '/new'
+      fullPath: '/contribute-data/new'
+      preLoaderRoute: typeof ContributeDataNewRouteImport
+      parentRoute: typeof ContributeDataRouteRoute
+    }
+    '/contribute-data/portal': {
+      id: '/contribute-data/portal'
+      path: '/portal'
+      fullPath: '/contribute-data/portal'
+      preLoaderRoute: typeof ContributeDataPortalRouteImport
+      parentRoute: typeof ContributeDataRouteRoute
+    }
+    '/contribute-data/review': {
+      id: '/contribute-data/review'
+      path: '/review'
+      fullPath: '/contribute-data/review'
+      preLoaderRoute: typeof ContributeDataReviewRouteImport
+      parentRoute: typeof ContributeDataRouteRoute
     }
     '/explore-data/': {
       id: '/explore-data/'
@@ -394,12 +442,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MonitorActivitiesDetailRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/run-computation/_layout': {
-      id: '/run-computation/_layout'
-      path: '/run-computation'
-      fullPath: '/run-computation'
-      preLoaderRoute: typeof RunComputationLayoutRouteImport
-      parentRoute: typeof rootRouteImport
+    '/run-computation/': {
+      id: '/run-computation/'
+      path: '/'
+      fullPath: '/run-computation/'
+      preLoaderRoute: typeof RunComputationIndexRouteImport
+      parentRoute: typeof RunComputationRouteRoute
+    }
+    '/run-computation/$id': {
+      id: '/run-computation/$id'
+      path: '/$id'
+      fullPath: '/run-computation/$id'
+      preLoaderRoute: typeof RunComputationIdRouteRouteImport
+      parentRoute: typeof RunComputationRouteRoute
     }
     '/search-data-repositories/': {
       id: '/search-data-repositories/'
@@ -415,178 +470,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchDataRepositoriesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/compare-data/_layout/': {
-      id: '/compare-data/_layout/'
-      path: '/'
-      fullPath: '/compare-data/'
-      preLoaderRoute: typeof CompareDataLayoutIndexRouteImport
-      parentRoute: typeof CompareDataLayoutRoute
-    }
-    '/compare-data/_layout/compare': {
-      id: '/compare-data/_layout/compare'
-      path: '/compare'
-      fullPath: '/compare-data/compare'
-      preLoaderRoute: typeof CompareDataLayoutCompareRouteImport
-      parentRoute: typeof CompareDataLayoutRoute
-    }
-    '/compare-data/_layout/new': {
-      id: '/compare-data/_layout/new'
-      path: '/new'
-      fullPath: '/compare-data/new'
-      preLoaderRoute: typeof CompareDataLayoutNewRouteImport
-      parentRoute: typeof CompareDataLayoutRoute
-    }
-    '/contribute-data/_layout/': {
-      id: '/contribute-data/_layout/'
-      path: '/'
-      fullPath: '/contribute-data/'
-      preLoaderRoute: typeof ContributeDataLayoutIndexRouteImport
-      parentRoute: typeof ContributeDataLayoutRoute
-    }
-    '/contribute-data/_layout/new': {
-      id: '/contribute-data/_layout/new'
-      path: '/new'
-      fullPath: '/contribute-data/new'
-      preLoaderRoute: typeof ContributeDataLayoutNewRouteImport
-      parentRoute: typeof ContributeDataLayoutRoute
-    }
-    '/contribute-data/_layout/portal': {
-      id: '/contribute-data/_layout/portal'
-      path: '/portal'
-      fullPath: '/contribute-data/portal'
-      preLoaderRoute: typeof ContributeDataLayoutPortalRouteImport
-      parentRoute: typeof ContributeDataLayoutRoute
-    }
-    '/contribute-data/_layout/review': {
-      id: '/contribute-data/_layout/review'
-      path: '/review'
-      fullPath: '/contribute-data/review'
-      preLoaderRoute: typeof ContributeDataLayoutReviewRouteImport
-      parentRoute: typeof ContributeDataLayoutRoute
-    }
-    '/run-computation/_layout/': {
-      id: '/run-computation/_layout/'
-      path: '/'
-      fullPath: '/run-computation/'
-      preLoaderRoute: typeof RunComputationLayoutIndexRouteImport
-      parentRoute: typeof RunComputationLayoutRoute
-    }
-    '/run-computation/_layout/$id/_layout': {
-      id: '/run-computation/_layout/$id/_layout'
-      path: '/$id'
-      fullPath: '/run-computation/$id'
-      preLoaderRoute: typeof RunComputationLayoutIdLayoutRouteImport
-      parentRoute: typeof RunComputationLayoutRoute
-    }
-    '/run-computation/_layout/$id/_layout/data-inputs': {
-      id: '/run-computation/_layout/$id/_layout/data-inputs'
+    '/run-computation/$id/data-inputs': {
+      id: '/run-computation/$id/data-inputs'
       path: '/data-inputs'
       fullPath: '/run-computation/$id/data-inputs'
-      preLoaderRoute: typeof RunComputationLayoutIdLayoutDataInputsRouteImport
-      parentRoute: typeof RunComputationLayoutIdLayoutRoute
+      preLoaderRoute: typeof RunComputationIdDataInputsRouteImport
+      parentRoute: typeof RunComputationIdRouteRoute
     }
-    '/run-computation/_layout/$id/_layout/results': {
-      id: '/run-computation/_layout/$id/_layout/results'
+    '/run-computation/$id/results': {
+      id: '/run-computation/$id/results'
       path: '/results'
       fullPath: '/run-computation/$id/results'
-      preLoaderRoute: typeof RunComputationLayoutIdLayoutResultsRouteImport
-      parentRoute: typeof RunComputationLayoutIdLayoutRoute
+      preLoaderRoute: typeof RunComputationIdResultsRouteImport
+      parentRoute: typeof RunComputationIdRouteRoute
     }
-    '/run-computation/_layout/$id/_layout/running': {
-      id: '/run-computation/_layout/$id/_layout/running'
+    '/run-computation/$id/running': {
+      id: '/run-computation/$id/running'
       path: '/running'
       fullPath: '/run-computation/$id/running'
-      preLoaderRoute: typeof RunComputationLayoutIdLayoutRunningRouteImport
-      parentRoute: typeof RunComputationLayoutIdLayoutRoute
+      preLoaderRoute: typeof RunComputationIdRunningRouteImport
+      parentRoute: typeof RunComputationIdRouteRoute
     }
-    '/run-computation/_layout/$id/_layout/settings': {
-      id: '/run-computation/_layout/$id/_layout/settings'
+    '/run-computation/$id/settings': {
+      id: '/run-computation/$id/settings'
       path: '/settings'
       fullPath: '/run-computation/$id/settings'
-      preLoaderRoute: typeof RunComputationLayoutIdLayoutSettingsRouteImport
-      parentRoute: typeof RunComputationLayoutIdLayoutRoute
+      preLoaderRoute: typeof RunComputationIdSettingsRouteImport
+      parentRoute: typeof RunComputationIdRouteRoute
     }
   }
 }
 
-interface CompareDataLayoutRouteChildren {
-  CompareDataLayoutCompareRoute: typeof CompareDataLayoutCompareRoute
-  CompareDataLayoutNewRoute: typeof CompareDataLayoutNewRoute
-  CompareDataLayoutIndexRoute: typeof CompareDataLayoutIndexRoute
+interface CompareDataRouteRouteChildren {
+  CompareDataCompareRoute: typeof CompareDataCompareRoute
+  CompareDataNewRoute: typeof CompareDataNewRoute
+  CompareDataIndexRoute: typeof CompareDataIndexRoute
 }
 
-const CompareDataLayoutRouteChildren: CompareDataLayoutRouteChildren = {
-  CompareDataLayoutCompareRoute: CompareDataLayoutCompareRoute,
-  CompareDataLayoutNewRoute: CompareDataLayoutNewRoute,
-  CompareDataLayoutIndexRoute: CompareDataLayoutIndexRoute,
+const CompareDataRouteRouteChildren: CompareDataRouteRouteChildren = {
+  CompareDataCompareRoute: CompareDataCompareRoute,
+  CompareDataNewRoute: CompareDataNewRoute,
+  CompareDataIndexRoute: CompareDataIndexRoute,
 }
 
-const CompareDataLayoutRouteWithChildren =
-  CompareDataLayoutRoute._addFileChildren(CompareDataLayoutRouteChildren)
+const CompareDataRouteRouteWithChildren =
+  CompareDataRouteRoute._addFileChildren(CompareDataRouteRouteChildren)
 
-interface ContributeDataLayoutRouteChildren {
-  ContributeDataLayoutNewRoute: typeof ContributeDataLayoutNewRoute
-  ContributeDataLayoutPortalRoute: typeof ContributeDataLayoutPortalRoute
-  ContributeDataLayoutReviewRoute: typeof ContributeDataLayoutReviewRoute
-  ContributeDataLayoutIndexRoute: typeof ContributeDataLayoutIndexRoute
+interface ContributeDataRouteRouteChildren {
+  ContributeDataNewRoute: typeof ContributeDataNewRoute
+  ContributeDataPortalRoute: typeof ContributeDataPortalRoute
+  ContributeDataReviewRoute: typeof ContributeDataReviewRoute
+  ContributeDataIndexRoute: typeof ContributeDataIndexRoute
 }
 
-const ContributeDataLayoutRouteChildren: ContributeDataLayoutRouteChildren = {
-  ContributeDataLayoutNewRoute: ContributeDataLayoutNewRoute,
-  ContributeDataLayoutPortalRoute: ContributeDataLayoutPortalRoute,
-  ContributeDataLayoutReviewRoute: ContributeDataLayoutReviewRoute,
-  ContributeDataLayoutIndexRoute: ContributeDataLayoutIndexRoute,
+const ContributeDataRouteRouteChildren: ContributeDataRouteRouteChildren = {
+  ContributeDataNewRoute: ContributeDataNewRoute,
+  ContributeDataPortalRoute: ContributeDataPortalRoute,
+  ContributeDataReviewRoute: ContributeDataReviewRoute,
+  ContributeDataIndexRoute: ContributeDataIndexRoute,
 }
 
-const ContributeDataLayoutRouteWithChildren =
-  ContributeDataLayoutRoute._addFileChildren(ContributeDataLayoutRouteChildren)
+const ContributeDataRouteRouteWithChildren =
+  ContributeDataRouteRoute._addFileChildren(ContributeDataRouteRouteChildren)
 
-interface RunComputationLayoutIdLayoutRouteChildren {
-  RunComputationLayoutIdLayoutDataInputsRoute: typeof RunComputationLayoutIdLayoutDataInputsRoute
-  RunComputationLayoutIdLayoutResultsRoute: typeof RunComputationLayoutIdLayoutResultsRoute
-  RunComputationLayoutIdLayoutRunningRoute: typeof RunComputationLayoutIdLayoutRunningRoute
-  RunComputationLayoutIdLayoutSettingsRoute: typeof RunComputationLayoutIdLayoutSettingsRoute
+interface RunComputationIdRouteRouteChildren {
+  RunComputationIdDataInputsRoute: typeof RunComputationIdDataInputsRoute
+  RunComputationIdResultsRoute: typeof RunComputationIdResultsRoute
+  RunComputationIdRunningRoute: typeof RunComputationIdRunningRoute
+  RunComputationIdSettingsRoute: typeof RunComputationIdSettingsRoute
 }
 
-const RunComputationLayoutIdLayoutRouteChildren: RunComputationLayoutIdLayoutRouteChildren =
-  {
-    RunComputationLayoutIdLayoutDataInputsRoute:
-      RunComputationLayoutIdLayoutDataInputsRoute,
-    RunComputationLayoutIdLayoutResultsRoute:
-      RunComputationLayoutIdLayoutResultsRoute,
-    RunComputationLayoutIdLayoutRunningRoute:
-      RunComputationLayoutIdLayoutRunningRoute,
-    RunComputationLayoutIdLayoutSettingsRoute:
-      RunComputationLayoutIdLayoutSettingsRoute,
-  }
+const RunComputationIdRouteRouteChildren: RunComputationIdRouteRouteChildren = {
+  RunComputationIdDataInputsRoute: RunComputationIdDataInputsRoute,
+  RunComputationIdResultsRoute: RunComputationIdResultsRoute,
+  RunComputationIdRunningRoute: RunComputationIdRunningRoute,
+  RunComputationIdSettingsRoute: RunComputationIdSettingsRoute,
+}
 
-const RunComputationLayoutIdLayoutRouteWithChildren =
-  RunComputationLayoutIdLayoutRoute._addFileChildren(
-    RunComputationLayoutIdLayoutRouteChildren,
+const RunComputationIdRouteRouteWithChildren =
+  RunComputationIdRouteRoute._addFileChildren(
+    RunComputationIdRouteRouteChildren,
   )
 
-interface RunComputationLayoutRouteChildren {
-  RunComputationLayoutIndexRoute: typeof RunComputationLayoutIndexRoute
-  RunComputationLayoutIdLayoutRoute: typeof RunComputationLayoutIdLayoutRouteWithChildren
+interface RunComputationRouteRouteChildren {
+  RunComputationIdRouteRoute: typeof RunComputationIdRouteRouteWithChildren
+  RunComputationIndexRoute: typeof RunComputationIndexRoute
 }
 
-const RunComputationLayoutRouteChildren: RunComputationLayoutRouteChildren = {
-  RunComputationLayoutIndexRoute: RunComputationLayoutIndexRoute,
-  RunComputationLayoutIdLayoutRoute:
-    RunComputationLayoutIdLayoutRouteWithChildren,
+const RunComputationRouteRouteChildren: RunComputationRouteRouteChildren = {
+  RunComputationIdRouteRoute: RunComputationIdRouteRouteWithChildren,
+  RunComputationIndexRoute: RunComputationIndexRoute,
 }
 
-const RunComputationLayoutRouteWithChildren =
-  RunComputationLayoutRoute._addFileChildren(RunComputationLayoutRouteChildren)
+const RunComputationRouteRouteWithChildren =
+  RunComputationRouteRoute._addFileChildren(RunComputationRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   pagesIndexRoute: pagesIndexRoute,
-  CompareDataLayoutRoute: CompareDataLayoutRouteWithChildren,
-  ContributeDataLayoutRoute: ContributeDataLayoutRouteWithChildren,
+  CompareDataRouteRoute: CompareDataRouteRouteWithChildren,
+  ContributeDataRouteRoute: ContributeDataRouteRouteWithChildren,
+  RunComputationRouteRoute: RunComputationRouteRouteWithChildren,
   ExploreDataIdRoute: ExploreDataIdRoute,
   MonitorActivitiesCalendarRoute: MonitorActivitiesCalendarRoute,
   MonitorActivitiesDetailRoute: MonitorActivitiesDetailRoute,
-  RunComputationLayoutRoute: RunComputationLayoutRouteWithChildren,
   SearchDataRepositoriesIdRoute: SearchDataRepositoriesIdRoute,
   ExploreDataIndexRoute: ExploreDataIndexRoute,
   MonitorActivitiesIndexRoute: MonitorActivitiesIndexRoute,
