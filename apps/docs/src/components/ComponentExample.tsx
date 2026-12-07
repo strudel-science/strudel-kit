@@ -1,7 +1,5 @@
 import React, { useMemo } from "react";
 import CodeBlock from "@theme/CodeBlock";
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
 import { useColorMode } from "@docusaurus/theme-common";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -36,31 +34,41 @@ export default function ComponentExample({
   );
 
   return (
-    <Tabs>
-      <TabItem value="preview" label="Preview" default>
-        <ThemeProvider theme={muiTheme}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              p: 4,
-              border: 1,
-              borderColor: "divider",
-              borderRadius: 1,
-              bgcolor: "background.paper",
-              minHeight: 160,
-            }}
-          >
-            {children}
-          </Box>
-        </ThemeProvider>
-      </TabItem>
-      <TabItem value="code" label="Code">
-        <CodeBlock language={language} title={title}>
-          {code.trim()}
-        </CodeBlock>
-      </TabItem>
-    </Tabs>
+    <ThemeProvider theme={muiTheme}>
+      <Box
+        sx={{
+          border: 1,
+          borderColor: "divider",
+          borderRadius: 1,
+          bgcolor: "background.paper",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            p: 4,
+            minHeight: 160,
+          }}
+        >
+          {children}
+        </Box>
+        <Box
+          sx={{
+            borderTop: 1,
+            borderColor: "divider",
+            '& > div': {
+              borderRadius: 0,
+              marginBottom: 0,
+            }
+          }}
+        >
+          <CodeBlock language={language} title={title}>
+            {code.trim()}
+          </CodeBlock>
+        </Box>
+      </Box>
+    </ThemeProvider>
   );
 }
