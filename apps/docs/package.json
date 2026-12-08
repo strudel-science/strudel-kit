@@ -13,6 +13,10 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "docgen": "react-docgen",
     "gh-pages": "gh-pages -d build -e docs"
   },
@@ -42,6 +46,8 @@
     "@docusaurus/types": "3.2.0",
     "docusaurus-plugin-react-docgen-typescript": "^1.1.0",
     "gh-pages": "^6.1.1",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
     "react-docgen-typescript": "^2.2.2",
     "typescript": "~5.2.2"
   },

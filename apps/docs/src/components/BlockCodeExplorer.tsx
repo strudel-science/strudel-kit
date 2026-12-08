@@ -1,20 +1,20 @@
-import React, { useMemo, useState } from "react";
-import CodeBlock from "@theme/CodeBlock";
-import { useColorMode } from "@docusaurus/theme-common";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import Box from "@mui/material/Box";
-import Collapse from "@mui/material/Collapse";
-import List from "@mui/material/List";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import Typography from "@mui/material/Typography";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
-import FolderOpenOutlinedIcon from "@mui/icons-material/FolderOpenOutlined";
-import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
-import { Stack } from "@mui/material";
+import React, { useMemo, useState } from 'react';
+import CodeBlock from '@theme/CodeBlock';
+import { useColorMode } from '@docusaurus/theme-common';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Collapse from '@mui/material/Collapse';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Typography from '@mui/material/Typography';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
+import FolderOpenOutlinedIcon from '@mui/icons-material/FolderOpenOutlined';
+import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
+import { Stack } from '@mui/material';
 
 export interface RegistryBlockFile {
   path: string;
@@ -54,41 +54,41 @@ const HEADER_HEIGHT = 40;
 
 function normalizePath(file: RegistryBlockFile): string {
   const raw = file.target || file.path;
-  return raw.replace(/^~\/+/, "").replace(/^\/+/, "");
+  return raw.replace(/^~\/+/, '').replace(/^\/+/, '');
 }
 
 function getLanguageFromPath(filePath: string): string {
-  const ext = filePath.split(".").pop()?.toLowerCase() ?? "";
+  const ext = filePath.split('.').pop()?.toLowerCase() ?? '';
   switch (ext) {
-    case "tsx":
-      return "tsx";
-    case "ts":
-      return "ts";
-    case "jsx":
-      return "jsx";
-    case "js":
-    case "mjs":
-    case "cjs":
-      return "js";
-    case "json":
-      return "json";
-    case "css":
-      return "css";
-    case "html":
-      return "html";
-    case "md":
-    case "mdx":
-      return "markdown";
-    case "py":
-      return "python";
-    case "sh":
-    case "bash":
-      return "bash";
-    case "yml":
-    case "yaml":
-      return "yaml";
+    case 'tsx':
+      return 'tsx';
+    case 'ts':
+      return 'ts';
+    case 'jsx':
+      return 'jsx';
+    case 'js':
+    case 'mjs':
+    case 'cjs':
+      return 'js';
+    case 'json':
+      return 'json';
+    case 'css':
+      return 'css';
+    case 'html':
+      return 'html';
+    case 'md':
+    case 'mdx':
+      return 'markdown';
+    case 'py':
+      return 'python';
+    case 'sh':
+    case 'bash':
+      return 'bash';
+    case 'yml':
+    case 'yaml':
+      return 'yaml';
     default:
-      return "text";
+      return 'text';
   }
 }
 
@@ -100,9 +100,9 @@ function buildFileTree(files: NormalizedFile[]): {
   const folderPaths: string[] = [];
 
   for (const file of files) {
-    const parts = file.displayPath.split("/");
+    const parts = file.displayPath.split('/');
     let siblings = roots;
-    let currentPath = "";
+    let currentPath = '';
 
     parts.forEach((part, idx) => {
       currentPath = currentPath ? `${currentPath}/${part}` : part;
@@ -191,18 +191,18 @@ function TreeBranch({
                 <ListItemIcon sx={{ minWidth: 22 }}>
                   {isOpen ? (
                     <FolderOpenOutlinedIcon
-                      sx={{ fontSize: 16, color: "text.secondary" }}
+                      sx={{ fontSize: 16, color: 'text.secondary' }}
                     />
                   ) : (
                     <FolderOutlinedIcon
-                      sx={{ fontSize: 16, color: "text.secondary" }}
+                      sx={{ fontSize: 16, color: 'text.secondary' }}
                     />
                   )}
                 </ListItemIcon>
                 <ListItemText
                   primary={node.name}
                   primaryTypographyProps={{
-                    variant: "body2",
+                    variant: 'body2',
                     noWrap: true,
                     // sx: { fontSize: "0.82rem" },
                   }}
@@ -239,14 +239,14 @@ function TreeBranch({
               <InsertDriveFileOutlinedIcon
                 sx={{
                   fontSize: 15,
-                  color: isSelected ? "primary.main" : "text.secondary",
+                  color: isSelected ? 'primary.main' : 'text.secondary',
                 }}
               />
             </ListItemIcon>
             <ListItemText
               primary={node.name}
               primaryTypographyProps={{
-                variant: "body2",
+                variant: 'body2',
                 noWrap: true,
                 sx: {
                   // fontSize: "0.82rem",
@@ -271,7 +271,7 @@ export default function BlockCodeExplorer({
     () =>
       createTheme({
         palette: {
-          mode: colorMode === "dark" ? "dark" : "light",
+          mode: colorMode === 'dark' ? 'dark' : 'light',
         },
       }),
     [colorMode]
@@ -283,7 +283,7 @@ export default function BlockCodeExplorer({
         const displayPath = normalizePath(f);
         return {
           displayPath,
-          content: f.content ?? "",
+          content: f.content ?? '',
           language: getLanguageFromPath(displayPath),
         };
       }),
@@ -296,7 +296,7 @@ export default function BlockCodeExplorer({
   );
 
   const [selectedPath, setSelectedPath] = useState<string>(
-    () => normalizedFiles[0]?.displayPath ?? ""
+    () => normalizedFiles[0]?.displayPath ?? ''
   );
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     () => new Set(folderPaths)
@@ -329,29 +329,29 @@ export default function BlockCodeExplorer({
     <ThemeProvider theme={muiTheme}>
       <Box
         sx={{
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          height: { xs: "auto", md: height },
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          height: { xs: 'auto', md: height },
           border: 1,
-          borderColor: "divider",
+          borderColor: 'divider',
           borderRadius: 1,
-          overflow: "hidden",
-          bgcolor: "background.paper",
+          overflow: 'hidden',
+          bgcolor: 'background.paper',
           mb: 3,
         }}
       >
         {/* Left file tree sidebar */}
         <Box
           sx={{
-            width: { xs: "100%", md: 270 },
+            width: { xs: '100%', md: 270 },
             flexShrink: 0,
             borderRightWidth: { xs: 0, md: 1 },
-            borderRightStyle: "solid",
+            borderRightStyle: 'solid',
             borderBottomWidth: { xs: 1, md: 0 },
-            borderColor: "divider",
-            display: "flex",
-            flexDirection: "column",
-            maxHeight: { xs: 240, md: "100%" },
+            borderColor: 'divider',
+            display: 'flex',
+            flexDirection: 'column',
+            maxHeight: { xs: 240, md: '100%' },
           }}
         >
           <Stack
@@ -359,8 +359,8 @@ export default function BlockCodeExplorer({
               px: 1.5,
               py: 1,
               borderBottom: 1,
-              borderColor: "divider",
-              bgcolor: "action.hover",
+              borderColor: 'divider',
+              bgcolor: 'action.hover',
               height: HEADER_HEIGHT,
             }}
           >
@@ -368,14 +368,14 @@ export default function BlockCodeExplorer({
               variant="caption"
               sx={{
                 fontWeight: 600,
-                textTransform: "uppercase",
-                color: "text.secondary",
+                textTransform: 'uppercase',
+                color: 'text.secondary',
               }}
             >
               Files ({normalizedFiles.length})
             </Typography>
           </Stack>
-          <Box sx={{ overflowY: "auto", flex: 1, py: 0.5 }}>
+          <Box sx={{ overflowY: 'auto', flex: 1, py: 0.5 }}>
             <TreeBranch
               nodes={roots}
               depth={0}
@@ -392,9 +392,9 @@ export default function BlockCodeExplorer({
           sx={{
             flex: 1,
             minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
           }}
         >
           <Stack
@@ -402,17 +402,17 @@ export default function BlockCodeExplorer({
               px: 2,
               py: 1,
               borderBottom: 1,
-              borderColor: "divider",
-              bgcolor: "action.hover",
+              borderColor: 'divider',
+              bgcolor: 'action.hover',
               height: HEADER_HEIGHT,
             }}
           >
             <Typography
               noWrap
               sx={{
-                display: "block",
-                color: "text.secondary",
-                fontSize: "0.875rem",
+                display: 'block',
+                color: 'text.secondary',
+                fontSize: '0.875rem',
               }}
             >
               {activeFile.displayPath}
@@ -421,14 +421,14 @@ export default function BlockCodeExplorer({
           <Box
             sx={{
               flex: 1,
-              overflow: "auto",
-              "& > div": {
+              overflow: 'auto',
+              '& > div': {
                 margin: 0,
                 borderRadius: 0,
-                boxShadow: "none",
-                minHeight: "100%",
+                boxShadow: 'none',
+                minHeight: '100%',
               },
-              "& pre": {
+              '& pre': {
                 margin: 0,
                 borderRadius: 0,
               },

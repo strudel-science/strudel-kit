@@ -1,6 +1,6 @@
-import React from "react";
-import CodeBlock from "@theme/CodeBlock";
-import Box from "@mui/material/Box";
+import React from 'react';
+import CodeBlock from '@theme/CodeBlock';
+import Box from '@mui/material/Box';
 
 interface ComponentExampleProps {
   /** The rendered example component */
@@ -17,22 +17,22 @@ export default function ComponentExample({
   children,
   code,
   title,
-  language = "tsx",
+  language = 'tsx',
 }: ComponentExampleProps) {
   return (
     <Box
       sx={{
         border: 1,
-        borderColor: "divider",
+        borderColor: 'divider',
         borderRadius: 1,
-        bgcolor: "background.paper",
+        bgcolor: 'background.paper',
       }}
     >
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           p: 4,
           minHeight: 160,
         }}
@@ -42,11 +42,11 @@ export default function ComponentExample({
       <Box
         sx={{
           borderTop: 1,
-          borderColor: "divider",
+          borderColor: 'divider',
           '& > div': {
             borderRadius: 0,
             marginBottom: 0,
-          }
+          },
         }}
       >
         <CodeBlock language={language} title={title}>

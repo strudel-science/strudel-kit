@@ -9,7 +9,6 @@ const sidebars: SidebarsConfig = {
       items: [
         'overview',
         'installation',
-        'quickstart',
         'templates',
         'task-flows',
         'components',

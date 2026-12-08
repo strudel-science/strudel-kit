@@ -39,3 +39,21 @@ The template uses a curated tech stack and structure. The registry pieces expect
 - [Vite](https://vite.dev/) provides the development server and production build.
 - [Tanstack Router](https://tanstack.com/router/latest) provides file-based page routing.
 - [Tanstack Query](https://tanstack.com/query/latest) loads, caches, and mutates server data.
+
+## Quickstart
+
+### Generate a frontend base-app from the template
+
+```bash
+npx tiged@latest strudel-science/strudel-kit/templates/fastapi-react/frontend my-frontend-app
+```
+
+### Add what you need from the strudel registry
+
+```
+cd my-frontend-app
+```
+
+```bash
+npx shadcn@latest add @strudel/explore-data
+```

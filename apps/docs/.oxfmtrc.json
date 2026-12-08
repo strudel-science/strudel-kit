@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 80,
+  "semi": true,
+  "trailingComma": "es5",
+  "singleQuote": true,
+  "endOfLine": "lf",
+  "ignorePatterns": [
+    ".docusaurus",
+    "build",
+    "components.json",
+    "package-lock.json",
+    "*.mdx",
+    "*.md"
+  ]
+}
