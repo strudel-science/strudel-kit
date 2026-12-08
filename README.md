@@ -8,6 +8,9 @@ The kit provides project scaffolding, tech stack curation, UI templates, fronten
 
 [Browse the docs!](https://strudel.science/strudel-kit/docs/)
 
+![Home page of STRUDEL Kit template](images/home.png)
+![Explore Data task flow template from the STRUDEL Kit](images/explore-data-task-flow.png)
+
 ## Contributions
 
 STRUDEL Kit welcomes contributions of all kinds! Learn how to submit suggestions and changes in [CONTRIBUTING.md](https://github.com/strudel-science/strudel-kit/blob/main/CONTRIBUTING.md).
