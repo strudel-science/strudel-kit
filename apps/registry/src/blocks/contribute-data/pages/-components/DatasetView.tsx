@@ -37,6 +37,7 @@ const columns: GridColDef[] = [
 export const DatasetView: React.FC = () => {
   return (
     <Paper
+      elevation={0}
       sx={{
         height: '100%',
         padding: 2,

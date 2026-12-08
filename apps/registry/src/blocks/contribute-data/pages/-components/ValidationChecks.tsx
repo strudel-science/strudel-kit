@@ -12,6 +12,7 @@ export const ValidationChecks: React.FC = () => {
 
   return (
     <Paper
+      elevation={0}
       sx={{
         height: '100%',
         padding: 2,

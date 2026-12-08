@@ -64,7 +64,7 @@ function ActivityList() {
             Experiments test
           </Typography>
         </Stack>
-        <Paper>
+        <Paper elevation={0}>
           <DataGrid
             rows={experiments || []}
             // CUSTOMIZE: data source unique ID field

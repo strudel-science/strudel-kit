@@ -47,7 +47,7 @@ export const DataListCard: React.FC<DataListCardProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          bgcolor: 'grey.900',
+          bgcolor: 'grey.500',
           height: 70,
           width: 70,
         }}

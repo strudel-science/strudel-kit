@@ -76,11 +76,11 @@ function DatasetDetail() {
     queryMode: 'client',
     staticParams: null,
   });
-  const datasetTitle = data ? data.title : 'Not Found';
+  const datasetTitle = data ? data.title as string : 'Not Found';
   const [dataTabsValue, setDataTabsValue] = React.useState('1');
 
   const handleDataTabsChange = (
-    event: React.SyntheticEvent,
+    _event: React.SyntheticEvent,
     newValue: string
   ) => {
     setDataTabsValue(newValue);
@@ -97,11 +97,11 @@ function DatasetDetail() {
         }}
       />
       <Container maxWidth="xl">
-        <Grid container spacing={1} sx={{ pt: 1, pr: 2, pb: 2, pl: 2 }}>
+        <Grid container spacing={2}>
           {data && (
             <>
               <Grid size={{ md: 8, xs: 12 }}>
-                <Paper sx={{ mb: 1 }}>
+                <Paper elevation={0} sx={{ mb: 2 }}>
                   <Stack spacing={2} p={2}>
                     <Stack spacing={2} direction="row">
                       <Box>
@@ -140,7 +140,7 @@ function DatasetDetail() {
                     </Box>
                   </Stack>
                 </Paper>
-                <Paper>
+                <Paper elevation={0}>
                   <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                     <Tabs
                       value={dataTabsValue}
@@ -176,7 +176,7 @@ function DatasetDetail() {
                 </Paper>
               </Grid>
               <Grid size={{ md: 4, xs: 12 }}>
-                <Paper>
+                <Paper elevation={0}>
                   <Stack spacing={2} p={2}>
                     <Box>
                       <Typography variant="h6" component="h2" mb={1}>
@@ -187,7 +187,7 @@ function DatasetDetail() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          bgcolor: 'grey.900',
+                          bgcolor: 'grey.500',
                           height: 300,
                         }}
                       >

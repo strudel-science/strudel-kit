@@ -34,7 +34,7 @@ export const MetadataPanel: React.FC = () => {
    * Content to render on the page for this component
    */
   return (
-    <Paper>
+    <Paper elevation={0}>
       <Box
         sx={{
           padding: 2,

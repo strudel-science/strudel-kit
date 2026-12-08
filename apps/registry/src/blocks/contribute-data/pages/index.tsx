@@ -28,6 +28,7 @@ function Register() {
       }}
     >
       <Paper
+        elevation={0}
         sx={{
           padding: 2,
         }}

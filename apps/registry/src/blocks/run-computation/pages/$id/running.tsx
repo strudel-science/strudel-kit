@@ -88,7 +88,7 @@ function RunningComputationPage() {
           mt: 4,
         }}
       >
-        <Paper sx={{ padding: 6, textAlign: 'center' }}>
+        <Paper elevation={0} sx={{ padding: 6, textAlign: 'center' }}>
           {running && (
             <Stack spacing={6}>
               <Typography variant="h6" component="h2">

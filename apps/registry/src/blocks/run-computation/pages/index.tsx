@@ -7,10 +7,10 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
-import { DataGrid } from '@mui/x-data-grid';
 import { NewScenarioModal } from './-components/NewScenarioModal';
 import { useRunComputation } from './-context/ContextProvider';
 import { createFileRoute } from '@tanstack/react-router';
+import { ScientificDataGrid } from '@/components/ScientificDataGrid';
 
 export const Route = createFileRoute('/run-computation/')({
   component: ListPage,
@@ -40,7 +40,7 @@ function ListPage() {
           mt: 4,
         }}
       >
-        <Paper>
+        <Paper elevation={0}>
           <Stack
             direction="row"
             spacing={2}
@@ -73,12 +73,15 @@ function ListPage() {
               setModalOpen={setModalOpen}
             />
           </Stack>
-          <DataGrid
+          <ScientificDataGrid
             rows={state.list.table.data}
             getRowId={(row) => row[state.list.table.dataIdField]}
             columns={state.list.table.columns}
             disableColumnSelector
             disableRowSelectionOnClick
+            sx={{
+              border: 0,
+            }}
           />
         </Paper>
       </Container>

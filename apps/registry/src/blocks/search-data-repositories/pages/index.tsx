@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Stack } from '@mui/material';
+import { Box, Paper, Stack } from '@mui/material';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { PageHeader } from '@/components/PageHeader';
@@ -110,14 +110,14 @@ function DatasetExplorer() {
           pageTitle="Search Data Repositories App"
           description="Description of this app section"
           sx={{
-            marginBottom: 1,
             padding: 2,
           }}
         />
-        <Box>
+        <Box sx={{ padding: 2 }}>
           <Stack spacing={2} direction="row">
             {showFiltersPanel && (
-              <Box
+              <Paper
+                elevation={0}
                 sx={{
                   width: '350px',
                 }}
@@ -126,7 +126,7 @@ function DatasetExplorer() {
                   filterConfigs={filterConfigs}
                   onClose={handleCloseFilters}
                 />
-              </Box>
+              </Paper>
             )}
             <Box
               sx={{

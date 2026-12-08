@@ -151,7 +151,7 @@ function DataInputsPage() {
               mt: 4,
             }}
           >
-            <Paper>
+            <Paper elevation={0}>
               <DataGrid
                 rows={state.inputs.table.data || []}
                 getRowId={(row) => row[state.inputs.table.dataIdField]}

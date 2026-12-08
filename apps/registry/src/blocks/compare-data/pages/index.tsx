@@ -59,18 +59,18 @@ function ScenarioList() {
           </Stack>
         }
         sx={{
-          padding: 3,
+          padding: 2,
           backgroundColor: 'white',
         }}
       />
       <Container
         maxWidth="xl"
         sx={{
-          paddingTop: 3,
-          paddingBottom: 3,
+          paddingTop: 2,
+          paddingBottom: 2,
         }}
       >
-        <Paper>
+        <Paper elevation={0}>
           <ScientificDataGrid
             rows={state.data}
             getRowId={(row) => row[state.dataIdField]}

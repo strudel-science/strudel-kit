@@ -186,17 +186,17 @@ function ResultsPage() {
           >
             <Grid container spacing={4}>
               <Grid size={{ sm: 6 }}>
-                <Paper>
+                <Paper elevation={0}>
                   <Plot data={state.results.lineChart.data} layout={{}} />
                 </Paper>
               </Grid>
               <Grid size={{ sm: 6 }}>
-                <Paper>
+                <Paper elevation={0}>
                   <Plot data={state.results.barChart.data} layout={{}} />
                 </Paper>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Paper>
+                <Paper elevation={0}>
                   <DataGrid
                     rows={state.results.table.data || []}
                     getRowId={(row) => row[state.results.table.dataIdField]}

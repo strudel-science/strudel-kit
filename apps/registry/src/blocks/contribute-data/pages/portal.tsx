@@ -88,7 +88,7 @@ function ContributorPortal() {
             </Button>
           </AppLink>
         </Stack>
-        <Paper>
+        <Paper elevation={0}>
           <DataGrid
             rows={datasets || []}
             // CUSTOMIZE: the data ID field

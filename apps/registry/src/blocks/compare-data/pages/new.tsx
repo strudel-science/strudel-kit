@@ -59,18 +59,19 @@ function NewScenario() {
           </Stack>
         }
         sx={{
-          padding: 3,
+          padding: 2,
           backgroundColor: 'white',
         }}
       />
       <Container
         maxWidth="xl"
         sx={{
-          marginTop: 3,
-          marginBottom: 3,
+          marginTop: 2,
+          marginBottom: 2,
         }}
       >
         <Paper
+          elevation={0}
           sx={{
             padding: 2,
           }}

@@ -136,6 +136,7 @@ const getGridColumns = (columns: ScientificDataGridColDef[]) => {
 export const ScientificDataGrid: React.FC<ScientificDataGridProps> = ({
   rows,
   columns,
+  sx,
   ...rest
 }) => {
   return (
@@ -160,6 +161,7 @@ export const ScientificDataGrid: React.FC<ScientificDataGridProps> = ({
         '& .MuiDataGrid-overlayWrapper': {
           minHeight: '4rem',
         },
+        ...sx,
       }}
       {...rest}
     />

@@ -88,7 +88,7 @@ function ActivityDetail() {
         <Box>
           <Grid container spacing={2}>
             <Grid size={{ md: 6 }}>
-              <Paper>
+              <Paper elevation={0}>
                 {experiment && (
                   <DataGrid
                     rows={experiment.events}
@@ -109,6 +109,7 @@ function ActivityDetail() {
             <Grid size={{ md: 6 }}>
               <Stack spacing={2}>
                 <Paper
+                  elevation={0}
                   sx={{
                     padding: 2,
                   }}
@@ -144,6 +145,7 @@ function ActivityDetail() {
                   </Stack>
                 </Paper>
                 <Paper
+                  elevation={0}
                   sx={{
                     padding: 2,
                   }}
