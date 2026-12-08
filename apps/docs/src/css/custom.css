@@ -20,7 +20,7 @@ html[data-theme='dark'] {
   --ifm-code-font-size: 95%;
   --ifm-background-color: var(--mui-palette-background-default);
   --ifm-background-surface-color: var(--mui-palette-background-paper);
-  --ifm-font-family-base: 'Avenir Next', Helvetica, Arial, sans-serif;
+  --ifm-font-family-base: 'Avenir Next', sans-serif, Helvetica, Arial;
 }
 
 :root {
