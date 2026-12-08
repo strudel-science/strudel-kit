@@ -3,7 +3,10 @@ title: Compare Data
 hide_table_of_contents: true
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
 import compareDataBlock from '@registry-r/compare-data.json';
 
 # Compare Data
@@ -14,6 +17,14 @@ import compareDataBlock from '@registry-r/compare-data.json';
 npx shadcn@latest add @strudel/compare-data
 ```
 
-## Source Code
-
-<BlockCodeExplorer block={compareDataBlock} />
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/compare-data"
+      title="Compare Data live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={compareDataBlock} />
+  </TabItem>
+</Tabs>

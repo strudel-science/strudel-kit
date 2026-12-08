@@ -3,7 +3,10 @@ title: Run Computation
 hide_table_of_contents: true
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
 import runComputationBlock from '@registry-r/run-computation.json';
 
 # Run Computation
@@ -14,6 +17,14 @@ import runComputationBlock from '@registry-r/run-computation.json';
 npx shadcn@latest add @strudel/run-computation
 ```
 
-## Source Code
-
-<BlockCodeExplorer block={runComputationBlock} />
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/run-computation"
+      title="Run Computation live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={runComputationBlock} />
+  </TabItem>
+</Tabs>
