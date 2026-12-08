@@ -187,7 +187,7 @@ function DatasetDetail() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          bgcolor: 'neutral.dark',
+                          bgcolor: 'grey.900',
                           height: 300,
                         }}
                       >

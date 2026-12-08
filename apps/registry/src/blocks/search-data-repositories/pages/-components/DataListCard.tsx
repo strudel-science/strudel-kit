@@ -35,7 +35,7 @@ export const DataListCard: React.FC<DataListCardProps> = ({
         padding: 1,
         transition: '0.25s',
         '&:hover': {
-          bgcolor: 'neutral.light',
+          bgcolor: 'grey.50',
         },
         '&.selected': {
           bgcolor: blue[50],
@@ -47,7 +47,7 @@ export const DataListCard: React.FC<DataListCardProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          bgcolor: 'neutral.dark',
+          bgcolor: 'grey.900',
           height: 70,
           width: 70,
         }}

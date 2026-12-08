@@ -43,7 +43,7 @@ function RunningComputationPage() {
           backgroundColor: 'white',
           padding: 2,
           borderBottom: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
         }}
       >
         <Stepper activeStep={1} sx={{ maxWidth: 850 }}>
@@ -95,7 +95,7 @@ function RunningComputationPage() {
                 {/* CUSTOMIZE: in progress title */}
                 Running Optimization
               </Typography>
-              <Box color="neutral.dark">
+              <Box color="grey.900">
                 {/* CUSTOMIZE: in progress description */}
                 <Typography>This could take several minutes.</Typography>
                 <Typography>
@@ -104,7 +104,7 @@ function RunningComputationPage() {
                 </Typography>
               </Box>
               <LinearProgress variant="indeterminate" sx={{ height: 10 }} />
-              <Typography color="neutral.dark">
+              <Typography color="grey.900">
                 Started 05/24/2023 12:32:33
               </Typography>
             </Stack>
@@ -114,7 +114,7 @@ function RunningComputationPage() {
               <Typography variant="h6" component="h2">
                 Complete
               </Typography>
-              <Box color="neutral.dark">
+              <Box color="grey.900">
                 <Typography>Your results are ready to view.</Typography>
               </Box>
               <AppLink to="/run-computation/$id/results" params={{ id: 'new' }}>
@@ -126,7 +126,7 @@ function RunningComputationPage() {
                   Continue to Results
                 </Button>
               </AppLink>
-              <Typography color="neutral.dark">
+              <Typography color="grey.900">
                 Started 05/24/2023 9:32:33 AM, Ended 05/24/2023 11:47:03 AM
               </Typography>
             </Stack>

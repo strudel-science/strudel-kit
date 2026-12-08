@@ -17,7 +17,7 @@ export const LinearMeter: React.FC<LinearProgressProps> = (props) => {
         height: 10,
         borderRadius: 5,
         [`&.${linearProgressClasses.colorPrimary}`]: {
-          backgroundColor: 'neutral.dark',
+          backgroundColor: 'grey.900',
         },
         [`& .${linearProgressClasses.bar}`]: {
           borderRadius: 5,

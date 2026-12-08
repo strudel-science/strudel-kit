@@ -37,7 +37,7 @@ export const LabelValueTable: React.FC<LabelValueTableProps> = ({
               scope="row"
               sx={{
                 border: 0,
-                color: 'neutral.dark',
+                color: 'grey.900',
                 pl: 0,
               }}
             >

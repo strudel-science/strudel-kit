@@ -29,7 +29,7 @@ function ComputationLayout() {
           sx={{
             backgroundColor: 'white',
             borderBottom: '1px solid',
-            borderColor: 'neutral.main',
+            borderColor: 'divider',
           }}
         >
           <Toolbar variant="dense">

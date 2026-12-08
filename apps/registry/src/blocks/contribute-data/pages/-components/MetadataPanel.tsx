@@ -39,7 +39,7 @@ export const MetadataPanel: React.FC = () => {
         sx={{
           padding: 2,
           borderBottom: '1px solid',
-          borderBottomColor: 'neutral.main',
+          borderBottomColor: 'divider',
         }}
       >
         <Typography fontWeight="bold" component="h2">
@@ -51,7 +51,7 @@ export const MetadataPanel: React.FC = () => {
           component="aside"
           sx={{
             borderRight: '1px solid',
-            borderRightColor: 'neutral.main',
+            borderRightColor: 'divider',
             width: '150px',
           }}
         >
@@ -73,12 +73,12 @@ export const MetadataPanel: React.FC = () => {
               spacing={3}
               sx={{
                 borderBottom: '1px solid',
-                borderBottomColor: 'neutral.main',
+                borderBottomColor: 'divider',
                 paddingBottom: 2,
               }}
             >
               {/* CUSTOMIZE: the metdata fields */}
-              <Typography color="neutral.dark" fontWeight="bold">
+              <Typography color="grey.900" fontWeight="bold">
                 Overview
               </Typography>
               <TextField
@@ -125,11 +125,11 @@ export const MetadataPanel: React.FC = () => {
               spacing={3}
               sx={{
                 borderBottom: '1px solid',
-                borderBottomColor: 'neutral.main',
+                borderBottomColor: 'divider',
                 paddingBottom: 2,
               }}
             >
-              <Typography color="neutral.dark" fontWeight="bold">
+              <Typography color="grey.900" fontWeight="bold">
                 Dates
               </Typography>
               <Stack spacing={2} direction="row">
@@ -156,7 +156,7 @@ export const MetadataPanel: React.FC = () => {
               </Stack>
             </Stack>
             <Stack spacing={3}>
-              <Typography color="neutral.dark" fontWeight="bold">
+              <Typography color="grey.900" fontWeight="bold">
                 Contacts
               </Typography>
               <TextField

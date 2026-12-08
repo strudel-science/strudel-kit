@@ -72,7 +72,7 @@ function ScenarioComparison() {
           sx={{
             '& .MuiDataGrid-columnHeader, .MuiDataGrid-cell': {
               borderRight: '1px solid',
-              borderRightColor: 'neutral.main',
+              borderRightColor: 'divider',
             },
             '& .compare-data--metric': {
               fontWeight: 'bold',

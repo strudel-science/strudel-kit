@@ -52,7 +52,7 @@ export const ValidationChecks: React.FC = () => {
                 <Typography variant="body2" color="success.main">
                   Passed: 22 checks
                 </Typography>
-                <Typography variant="body2" color="neutral.dark">
+                <Typography variant="body2" color="grey.900">
                   Warning: 2 checks
                 </Typography>
               </Stack>

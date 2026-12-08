@@ -49,7 +49,7 @@ function DataInputsPage() {
           backgroundColor: 'white',
           padding: 2,
           borderBottom: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
         }}
       >
         <Stepper activeStep={0} sx={{ maxWidth: 850 }}>
@@ -167,7 +167,7 @@ function DataInputsPage() {
         sx={{
           backgroundColor: 'white',
           borderTop: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
           bottom: 0,
           padding: 2,
           position: 'fixed',

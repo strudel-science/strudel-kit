@@ -82,7 +82,7 @@ function ResultsPage() {
           backgroundColor: 'white',
           padding: 2,
           borderBottom: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
         }}
       >
         <Stepper activeStep={2} sx={{ maxWidth: 850 }}>
@@ -214,7 +214,7 @@ function ResultsPage() {
         sx={{
           backgroundColor: 'white',
           borderTop: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
           bottom: 0,
           padding: 2,
           position: 'fixed',

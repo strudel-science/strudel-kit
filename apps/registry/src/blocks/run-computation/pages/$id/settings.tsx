@@ -43,7 +43,7 @@ function SettingsPage() {
           backgroundColor: 'white',
           padding: 2,
           borderBottom: '1px solid',
-          borderColor: 'neutral.main',
+          borderColor: 'divider',
         }}
       >
         <Stepper activeStep={1} sx={{ maxWidth: 850 }}>

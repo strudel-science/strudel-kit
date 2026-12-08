@@ -163,7 +163,7 @@ export const DataListPanel: React.FC<DataListPanelProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              bgcolor: 'neutral.dark',
+              bgcolor: 'grey.900',
               height: 700,
               width: 400,
             }}
