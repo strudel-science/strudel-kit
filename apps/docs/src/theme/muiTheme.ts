@@ -6,8 +6,22 @@ export const muiTheme = extendTheme({
       palette: {
         primary: {
           main: '#0143cf',
-          light: '#d6b5ff',
-          dark: '#180333',
+        },
+        secondary: {
+          main: '#180333',
+        },
+        info: {
+          main: '#D6B5FF',
+          light: '#F7F0FF',
+        },
+        success: {
+          main: '#C8E6C9',
+        },
+        warning: {
+          main: '#FFE0B2',
+        },
+        error: {
+          main: '#FF4D4D',
         },
         background: {
           default: '#ffffff',
@@ -27,6 +41,21 @@ export const muiTheme = extendTheme({
           main: '#d6b5ff',
           light: '#f7f0ff',
           dark: '#4f4063',
+        },
+        secondary: {
+          main: '#0143cf',
+        },
+        info: {
+          main: '#180333',
+        },
+        success: {
+          main: '#C8E6C9',
+        },
+        warning: {
+          main: '#FFE0B2',
+        },
+        error: {
+          main: '#FF4D4D',
         },
         background: {
           default: '#1e1e24',
