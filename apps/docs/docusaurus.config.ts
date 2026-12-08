@@ -206,10 +206,7 @@ const config: Config = {
       searchPagePath: 'search',
     },
   } satisfies Preset.ThemeConfig,
-  themes: [
-    '@saucelabs/theme-github-codeblock',
-    '@docusaurus/theme-live-codeblock',
-  ],
+  themes: ['@saucelabs/theme-github-codeblock'],
   plugins: [
     ['docusaurus-plugin-react-docgen-typescript', options],
     registryAliasPlugin,

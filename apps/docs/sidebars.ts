@@ -13,6 +13,12 @@ const sidebars: SidebarsConfig = {
         'task-flows',
         'components',
         'hooks-and-utils',
+        {
+          type: 'category',
+          label: 'Resources',
+          collapsible: true,
+          items: ['resources/usage-with-ai', 'resources/external-resources'],
+        },
       ],
     },
     {

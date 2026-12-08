@@ -6,21 +6,13 @@ import { useColorScheme } from '@mui/material';
 
 type Props = WrapperProps<typeof ColorModeToggleType>;
 
-export default function ColorModeToggleWrapper(props: Props): JSX.Element {
-  // Get the MUI hook
+export default function ColorModeToggleWrapper(props: Props): React.ReactNode {
   const { setMode } = useColorScheme();
-
-  // Extract the docusaurus theme from the component properties
   const { value } = props;
 
-  // Whenever the theme changes in docusaurus, trigger the change in MUI
   useEffect(() => {
-    setMode(value);
+    setMode(value ?? 'system');
   }, [value, setMode]);
 
-  return (
-    <>
-      <ColorModeToggle {...props} />
-    </>
-  );
+  return <ColorModeToggle {...props} />;
 }

@@ -8,8 +8,10 @@ import { muiTheme } from './muiTheme';
 function Root({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {getInitColorSchemeScript()}
-      <CssVarsProvider theme={muiTheme}>{children}</CssVarsProvider>
+      {getInitColorSchemeScript({ defaultMode: 'dark' })}
+      <CssVarsProvider theme={muiTheme} defaultMode="dark">
+        {children}
+      </CssVarsProvider>
     </>
   );
 }
