@@ -1,0 +1,1042 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "strudel",
+  "homepage": "https://strudel.science/strudel-kit",
+  "items": [
+    {
+      "name": "strudel-utils",
+      "type": "registry:lib",
+      "title": "STRUDEL Utilities",
+      "description": "Utility functions and constants for chemical formula parsing and filter value checks.",
+      "files": [
+        {
+          "path": "src/lib/strudel-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "filter-types",
+      "type": "registry:lib",
+      "title": "Filter Types",
+      "description": "TypeScript types for STRUDEL filter configurations, operators, and data cards.",
+      "files": [
+        {
+          "path": "src/lib/filters.types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "array-with-popover",
+      "type": "registry:component",
+      "title": "Array With Popover",
+      "description": "Display arrays of values with an expandable MUI Popover for overflow items.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/ArrayWithPopover/ArrayWithPopover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ArrayWithPopover/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cell-with-popover",
+      "type": "registry:component",
+      "title": "Cell With Popover",
+      "description": "Table cell wrapper that reveals full cell content in a MUI Popover on click.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/CellWithPopover/CellWithPopover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/CellWithPopover/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-list",
+      "type": "registry:component",
+      "title": "Checkbox List",
+      "description": "MUI checkbox list filter control with multi-select support.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/CheckboxList/CheckboxList.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/CheckboxList/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chemical-formula",
+      "type": "registry:component",
+      "title": "Chemical Formula",
+      "description": "Render chemical formulas with properly formatted subscripts using MUI Typography.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "registryDependencies": ["@strudel/strudel-utils"],
+      "files": [
+        {
+          "path": "src/components/ChemicalFormula/ChemicalFormula.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ChemicalFormula/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filter-context",
+      "type": "registry:component",
+      "title": "Filter Context",
+      "description": "React context provider and useFilters hook for managing active filter state.",
+      "registryDependencies": ["@strudel/filter-types"],
+      "files": [
+        {
+          "path": "src/components/FilterContext/FilterContext.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FilterContext/useFilters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FilterContext/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range Slider",
+      "description": "MUI dual-thumb range slider filter control.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/RangeSlider/RangeSlider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/RangeSlider/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filter-field",
+      "type": "registry:component",
+      "title": "Filter Field",
+      "description": "Individual filter field supporting CheckboxList, RangeSlider, DateRange, and TextField controls.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-date-pickers",
+        "@emotion/react",
+        "@emotion/styled",
+        "dayjs"
+      ],
+      "registryDependencies": [
+        "@strudel/checkbox-list",
+        "@strudel/range-slider",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/strudel-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/FilterField/FilterField.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FilterField/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filter-group",
+      "type": "registry:component",
+      "title": "Filter Group",
+      "description": "Collapsible MUI accordion group for organizing related FilterField controls.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "registryDependencies": [
+        "@strudel/filter-context",
+        "@strudel/filter-field",
+        "@strudel/strudel-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/FilterGroup/FilterGroup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FilterGroup/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "type": "registry:component",
+      "title": "Filters",
+      "description": "Container component for filter controls with active count, reset, and optional close action.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "registryDependencies": [
+        "@strudel/filter-context",
+        "@strudel/strudel-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/Filters/Filters.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/Filters/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filters-panel",
+      "type": "registry:component",
+      "title": "Filters Panel",
+      "description": "Config-driven filter panel that renders Filters and FilterField components from FilterConfig definitions.",
+      "registryDependencies": [
+        "@strudel/filters",
+        "@strudel/filter-field",
+        "@strudel/filter-types"
+      ],
+      "files": [
+        {
+          "path": "src/components/FiltersPanel/FiltersPanel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FiltersPanel/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-wrapper",
+      "type": "registry:component",
+      "title": "Image Wrapper",
+      "description": "Responsive MUI Box wrapper for scaling images by relative width or height.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/ImageWrapper/ImageWrapper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ImageWrapper/ImageWrapper.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ImageWrapper/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "label-value-table",
+      "type": "registry:component",
+      "title": "Label Value Table",
+      "description": "Two-column MUI Table for displaying flat lists of label-value pairs.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/LabelValueTable/LabelValueTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/LabelValueTable/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "linear-meter",
+      "type": "registry:component",
+      "title": "Linear Meter",
+      "description": "Segmented horizontal progress meter built with MUI Box and Stack.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/LinearMeter/LinearMeter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/LinearMeter/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "link-card",
+      "type": "registry:component",
+      "title": "Link Card",
+      "description": "Clickable MUI Card with optional image, label, and description.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/LinkCard/LinkCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/LinkCard/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scientific-data-grid",
+      "type": "registry:component",
+      "title": "Scientific Data Grid",
+      "description": "MUI X DataGrid enhanced with units, significant figures, chemical formulas, and popover cells.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "registryDependencies": [
+        "@strudel/array-with-popover",
+        "@strudel/cell-with-popover",
+        "@strudel/chemical-formula",
+        "@strudel/strudel-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ScientificDataGrid/ScientificDataGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ScientificDataGrid/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "query-params-utils",
+      "type": "registry:lib",
+      "title": "Query Params Utilities",
+      "description": "Utility functions for building filter URL query parameters and fetching local CSV/TSV/JSON or remote API data.",
+      "dependencies": ["d3-fetch"],
+      "devDependencies": ["@types/d3-fetch"],
+      "registryDependencies": ["@strudel/filter-types"],
+      "files": [
+        {
+          "path": "src/lib/query-params.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "filter-utils",
+      "type": "registry:lib",
+      "title": "Filter Utilities",
+      "description": "Client-side data filtering utilities for search text and STRUDEL FilterConfig definitions.",
+      "dependencies": ["dayjs"],
+      "registryDependencies": ["@strudel/filter-types"],
+      "files": [
+        {
+          "path": "src/lib/filters.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "string-utils",
+      "type": "registry:lib",
+      "title": "String & Route Utilities",
+      "description": "String formatting and TanStack Router route classification utilities.",
+      "dependencies": ["@tanstack/react-router"],
+      "files": [
+        {
+          "path": "src/lib/string.utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-list-query",
+      "type": "registry:hook",
+      "title": "useListQuery Hook",
+      "description": "TanStack Query hook for fetching paginated and filtered list data in client or server mode.",
+      "dependencies": ["@tanstack/react-query"],
+      "registryDependencies": [
+        "@strudel/filter-types",
+        "@strudel/query-params-utils"
+      ],
+      "files": [
+        {
+          "path": "src/hooks/useListQuery.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-detail-query",
+      "type": "registry:hook",
+      "title": "useDetailQuery Hook",
+      "description": "TanStack Query hook for fetching a single detail record by ID in client or server mode.",
+      "dependencies": ["@tanstack/react-query"],
+      "registryDependencies": ["@strudel/query-params-utils"],
+      "files": [
+        {
+          "path": "src/hooks/useDetailQuery.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:component",
+      "title": "App Link",
+      "description": "In-app link component connecting TanStack Router links to MUI Link.",
+      "dependencies": [
+        "@mui/material",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "files": [
+        {
+          "path": "src/components/AppLink/AppLink.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/AppLink/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "MUI page header with breadcrumbs, title, description, and optional action slot.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/PageHeader/PageHeader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/PageHeader/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "top-bar",
+      "type": "registry:component",
+      "title": "Top Bar",
+      "description": "Application top navigation bar with project logo, title, and account button.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@emotion/react",
+        "@emotion/styled"
+      ],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/image-wrapper",
+        "@strudel/query-params-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/TopBar/TopBar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/TopBar/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "Application footer with navigation links, project description, and logo.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/image-wrapper",
+        "@strudel/query-params-utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/Footer/Footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/Footer/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "type": "registry:component",
+      "title": "Layout",
+      "description": "Basic full-height page layout combining TopBar, main content area, and Footer.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "registryDependencies": ["@strudel/top-bar", "@strudel/footer"],
+      "files": [
+        {
+          "path": "src/components/Layout/Layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/Layout/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tab-panel",
+      "type": "registry:component",
+      "title": "Tab Panel",
+      "description": "Accessible MUI tab panel wrapper and a11yProps helper.",
+      "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
+      "files": [
+        {
+          "path": "src/components/TabPanel/TabPanel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/TabPanel/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-data-from-source",
+      "type": "registry:hook",
+      "title": "useDataFromSource Hook",
+      "description": "React hook for fetching local CSV, TSV, or JSON data or external REST API JSON.",
+      "dependencies": ["d3-fetch"],
+      "devDependencies": ["@types/d3-fetch"],
+      "registryDependencies": ["@strudel/query-params-utils"],
+      "files": [
+        {
+          "path": "src/hooks/useDataFromSource.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "compare-data",
+      "type": "registry:block",
+      "title": "Compare Data Task Flow",
+      "description": "STRUDEL Compare Data Task Flow with scenario table, side-by-side metric comparison view, new scenario page, and sample scenarios dataset.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/page-header",
+        "@strudel/scientific-data-grid",
+        "@strudel/use-data-from-source"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/compare-data/pages/route.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/compare-data/route.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/compare-data/index.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/compare.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/compare-data/compare.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/new.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/compare-data/new.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/compare-data/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/compare-data/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "~/src/pages/compare-data/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/compare-data/data/scenarios.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/scenarios.json"
+        }
+      ]
+    },
+    {
+      "name": "contribute-data",
+      "type": "registry:block",
+      "title": "Contribute Data Task Flow",
+      "description": "STRUDEL Contribute Data Task Flow with registration, contributor portal, dataset upload/metadata/validation workflow, review page, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@mui/x-date-pickers",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "dayjs"
+      ],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/label-value-table",
+        "@strudel/linear-meter",
+        "@strudel/use-data-from-source"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/contribute-data/pages/route.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/contribute-data/route.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/contribute-data/index.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/portal.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/contribute-data/portal.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/new.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/contribute-data/new.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/review.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/contribute-data/review.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/DataFilesPanel.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/contribute-data/-components/DataFilesPanel.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/DatasetView.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/contribute-data/-components/DatasetView.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/MetadataPanel.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/contribute-data/-components/MetadataPanel.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-components/ValidationChecks.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/contribute-data/-components/ValidationChecks.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/contribute-data/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/contribute-data/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "~/src/pages/contribute-data/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/contribute-data/data/contributor_datasets.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/contributor_datasets.json"
+        }
+      ]
+    },
+    {
+      "name": "explore-data",
+      "type": "registry:block",
+      "title": "Explore Data Task Flow",
+      "description": "STRUDEL Explore Data Task Flow with filterable ScientificDataGrid, row preview panel, detail page, and sample exoplanets dataset.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/filter-utils",
+        "@strudel/filters-panel",
+        "@strudel/label-value-table",
+        "@strudel/page-header",
+        "@strudel/scientific-data-grid",
+        "@strudel/use-detail-query",
+        "@strudel/use-list-query"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/explore-data/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/explore-data/index.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/$id.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/explore-data/$id.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/DataView.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/explore-data/-components/DataView.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/DataViewHeader.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/explore-data/-components/DataViewHeader.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/pages/-components/PreviewPanel.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/explore-data/-components/PreviewPanel.tsx"
+        },
+        {
+          "path": "src/blocks/explore-data/data/exoplanets.csv",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/exoplanets.csv"
+        }
+      ]
+    },
+    {
+      "name": "monitor-activities",
+      "type": "registry:block",
+      "title": "Monitor Activities Task Flow",
+      "description": "STRUDEL Monitor Activities Task Flow with experiment activity list, calendar view, detail page with Plotly charts, and sample experiment datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "dayjs",
+        "plotly.js",
+        "react-plotly.js"
+      ],
+      "devDependencies": ["@types/react-plotly.js"],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/label-value-table",
+        "@strudel/use-data-from-source"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/monitor-activities/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/monitor-activities/index.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/pages/calendar.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/monitor-activities/calendar.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/pages/detail.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/monitor-activities/detail.tsx"
+        },
+        {
+          "path": "src/blocks/monitor-activities/data/experiments.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/experiments.json"
+        },
+        {
+          "path": "src/blocks/monitor-activities/data/experiment_detail.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/experiment_detail.json"
+        }
+      ]
+    },
+    {
+      "name": "run-computation",
+      "type": "registry:block",
+      "title": "Run Computation Task Flow",
+      "description": "STRUDEL Run Computation Task Flow with optimization scenario list, data inputs, settings, running status, Plotly results views, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router",
+        "plotly.js",
+        "react-plotly.js"
+      ],
+      "devDependencies": ["@types/react-plotly.js"],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/use-data-from-source"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/run-computation/pages/route.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/route.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/index.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/$id/route.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/$id/route.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/$id/data-inputs.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/$id/data-inputs.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/$id/settings.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/$id/settings.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/$id/running.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/$id/running.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/$id/results.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/run-computation/$id/results.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/run-computation/-components/NewScenarioModal.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-context/ContextProvider.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/run-computation/-context/ContextProvider.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-context/actions.ts",
+          "type": "registry:file",
+          "target": "~/src/pages/run-computation/-context/actions.ts"
+        },
+        {
+          "path": "src/blocks/run-computation/data/list.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/list.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/inputs.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/inputs.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_table.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/results_table.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_line_chart.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/results_line_chart.json"
+        },
+        {
+          "path": "src/blocks/run-computation/data/results_bar_chart.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/results_bar_chart.json"
+        }
+      ]
+    },
+    {
+      "name": "search-data-repositories",
+      "type": "registry:block",
+      "title": "Search Data Repositories Task Flow",
+      "description": "STRUDEL Search Data Repositories Task Flow with faceted filters, paginated dataset cards, preview panel, tabbed detail view, and sample datasets.",
+      "dependencies": [
+        "@mui/material",
+        "@mui/icons-material",
+        "@mui/x-data-grid",
+        "@emotion/react",
+        "@emotion/styled",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "@strudel/app-link",
+        "@strudel/filter-context",
+        "@strudel/filter-types",
+        "@strudel/filter-utils",
+        "@strudel/filters-panel",
+        "@strudel/label-value-table",
+        "@strudel/page-header",
+        "@strudel/tab-panel",
+        "@strudel/use-detail-query",
+        "@strudel/use-list-query"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/search-data-repositories/pages/index.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/search-data-repositories/index.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/$id.tsx",
+          "type": "registry:page",
+          "target": "~/src/pages/search-data-repositories/$id.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/DataListCard.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/search-data-repositories/-components/DataListCard.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/DataListPanel.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/search-data-repositories/-components/DataListPanel.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/pages/-components/PreviewPanel.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/search-data-repositories/-components/PreviewPanel.tsx"
+        },
+        {
+          "path": "src/blocks/search-data-repositories/data/datasets.json",
+          "type": "registry:file",
+          "target": "~/public/dummy-data/datasets.json"
+        }
+      ]
+    },
+    {
+      "name": "all-components",
+      "type": "registry:item",
+      "title": "All Components",
+      "description": "Installs all components from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/array-with-popover",
+        "@strudel/cell-with-popover",
+        "@strudel/checkbox-list",
+        "@strudel/chemical-formula",
+        "@strudel/filter-context",
+        "@strudel/range-slider",
+        "@strudel/filter-field",
+        "@strudel/filter-group",
+        "@strudel/filters",
+        "@strudel/filters-panel",
+        "@strudel/image-wrapper",
+        "@strudel/label-value-table",
+        "@strudel/linear-meter",
+        "@strudel/link-card",
+        "@strudel/scientific-data-grid",
+        "@strudel/app-link",
+        "@strudel/page-header",
+        "@strudel/top-bar",
+        "@strudel/footer",
+        "@strudel/layout",
+        "@strudel/tab-panel"
+      ]
+    },
+    {
+      "name": "all-lib",
+      "type": "registry:item",
+      "title": "All Library Utilities",
+      "description": "Installs all library utilities and types from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/strudel-utils",
+        "@strudel/filter-types",
+        "@strudel/query-params-utils",
+        "@strudel/filter-utils",
+        "@strudel/string-utils"
+      ]
+    },
+    {
+      "name": "all-hooks",
+      "type": "registry:item",
+      "title": "All Hooks",
+      "description": "Installs all React hooks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/use-list-query",
+        "@strudel/use-detail-query",
+        "@strudel/use-data-from-source"
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "All Components, Utilities & Hooks",
+      "description": "Installs all components, library utilities, and hooks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/all-components",
+        "@strudel/all-lib",
+        "@strudel/all-hooks"
+      ]
+    },
+    {
+      "name": "all-blocks",
+      "type": "registry:item",
+      "title": "All Task Flow Blocks",
+      "description": "Installs all Task Flow blocks from the @strudel registry.",
+      "registryDependencies": [
+        "@strudel/compare-data",
+        "@strudel/contribute-data",
+        "@strudel/explore-data",
+        "@strudel/monitor-activities",
+        "@strudel/run-computation",
+        "@strudel/search-data-repositories"
+      ]
+    }
+  ]
+}

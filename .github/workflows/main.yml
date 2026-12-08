@@ -8,19 +8,14 @@ on:
 jobs:
   frontend-lint:
     runs-on: ubuntu-22.04
-    
+
     strategy:
       fail-fast: false
       matrix:
         package:
-          - packages/react-components
-          - templates/base-app/frontend
-          - templates/compare-data/frontend
-          - templates/contribute-data/frontend
-          - templates/explore-data/frontend
-          - templates/monitor-activities/frontend
-          - templates/run-computation/frontend
-          - templates/search-data-repositories/frontend
+          - apps/docs
+          - apps/registry
+          - templates/fastapi-react/frontend
 
     defaults:
       run:
@@ -31,63 +26,59 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - name: Install taskflow dependencies
+          node-version-file: ${{ matrix.package }}/.nvmrc
+      - name: Install dependencies
         run: npm install
       - name: Run Oxlint
         run: npm run lint
       - name: Run Oxfmt
         run: npm run format:check
-  cypress-tests:
+
+  frontend-tests:
     runs-on: ubuntu-22.04
+
     strategy:
       fail-fast: false
       matrix:
         package:
-          - templates/base-app/frontend
-          - templates/compare-data/frontend
-          - templates/contribute-data/frontend
-          - templates/explore-data/frontend
-          - templates/monitor-activities/frontend
-          - templates/run-computation/frontend
-          - templates/search-data-repositories/frontend
+          - apps/registry
+          - templates/fastapi-react/frontend
+
     defaults:
       run:
         working-directory: ${{ matrix.package }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      # Install npm dependencies, cache them correctly
-      # and run all Cypress tests
-      - name: Cypress run
-        uses: cypress-io/github-action@v6
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          working-directory: templates/base-app/frontend
-          browser: chrome
-          start: npm start
+          node-version-file: ${{ matrix.package }}/.nvmrc
+      - name: Install dependencies
+        run: npm install
+      - name: Run Vitest
+        run: npm test
+
   backend-lint:
     runs-on: ubuntu-22.04
+
     strategy:
       fail-fast: false
       matrix:
         package:
-          - templates/base-app/backend
-          - templates/compare-data/backend
-          - templates/contribute-data/backend
-          - templates/explore-data/backend
-          - templates/monitor-activities/backend
-          - templates/run-computation/backend
-          - templates/search-data-repositories/backend
+          - templates/fastapi-react/backend
+
     defaults:
       run:
         working-directory: ${{ matrix.package }}
     steps:
-    - uses: actions/checkout@v4
-    - name: Install uv
-      uses: astral-sh/setup-uv@v7
-    - name: Install dependencies
-      run: uv sync --extra dev
-    - name: Lint with ruff
-      run: uv run ruff check .
-    - name: Format with ruff
-      run: uv run  ruff format . --check
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint with ruff
+        run: uv run ruff check .
+      - name: Format with ruff
+        run: uv run ruff format . --check

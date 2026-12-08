@@ -1,4 +1,6 @@
-# @strudel-science/components
+# [DEPRECATED] @strudel-science/components
+
+⚠️ This package has been deprecated. Please use the [STRUDEL registry app](https://github.com/strudel-science/strudel-kit/tree/main/apps/registry), distributed via shadcn.
 
 A React component library for scientific web applications.
 

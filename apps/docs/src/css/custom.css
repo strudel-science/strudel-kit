@@ -1,0 +1,112 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/*
+ * Infima palette variables are mapped to MUI's generated CSS variables.
+ * Edit the theme colors in src/theme/muiTheme.ts.
+ */
+:root,
+html[data-theme='dark'] {
+  --ifm-color-primary: var(--mui-palette-primary-main);
+  --ifm-color-primary-dark: var(--mui-palette-primary-dark);
+  --ifm-color-primary-darker: var(--mui-palette-primary-dark);
+  --ifm-color-primary-darkest: var(--mui-palette-primary-dark);
+  --ifm-color-primary-light: var(--mui-palette-primary-light);
+  --ifm-color-primary-lighter: var(--mui-palette-primary-light);
+  --ifm-color-primary-lightest: var(--mui-palette-primary-light);
+  --ifm-color-secondary: var(--mui-palette-secondary-main);
+  --ifm-color-secondary-dark: var(--mui-palette-secondary-dark);
+  --ifm-color-secondary-darker: var(--mui-palette-secondary-dark);
+  --ifm-color-secondary-darkest: var(--mui-palette-secondary-dark);
+  --ifm-color-secondary-light: var(--mui-palette-secondary-light);
+  --ifm-color-secondary-lighter: var(--mui-palette-secondary-light);
+  --ifm-color-secondary-lightest: var(--mui-palette-secondary-light);
+  --ifm-color-info: var(--mui-palette-info-main);
+  --ifm-color-info-dark: var(--mui-palette-info-dark);
+  --ifm-color-info-darker: var(--mui-palette-info-dark);
+  --ifm-color-info-darkest: var(--mui-palette-info-dark);
+  --ifm-color-info-light: var(--mui-palette-info-light);
+  --ifm-color-info-lighter: var(--mui-palette-info-light);
+  --ifm-color-info-lightest: var(--mui-palette-info-light);
+  --ifm-color-info-contrast-background: var(--mui-palette-info-light);
+  --ifm-color-success: var(--mui-palette-success-main);
+  --ifm-color-success-dark: var(--mui-palette-success-dark);
+  --ifm-color-success-darker: var(--mui-palette-success-dark);
+  --ifm-color-success-darkest: var(--mui-palette-success-dark);
+  --ifm-color-success-light: var(--mui-palette-success-light);
+  --ifm-color-success-lighter: var(--mui-palette-success-light);
+  --ifm-color-success-lightest: var(--mui-palette-success-light);
+  --ifm-color-warning: var(--mui-palette-warning-main);
+  --ifm-color-warning-dark: var(--mui-palette-warning-dark);
+  --ifm-color-warning-darker: var(--mui-palette-warning-dark);
+  --ifm-color-warning-darkest: var(--mui-palette-warning-dark);
+  --ifm-color-warning-light: var(--mui-palette-warning-light);
+  --ifm-color-warning-lighter: var(--mui-palette-warning-light);
+  --ifm-color-warning-lightest: var(--mui-palette-warning-light);
+  --ifm-code-font-size: 95%;
+  --ifm-background-color: var(--mui-palette-background-default);
+  --ifm-background-surface-color: var(--mui-palette-background-paper);
+  --ifm-font-family-base: 'Avenir Next', sans-serif, Helvetica, Arial;
+}
+
+:root {
+  --ifm-table-stripe-background: var(--mui-palette-grey-200);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme='dark'] {
+  --ifm-table-stripe-background: var(--mui-palette-background-paper);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.footer,
+html[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: var(--ifm-table-stripe-background);
+  --ifm-footer-color: var(--mui-palette-text-primary);
+  --ifm-footer-title-color: var(--mui-palette-text-primary);
+  --ifm-footer-link-color: var(--ifm-color-primary);
+}
+
+.theme-doc-sidebar-container {
+  margin-right: var(--ifm-spacing-horizontal);
+}
+
+.theme-doc-sidebar-menu {
+  padding-right: 0.5rem;
+}
+
+.theme-doc-sidebar-item-category-level-1:not(:first-child) {
+  border-top: 1px solid var(--ifm-toc-border-color);
+  padding-top: 0.625rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list {
+  padding-left: 0;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover {
+  background: none;
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  .menu__link--active {
+  color: var(--ifm-menu-color);
+}
+
+.theme-code-block {
+  font-size: 0.85rem;
+}
+
+.MuiButtonBase-root p {
+  margin: 0;
+}

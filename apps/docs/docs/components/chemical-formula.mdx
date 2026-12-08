@@ -1,0 +1,31 @@
+---
+title: ChemicalFormula
+---
+
+import ComponentExample from '@site/src/components/ComponentExample';
+import ChemicalFormulaBasic from '@registry/components/ChemicalFormula/examples/ChemicalFormulaBasic';
+import ChemicalFormulaBasicSource from '!!raw-loader!@registry/components/ChemicalFormula/examples/ChemicalFormulaBasic.tsx';
+import ChemicalFormulaWithComplexSubscripts from '@registry/components/ChemicalFormula/examples/ChemicalFormulaWithComplexSubscripts';
+import ChemicalFormulaWithComplexSubscriptsSource from '!!raw-loader!@registry/components/ChemicalFormula/examples/ChemicalFormulaWithComplexSubscripts.tsx';
+
+# ChemicalFormula
+
+Render chemical formulas with properly formatted subscripts using MUI Typography.
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/chemical-formula
+```
+
+## Basic Usage
+
+<ComponentExample code={ChemicalFormulaBasicSource} title="ChemicalFormulaBasic.tsx">
+  <ChemicalFormulaBasic />
+</ComponentExample>
+
+## With Complex Subscripts
+
+<ComponentExample code={ChemicalFormulaWithComplexSubscriptsSource} title="ChemicalFormulaWithComplexSubscripts.tsx">
+  <ChemicalFormulaWithComplexSubscripts />
+</ComponentExample>

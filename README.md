@@ -2,66 +2,16 @@
 
 [![All Contributors](https://img.shields.io/github/all-contributors/strudel-science/strudel-kit)](#contributors)
 
-STRUDEL Kit is a set of modern fullstack templates and components for building scientific apps based on the STRUDEL Design System and Task Flows. Visit [strudel.science](https://strudel.science) for more information about the STRUDEL project.
+[STRUDEL Kit](https://strudel.science/strudel-kit/docs/) is a web development starter kit for building web apps and UIs for science and research. Built out of a desire to share and streamline best practices in UX design and web development, STRUDEL Kit gives research teams a reliable place to get started and embed solutions and patterns that are specifically geared towards scientific projects. It is an ideal starting point and guardrail for teams that leverage AI assistants to develop their applications.
 
-[Browse the new docs!](https://strudel.science/strudel-kit/storybook/)
+The kit provides project scaffolding, tech stack curation, UI templates, frontend components, and common utilities to help scientific teams jumpstart their web products. Its UX design patterns and flows are based on the [STRUDEL Design System and Task Flows](https://strudel.science/design-system/overview/).
 
-[(Legacy docs)](https://strudel.science/strudel-kit/docs/)
+[Browse the docs!](https://strudel.science/strudel-kit/docs/)
 
-## Technology Stack
-**Backend**
-- [**Python**](https://www.python.org/): Programming language popular for scientific and data analysis
-- [**FastApi**](https://fastapi.tiangolo.com/): Backend framework for building REST APIs
-- [**SQLAlchemy**](https://www.sqlalchemy.org/): SQL toolkit and ORM
-- [**Alembic**](https://alembic.sqlalchemy.org/en/latest/): Database migration tool
-- [**uv**](https://docs.astral.sh/uv/): Python package and project manager
+![Home page of STRUDEL Kit template](images/home.png)
+----
 
-**Frontend**
-- [**TypeScript**](https://www.typescriptlang.org/): A typed superset of JavaScript that compiles to plain JavaScript.
-- [**React**](https://react.dev/): A component-based JavaScript library for building UIs.
-- [**Vite**](https://vite.dev/): A fast, opinionated frontend build tool.
-- [**Material UI**](https://mui.com/material-ui/getting-started/): Open-source React component library based on Google's Material Design.
-- [**TanStack Router**](https://tanstack.com/router/latest): A fully type-safe router with built-in data fetching, first-class search-param APIs, and more.
-- [**ESLint**](https://eslint.org/): The pluggable linting utility for JavaScript and JSX.
-- [**Prettier**](https://prettier.io/): An opinionated code formatter.
-- [**Cypress**](https://www.cypress.io/): End-to-end tests for built-in templates.
-
-![Run Computation results page](images/run-computation-results.png)
-
-## Getting started with a template
-
-This library provides a suite of templates to implement UIs for various different task flows common to the scientific domain. Each template lives in the `templates` directory and is built on top of the main `base-app` template.
-
-### Requirements
-- [Node](https://nodejs.org/en/download)
-- [degit](https://github.com/Rich-Harris/degit)
-- [Docker](https://www.docker.com/get-started/)
-
-### Copy a template
-
-Open a terminal and navigate to the directory where you want your app to live.
-
-Copy your template of choice (e.g. `explore-data`):
-
-```
-degit strudel-science/strudel-kit/templates/explore-data my-app
-```
-
-You can also copy sections of a fullstack template if you don't need the whole backend and frontend:
-
-```
-degit strudel-science/strudel-kit/templates/explore-data/frontend my-frontend-app
-```
-
-You may even want to combine or add a specific task flow to an existing frontend:
-
-```
-degit strudel-science/strudel-kit/templates/explore-data/frontend/src/pages/compare-data my-compare-data-page
-```
-
-## Getting started with the React components
-
-[./packages/react-components/README.md](./packages/react-components/README.md)
+![Explore Data task flow template from the STRUDEL Kit](images/explore-data-task-flow.png)
 
 ## Contributions
 
@@ -122,7 +72,7 @@ STRUDEL Kit welcomes contributions of all kinds! Learn how to submit suggestions
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-## License 
+## License
 
 This software is licensed through the [Lawrence Berkeley National Lab](https://www.lbl.gov/) and can be used, modified, and shared at absolutely no cost. [Read the full license](https://github.com/strudel-science/strudel-kit/blob/main/LICENSE).
 

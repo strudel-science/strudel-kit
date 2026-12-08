@@ -1,0 +1,59 @@
+---
+title: Overview
+slug: /
+---
+
+import { Button } from "@mui/material";
+import Link from "@docusaurus/Link";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
+<head>
+  <meta name="algolia-site-verification" content="16A9CD3EED0F32F0" />
+</head>
+
+# STRUDEL Kit
+
+STRUDEL Kit is a web development starter kit for building web apps and UIs for science and research. Built out of a desire to share and streamline best practices in UX design and web development, STRUDEL Kit gives research teams a reliable place to get started and embed solutions and patterns that are specifically geared towards scientific projects. It is an ideal starting point and guardrail for teams that leverage AI assistants to develop their applications.
+
+The kit provides project scaffolding, tech stack curation, UI templates, frontend components, and common utilities to help scientific teams jumpstart their web products. Its UX design patterns and flows are based on the [STRUDEL Design System and Task Flows](https://strudel.science/design-system/overview/).
+
+<Button variant="contained" endIcon={<ArrowForwardIcon />} component={Link} to="installation">
+  Get started
+</Button>
+
+## How it Works
+
+There are two ways STRUDEL Kit delivers code:
+
+1. Base app <Link to="templates">**templates**</Link>
+2. Registry of <Link to="components">**components**</Link>, <Link to="task-flows">**task flows**</Link>, <Link to="hooks-and-utils">**hooks & utilities**</Link>.
+
+The base template provides the entire project code scaffolding you need to get started with a frontend or fullstack web app. The registry pieces are configured to be plugged in to this base app template and work out of the box.
+
+The template uses a curated tech stack and structure. The registry pieces expect the tech stack and structure that is provided by the template. You can use the registry components, task flows, etc. without using a STRUDEL Kit base template, but it assumes you are using most of the tools in the curated tech stack. See how to <Link to="installation?method=existing">integrate STRUDEL Kit pieces into an existing project</Link>.
+
+## Tech Stack
+
+- [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/) implement the user interface.
+- [Material UI](https://mui.com/) provides components and styling primitives.
+- [Vite](https://vite.dev/) provides the development server and production build.
+- [Tanstack Router](https://tanstack.com/router/latest) provides file-based page routing.
+- [Tanstack Query](https://tanstack.com/query/latest) loads, caches, and mutates server data.
+
+## Quickstart
+
+Generate a frontend base-app from the template:
+
+```bash
+npx tiged@latest strudel-science/strudel-kit/templates/fastapi-react/frontend my-frontend-app
+```
+
+```bash
+cd my-frontend-app
+```
+
+Add what you need from the STRUDEL registry:
+
+```bash
+npx shadcn@latest add @strudel/explore-data
+```

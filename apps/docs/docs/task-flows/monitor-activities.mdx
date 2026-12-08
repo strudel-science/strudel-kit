@@ -1,0 +1,30 @@
+---
+title: Monitor Activities
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
+import monitorActivitiesBlock from '@registry-r/monitor-activities.json';
+
+# Monitor Activities
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/monitor-activities
+```
+
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/#/monitor-activities"
+      title="Monitor Activities live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={monitorActivitiesBlock} />
+  </TabItem>
+</Tabs>

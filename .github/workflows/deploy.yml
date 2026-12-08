@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   # Runs on pushes to the main branch
   push:
-    branches: ['main']
+    branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -17,7 +17,7 @@ permissions:
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: 'pages'
+  group: "pages"
   cancel-in-progress: false
 
 # Default to bash
@@ -35,37 +35,43 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - name: Install docs dependencies
-        run: |
-          cd docs
-          npm ci
-      - name: Install component dependencies
-        run: |
-          cd packages/react-components
-          npm ci
-      - name: Build docs
-        run: |
-          cd docs
-          npm run build
+          node-version: "24"
+      - name: Install registry dependencies
+        working-directory: apps/registry
+        run: npm install
+      - name: Build task flow demos
+        working-directory: apps/registry
+        run: npm run build:demos
+        env:
+          VITE_BASE_URL: /strudel-kit/demos
       - name: Build storybook docs
-        run: |
-          cd packages/react-components
-          npm run build-storybook
+        working-directory: apps/registry
+        run: npm run build-storybook
+      - name: Build registry JSON
+        working-directory: apps/registry
+        run: npm run registry:build
+      - name: Install docs dependencies
+        working-directory: apps/docs
+        run: npm install
+      - name: Build docs
+        working-directory: apps/docs
+        run: npm run build
+      - name: Configure git remote for gh-pages
+        run: git remote set-url origin https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Deploy registry JSON
+        working-directory: apps/registry
+        run: npx --yes gh-pages -d public/r -e r -u "github-actions-bot <support+actions@github.com>"
+      - name: Deploy task flow demos
+        working-directory: apps/registry
+        run: npx --yes gh-pages -d dist -e demos -u "github-actions-bot <support+actions@github.com>"
       - name: Deploy docs
-        run: |
-          git remote set-url origin https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
-          cd docs
-          npx gh-pages -d build -e docs -u "github-actions-bot <support+actions@github.com>"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: apps/docs
+        run: npx --yes gh-pages -d build -e docs -u "github-actions-bot <support+actions@github.com>"
       - name: Deploy storybook docs
-        run: |
-          git remote set-url origin https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
-          cd packages/react-components
-          npx gh-pages -d storybook-static -e storybook -u "github-actions-bot <support+actions@github.com>"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: apps/registry
+        run: npx --yes gh-pages -d storybook-static -e storybook -u "github-actions-bot <support+actions@github.com>"
       # This is necessary to fix a bug in GitHub Pages
       # See https://github.com/storybookjs/storybook/issues/20564
       - name: Ensure .nojekyll at gh-pages root

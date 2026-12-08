@@ -1,0 +1,30 @@
+---
+title: Contribute Data
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
+import contributeDataBlock from '@registry-r/contribute-data.json';
+
+# Contribute Data
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/contribute-data
+```
+
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/#/contribute-data"
+      title="Contribute Data live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={contributeDataBlock} />
+  </TabItem>
+</Tabs>

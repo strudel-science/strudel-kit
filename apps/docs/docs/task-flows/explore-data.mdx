@@ -1,0 +1,30 @@
+---
+title: Explore Data
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
+import exploreDataBlock from '@registry-r/explore-data.json';
+
+# Explore Data
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/explore-data
+```
+
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/#/explore-data"
+      title="Explore Data live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={exploreDataBlock} />
+  </TabItem>
+</Tabs>

@@ -18,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Basic: Story = {
   render: () => (
     <BoxWrapper sx={{ width: 250, height: 30, overflow: 'hidden' }}>
       <CellWithPopover>

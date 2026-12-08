@@ -18,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Basic: Story = {
   args: {
     values: ['option1', 'option2', 'option3', 'option4', 'option5', 'option6'],
   },

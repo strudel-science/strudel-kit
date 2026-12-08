@@ -1,0 +1,30 @@
+---
+title: Search Data Repositories
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BlockCodeExplorer from '@site/src/components/BlockCodeExplorer';
+import TaskFlowPreview from '@site/src/components/TaskFlowPreview';
+import searchDataRepositoriesBlock from '@registry-r/search-data-repositories.json';
+
+# Search Data Repositories
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/search-data-repositories
+```
+
+<Tabs>
+  <TabItem value="preview" label="Preview" default>
+    <TaskFlowPreview
+      src="https://strudel.science/strudel-kit/demos/#/search-data-repositories"
+      title="Search Data Repositories live demo"
+    />
+  </TabItem>
+  <TabItem value="code" label="Code">
+    <BlockCodeExplorer block={searchDataRepositoriesBlock} />
+  </TabItem>
+</Tabs>

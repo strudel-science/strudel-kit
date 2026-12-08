@@ -1,0 +1,39 @@
+---
+title: ScientificDataGrid
+---
+
+import ComponentExample from '@site/src/components/ComponentExample';
+import ScientificDataGridBasic from '@registry/components/ScientificDataGrid/examples/ScientificDataGridBasic';
+import ScientificDataGridBasicSource from '!!raw-loader!@registry/components/ScientificDataGrid/examples/ScientificDataGridBasic.tsx';
+import ScientificDataGridWithSigFigs from '@registry/components/ScientificDataGrid/examples/ScientificDataGridWithSigFigs';
+import ScientificDataGridWithSigFigsSource from '!!raw-loader!@registry/components/ScientificDataGrid/examples/ScientificDataGridWithSigFigs.tsx';
+import ScientificDataGridWithPopovers from '@registry/components/ScientificDataGrid/examples/ScientificDataGridWithPopovers';
+import ScientificDataGridWithPopoversSource from '!!raw-loader!@registry/components/ScientificDataGrid/examples/ScientificDataGridWithPopovers.tsx';
+
+# ScientificDataGrid
+
+MUI X DataGrid enhanced with units, significant figures, chemical formulas, and popover cells.
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/scientific-data-grid
+```
+
+## Basic Usage
+
+<ComponentExample code={ScientificDataGridBasicSource} title="ScientificDataGridBasic.tsx">
+  <ScientificDataGridBasic />
+</ComponentExample>
+
+## With Sig Figs
+
+<ComponentExample code={ScientificDataGridWithSigFigsSource} title="ScientificDataGridWithSigFigs.tsx">
+  <ScientificDataGridWithSigFigs />
+</ComponentExample>
+
+## With Popovers
+
+<ComponentExample code={ScientificDataGridWithPopoversSource} title="ScientificDataGridWithPopovers.tsx">
+  <ScientificDataGridWithPopovers />
+</ComponentExample>

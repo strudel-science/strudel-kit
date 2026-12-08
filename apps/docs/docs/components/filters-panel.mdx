@@ -1,0 +1,31 @@
+---
+title: FiltersPanel
+---
+
+import ComponentExample from '@site/src/components/ComponentExample';
+import FiltersPanelBasic from '@registry/components/FiltersPanel/examples/FiltersPanelBasic';
+import FiltersPanelBasicSource from '!!raw-loader!@registry/components/FiltersPanel/examples/FiltersPanelBasic.tsx';
+import FiltersPanelWithDateRangeField from '@registry/components/FiltersPanel/examples/FiltersPanelWithDateRangeField';
+import FiltersPanelWithDateRangeFieldSource from '!!raw-loader!@registry/components/FiltersPanel/examples/FiltersPanelWithDateRangeField.tsx';
+
+# FiltersPanel
+
+Config-driven filter panel that renders Filters and FilterField components from FilterConfig definitions.
+
+## Installation
+
+```bash
+npx shadcn@latest add @strudel/filters-panel
+```
+
+## Basic Usage
+
+<ComponentExample code={FiltersPanelBasicSource} title="FiltersPanelBasic.tsx">
+  <FiltersPanelBasic />
+</ComponentExample>
+
+## With Date Range Field
+
+<ComponentExample code={FiltersPanelWithDateRangeFieldSource} title="FiltersPanelWithDateRangeField.tsx">
+  <FiltersPanelWithDateRangeField />
+</ComponentExample>
