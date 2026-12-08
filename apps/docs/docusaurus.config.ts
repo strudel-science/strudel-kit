@@ -186,7 +186,7 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} The Regents of the University of California, through Lawrence Berkeley National Laboratory.`,
     },
     prism: {
-      theme: prismThemes.dracula,
+      theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
     },
     liveCodeBlock: {
