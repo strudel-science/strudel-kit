@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "string-utils",
+  "title": "String & Route Utilities",
+  "description": "String formatting and TanStack Router route classification utilities.",
+  "dependencies": [
+    "@tanstack/react-router"
+  ],
+  "files": [
+    {
+      "path": "src/lib/string.utils.ts",
+      "content": "import { AnyRoute } from '@tanstack/react-router';\n\nexport const removeExtraSlashes = (str: string) => {\n  return str.replace(/([^:]\\/)\\/+/g, '$1');\n};\n\nexport const capitalize = (str: string) => {\n  return str.charAt(0).toUpperCase() + str.slice(1);\n};\n\nexport const fromKebabCase = (str: string) => {\n  const words = str.split('-').map((word) => capitalize(word));\n  return words.join(' ');\n};\n\nexport const getNameFromPath = (path: string) => {\n  const pathParts = path.split('/').filter((d: string) => d);\n  return fromKebabCase(pathParts[pathParts.length - 1]);\n};\n\nexport const getSubRoutes = (flatRoutes: AnyRoute[], subRouteName: string) => {\n  return flatRoutes.filter((route: AnyRoute) => {\n    const pathParts = route.fullPath.split('/').filter((d: string) => d);\n    const lastCharacter = route.fullPath[route.fullPath.length - 1];\n    return (\n      pathParts.length === 2 &&\n      pathParts[0] === subRouteName &&\n      lastCharacter === '/'\n    );\n  });\n};\n\nexport const getTopLevelRoutes = (flatRoutes: AnyRoute[]) => {\n  return flatRoutes.filter((route: AnyRoute) => {\n    const pathParts = route.fullPath.split('/').filter((d: string) => d);\n    const lastCharacter = route.fullPath[route.fullPath.length - 1];\n    return (\n      pathParts.length === 1 &&\n      pathParts[0] !== undefined &&\n      lastCharacter === '/'\n    );\n  });\n};\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

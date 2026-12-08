@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all-lib",
+  "title": "All Library Utilities",
+  "description": "Installs all library utilities and types from the @strudel registry.",
+  "registryDependencies": [
+    "@strudel/strudel-utils",
+    "@strudel/filter-types",
+    "@strudel/query-params-utils",
+    "@strudel/filter-utils",
+    "@strudel/string-utils"
+  ],
+  "type": "registry:item"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-list-query",
+  "title": "useListQuery Hook",
+  "description": "TanStack Query hook for fetching paginated and filtered list data in client or server mode.",
+  "dependencies": [
+    "@tanstack/react-query"
+  ],
+  "registryDependencies": [
+    "@strudel/filter-types",
+    "@strudel/query-params-utils"
+  ],
+  "files": [
+    {
+      "path": "src/hooks/useListQuery.ts",
+      "content": "import { keepPreviousData, useQuery } from '@tanstack/react-query';\nimport { DataFilter, FilterConfig } from '@/lib/filters.types';\nimport { createFilterParams, fetchData } from '@/lib/query-params.utils';\n\nexport interface DataQueryConfig {\n  activeFilters: DataFilter[];\n  dataSource: string;\n  filterConfigs: FilterConfig[];\n  offset: number;\n  page: number;\n  pageSize: number;\n  queryMode: 'server' | 'client';\n  staticParams: Record<string, string> | null | undefined;\n}\n\n/**\n * Helper hook that wraps around the useQuery hook and inputs the config\n * options specified in the taskflow config as well as other filtering options.\n */\nexport const useListQuery = (dataQueryConfig: DataQueryConfig) => {\n  // If in server mode, create query params from the active filters\n  const queryParams =\n    dataQueryConfig.queryMode === 'server'\n      ? createFilterParams(\n          dataQueryConfig.activeFilters,\n          dataQueryConfig.filterConfigs\n        )\n      : new URLSearchParams();\n\n  // Tack on the static query params\n  if (dataQueryConfig.staticParams) {\n    Object.keys(dataQueryConfig.staticParams).forEach((param) => {\n      if (dataQueryConfig.staticParams) {\n        queryParams.append(\n          param,\n          dataQueryConfig.staticParams[param].toString()\n        );\n      }\n    });\n  }\n\n  // If in server mode, tack on pagination query params\n  if (dataQueryConfig.queryMode === 'server') {\n    queryParams.append('limit', dataQueryConfig.pageSize.toString());\n    queryParams.append('offset', dataQueryConfig.offset.toString());\n  }\n\n  // The queryKey only needs to change dynamically in server mode\n  const queryKey =\n    dataQueryConfig.queryMode === 'server'\n      ? [\n          dataQueryConfig.dataSource,\n          {\n            ...dataQueryConfig.activeFilters,\n            pageSize: dataQueryConfig.pageSize,\n            offset: dataQueryConfig.offset,\n          },\n        ]\n      : [dataQueryConfig.dataSource];\n\n  // Define query for this page and fetch data items\n  const { isPending, isFetching, isError, data, error } = useQuery({\n    queryKey,\n    queryFn: async (): Promise<Record<string, unknown>[]> => {\n      const queryString = queryParams.toString();\n      let fullDataSourcePath = dataQueryConfig.dataSource;\n      if (queryString && queryString.length > 0) {\n        fullDataSourcePath = `${dataQueryConfig.dataSource}?${queryString}`;\n      }\n      const results = await fetchData(fullDataSourcePath);\n      return results;\n    },\n    placeholderData: keepPreviousData,\n  });\n  return { isPending, isFetching, isError, data, error };\n};\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

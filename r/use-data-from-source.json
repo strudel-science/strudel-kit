@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-data-from-source",
+  "title": "useDataFromSource Hook",
+  "description": "React hook for fetching local CSV, TSV, or JSON data or external REST API JSON.",
+  "dependencies": [
+    "d3-fetch"
+  ],
+  "devDependencies": [
+    "@types/d3-fetch"
+  ],
+  "registryDependencies": [
+    "@strudel/query-params-utils"
+  ],
+  "files": [
+    {
+      "path": "src/hooks/useDataFromSource.tsx",
+      "content": "import * as d3 from 'd3-fetch';\nimport { useEffect, useState } from 'react';\nimport { cleanPath } from '@/lib/query-params.utils';\n\n/**\n * Get data from a local source or REST API.\n * Include the local basename if pulling from a local source.\n */\n// eslint-disable-next-line @typescript-eslint/no-explicit-any\nexport const useDataFromSource = (dataSource: string): any => {\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any\n  const [data, setData] = useState<any>();\n  /** Get the base portion of the URL. Will be blank when running locally. */\n  const base = document.querySelector('base')?.getAttribute('href') ?? '';\n  /**\n   * Use the VITE_BASE_URL env variable to specify a path prefix that\n   * should be added to routes and local requests\n   */\n  const basePath = import.meta.env.VITE_BASE_URL || '';\n  const leadingSlash = basePath ? '/' : '';\n  const basename = cleanPath(leadingSlash + base + basePath);\n\n  useEffect(() => {\n    const fetchData = async () => {\n      const fileExtension = dataSource.split('.').pop();\n      const isExternal = dataSource.startsWith('http');\n      const dataSourcePath = isExternal\n        ? dataSource\n        : `${basename}/${dataSource}`;\n      // eslint-disable-next-line @typescript-eslint/no-explicit-any\n      let newData: any = [];\n      if (fileExtension === 'csv') {\n        newData = await d3.csv(dataSourcePath);\n      } else if (fileExtension === 'tsv') {\n        newData = await d3.tsv(dataSourcePath);\n      } else if (fileExtension === 'json' || isExternal) {\n        let headers = new Headers();\n        const apiTokenName = localStorage.getItem('apiTokenName');\n        const apiTokenValue = localStorage.getItem('apiTokenValue');\n        if (apiTokenName && apiTokenValue) {\n          headers = new Headers({\n            [apiTokenName]: apiTokenValue,\n          });\n        }\n        try {\n          const response = await fetch(dataSourcePath, {\n            headers,\n            method: 'GET',\n            redirect: 'follow',\n          });\n          if (!response.ok) {\n            throw new Error('unable to fetch');\n          }\n          newData = await response.json();\n        } catch (e) {\n          console.log(e);\n        }\n      }\n      setData(newData);\n    };\n    fetchData();\n  }, [basename, dataSource]);\n\n  return data;\n};\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all-hooks",
+  "title": "All Hooks",
+  "description": "Installs all React hooks from the @strudel registry.",
+  "registryDependencies": [
+    "@strudel/use-list-query",
+    "@strudel/use-detail-query",
+    "@strudel/use-data-from-source"
+  ],
+  "type": "registry:item"
+}

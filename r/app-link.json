@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-link",
+  "title": "App Link",
+  "description": "In-app link component connecting TanStack Router links to MUI Link.",
+  "dependencies": [
+    "@mui/material",
+    "@emotion/react",
+    "@emotion/styled",
+    "@tanstack/react-router"
+  ],
+  "files": [
+    {
+      "path": "src/components/AppLink/AppLink.tsx",
+      "content": "import { Link } from '@mui/material';\nimport { createLink } from '@tanstack/react-router';\n\n/**\n * Link component for in-app links.\n * Connects the TanStack Router link props to the MUI Link component.\n */\nexport const AppLink = createLink(Link);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/AppLink/index.tsx",
+      "content": "export { AppLink } from './AppLink';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

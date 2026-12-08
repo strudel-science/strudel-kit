@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-panel",
+  "title": "Tab Panel",
+  "description": "Accessible MUI tab panel wrapper and a11yProps helper.",
+  "dependencies": [
+    "@mui/material",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/TabPanel/TabPanel.tsx",
+      "content": "import React from 'react';\nimport { Box } from '@mui/material';\n\nexport interface TabPanelProps {\n  children?: React.ReactNode;\n  index: number;\n  value: number;\n}\n\nexport const TabPanel: React.FC<TabPanelProps> = (props) => {\n  const { children, value, index, ...other } = props;\n\n  return (\n    <div\n      role=\"tabpanel\"\n      hidden={value !== index}\n      id={`simple-tabpanel-${index}`}\n      aria-labelledby={`simple-tab-${index}`}\n      {...other}\n    >\n      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}\n    </div>\n  );\n};\n\nexport const a11yProps = (index: number) => {\n  return {\n    id: `simple-tab-${index}`,\n    'aria-controls': `simple-tabpanel-${index}`,\n  };\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/TabPanel/index.tsx",
+      "content": "export { TabPanel, a11yProps } from './TabPanel';\nexport type { TabPanelProps } from './TabPanel';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

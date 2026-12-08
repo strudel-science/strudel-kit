@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all-components",
+  "title": "All Components",
+  "description": "Installs all components from the @strudel registry.",
+  "registryDependencies": [
+    "@strudel/array-with-popover",
+    "@strudel/cell-with-popover",
+    "@strudel/checkbox-list",
+    "@strudel/chemical-formula",
+    "@strudel/filter-context",
+    "@strudel/range-slider",
+    "@strudel/filter-field",
+    "@strudel/filter-group",
+    "@strudel/filters",
+    "@strudel/filters-panel",
+    "@strudel/image-wrapper",
+    "@strudel/label-value-table",
+    "@strudel/linear-meter",
+    "@strudel/link-card",
+    "@strudel/scientific-data-grid",
+    "@strudel/app-link",
+    "@strudel/page-header",
+    "@strudel/top-bar",
+    "@strudel/footer",
+    "@strudel/layout",
+    "@strudel/tab-panel"
+  ],
+  "type": "registry:item"
+}

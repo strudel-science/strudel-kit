@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all",
+  "title": "All Components, Utilities & Hooks",
+  "description": "Installs all components, library utilities, and hooks from the @strudel registry.",
+  "registryDependencies": [
+    "@strudel/all-components",
+    "@strudel/all-lib",
+    "@strudel/all-hooks"
+  ],
+  "type": "registry:item"
+}

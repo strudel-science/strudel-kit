@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all-blocks",
+  "title": "All Task Flow Blocks",
+  "description": "Installs all Task Flow blocks from the @strudel registry.",
+  "registryDependencies": [
+    "@strudel/compare-data",
+    "@strudel/contribute-data",
+    "@strudel/explore-data",
+    "@strudel/monitor-activities",
+    "@strudel/run-computation",
+    "@strudel/search-data-repositories"
+  ],
+  "type": "registry:item"
+}

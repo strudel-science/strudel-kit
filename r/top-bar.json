@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-bar",
+  "title": "Top Bar",
+  "description": "Application top navigation bar with project logo, title, and account button.",
+  "dependencies": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+  "registryDependencies": [
+    "@strudel/app-link",
+    "@strudel/image-wrapper",
+    "@strudel/query-params-utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/TopBar/TopBar.tsx",
+      "content": "import AccountCircleIcon from '@mui/icons-material/AccountCircle';\nimport { AppBar, IconButton, Stack, Toolbar, Typography } from '@mui/material';\nimport React from 'react';\nimport { AppLink } from '@/components/AppLink';\nimport { ImageWrapper } from '@/components/ImageWrapper';\nimport { cleanPath } from '@/lib/query-params.utils';\n\n/**\n * Top navigation bar component\n */\nexport const TopBar: React.FC = () => {\n  return (\n    <AppBar\n      color=\"default\"\n      position=\"static\"\n      component=\"nav\"\n      sx={{\n        backgroundColor: 'white',\n        borderBottom: '1px solid',\n        borderBottomColor: 'grey.300',\n        boxShadow: 'none',\n      }}\n    >\n      <Toolbar>\n        <Stack\n          spacing={2}\n          direction=\"row\"\n          sx={{\n            alignItems: 'center',\n            flexGrow: 1,\n          }}\n        >\n          <AppLink to=\"/\">\n            <ImageWrapper height={30}>\n              <img\n                src={cleanPath(\n                  `${import.meta.env.BASE_URL}/strudel-logo-icon.png`\n                )}\n                alt=\"STRUDEL logo\"\n              />\n            </ImageWrapper>\n          </AppLink>\n          <AppLink to=\"/\">\n            <Typography variant=\"h6\" component=\"div\" fontWeight=\"bold\">\n              My Project\n            </Typography>\n          </AppLink>\n        </Stack>\n        <IconButton size=\"large\" edge=\"start\" color=\"inherit\">\n          <AccountCircleIcon />\n        </IconButton>\n      </Toolbar>\n    </AppBar>\n  );\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/TopBar/index.tsx",
+      "content": "export { TopBar } from './TopBar';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

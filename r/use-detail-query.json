@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-detail-query",
+  "title": "useDetailQuery Hook",
+  "description": "TanStack Query hook for fetching a single detail record by ID in client or server mode.",
+  "dependencies": [
+    "@tanstack/react-query"
+  ],
+  "registryDependencies": [
+    "@strudel/query-params-utils"
+  ],
+  "files": [
+    {
+      "path": "src/hooks/useDetailQuery.ts",
+      "content": "import { useQuery } from '@tanstack/react-query';\nimport { fetchData } from '@/lib/query-params.utils';\n\nexport interface DetailQueryConfig {\n  dataSource: string;\n  dataIdField: string;\n  paramId?: string;\n  queryMode: 'server' | 'client';\n  staticParams: Record<string, string> | null | undefined;\n}\n\n/**\n * Helper hook that wraps around the useQuery hook and fetches a\n * single detail item based on the config options supplied.\n */\nexport const useDetailQuery = (queryConfig: DetailQueryConfig) => {\n  const queryParams = { ...queryConfig.staticParams };\n  const queryString = new URLSearchParams(queryParams).toString();\n  let queryFn: (() => Promise<Record<string, unknown> | undefined>) | undefined;\n  if (queryConfig.queryMode === 'server') {\n    queryFn = async (): Promise<Record<string, unknown> | undefined> => {\n      const response = await fetch(\n        `${queryConfig.dataSource}/${queryConfig.paramId}?${queryString}`\n      );\n      return (await response.json()) as Record<string, unknown>;\n    };\n  } else if (queryConfig.queryMode === 'client') {\n    queryFn = async (): Promise<Record<string, unknown> | undefined> => {\n      const results = await fetchData(queryConfig.dataSource);\n      return results?.find((d) => {\n        if (queryConfig.paramId && d[queryConfig.dataIdField] !== undefined) {\n          return (\n            String(d[queryConfig.dataIdField]) ===\n            queryConfig.paramId.toString()\n          );\n        }\n        return false;\n      });\n    };\n  }\n\n  // Define query for this page and fetch data item\n  const { isPending, isFetching, isError, data, error } = useQuery({\n    queryKey: [queryConfig.dataSource, queryConfig.paramId],\n    queryFn,\n  });\n  return { isPending, isFetching, isError, data, error };\n};\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

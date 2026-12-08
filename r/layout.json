@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout",
+  "title": "Layout",
+  "description": "Basic full-height page layout combining TopBar, main content area, and Footer.",
+  "dependencies": [
+    "@mui/material",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+  "registryDependencies": [
+    "@strudel/top-bar",
+    "@strudel/footer"
+  ],
+  "files": [
+    {
+      "path": "src/components/Layout/Layout.tsx",
+      "content": "import { Box, Stack } from '@mui/material';\nimport React, { PropsWithChildren } from 'react';\nimport { Footer } from '@/components/Footer';\nimport { TopBar } from '@/components/TopBar';\n\n/**\n * Basic layout with navbar and footer\n */\nexport const Layout: React.FC<PropsWithChildren> = ({ children }) => {\n  return (\n    <Stack\n      spacing={2}\n      sx={{\n        height: '100%',\n      }}\n    >\n      <TopBar />\n      <Box\n        sx={{\n          flex: 1,\n        }}\n      >\n        {children}\n      </Box>\n      <Footer />\n    </Stack>\n  );\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/Layout/index.tsx",
+      "content": "export { Layout } from './Layout';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

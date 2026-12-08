@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer",
+  "title": "Footer",
+  "description": "Application footer with navigation links, project description, and logo.",
+  "dependencies": [
+    "@mui/material",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+  "registryDependencies": [
+    "@strudel/app-link",
+    "@strudel/image-wrapper",
+    "@strudel/query-params-utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/Footer/Footer.tsx",
+      "content": "import { Box, Container, Grid, Stack, Typography } from '@mui/material';\nimport React from 'react';\nimport { AppLink } from '@/components/AppLink';\nimport { ImageWrapper } from '@/components/ImageWrapper';\nimport { cleanPath } from '@/lib/query-params.utils';\n\n/**\n * Bottom footer component\n */\nexport const Footer: React.FC = () => {\n  return (\n    <Box\n      sx={{\n        backgroundColor: 'white',\n        padding: 4,\n      }}\n    >\n      <Container>\n        <Grid container>\n          <Grid size={{ md: 6 }}>\n            <Stack\n              spacing={2}\n              direction=\"row\"\n              useFlexGap\n              sx={{\n                flexWrap: 'wrap',\n              }}\n            >\n              <AppLink to=\"/\">Home</AppLink>\n            </Stack>\n          </Grid>\n          <Grid size={{ md: 6 }}>\n            <Stack spacing={2} alignItems=\"center\">\n              <Typography>\n                Describe your project, place a copyright statement, or credit\n                your funding organizations.\n              </Typography>\n              <AppLink to=\"/\">\n                <ImageWrapper height={60}>\n                  <img\n                    src={cleanPath(\n                      `${import.meta.env.BASE_URL}/strudel-logo-header.png`\n                    )}\n                    alt=\"STRUDEL logo\"\n                  />\n                </ImageWrapper>\n              </AppLink>\n            </Stack>\n          </Grid>\n        </Grid>\n      </Container>\n    </Box>\n  );\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/Footer/index.tsx",
+      "content": "export { Footer } from './Footer';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

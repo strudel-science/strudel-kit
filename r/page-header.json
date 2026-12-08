@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "description": "MUI page header with breadcrumbs, title, description, and optional action slot.",
+  "dependencies": [
+    "@mui/material",
+    "@mui/icons-material",
+    "@emotion/react",
+    "@emotion/styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/PageHeader/PageHeader.tsx",
+      "content": "import React from 'react';\nimport {\n  PaperProps,\n  Breadcrumbs,\n  Link,\n  Paper,\n  Stack,\n  Typography,\n} from '@mui/material';\nimport HomeIcon from '@mui/icons-material/Home';\n\nexport interface PageHeaderProps extends PaperProps {\n  pageTitle: React.ReactNode;\n  breadcrumbTitle?: string;\n  description?: string;\n  actions?: React.ReactNode;\n}\n\nexport const PageHeader: React.FC<PageHeaderProps> = ({\n  pageTitle,\n  breadcrumbTitle,\n  description,\n  actions,\n  ...rest\n}) => {\n  return (\n    <Paper elevation={0} {...rest}>\n      <Stack spacing={2} direction=\"row\" justifyContent=\"space-between\">\n        <Stack spacing={1}>\n          <Breadcrumbs aria-label=\"breadcrumb\">\n            <Link underline=\"hover\" color=\"inherit\" href=\"/\">\n              <HomeIcon />\n            </Link>\n            <Link underline=\"hover\" color=\"inherit\">\n              ...\n            </Link>\n            <Typography color=\"text.primary\">\n              {breadcrumbTitle || pageTitle}\n            </Typography>\n          </Breadcrumbs>\n          <Typography variant=\"h4\" component=\"h1\">\n            {pageTitle}\n          </Typography>\n          {description && (\n            <Typography variant=\"body2\">{description}</Typography>\n          )}\n        </Stack>\n        {actions}\n      </Stack>\n    </Paper>\n  );\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/components/PageHeader/index.tsx",
+      "content": "export { PageHeader } from './PageHeader';\nexport type { PageHeaderProps } from './PageHeader';\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
