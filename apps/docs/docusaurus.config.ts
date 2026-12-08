@@ -140,15 +140,15 @@ const config: Config = {
             },
             {
               label: "Templates",
-              to: "/templates/overview",
+              to: "/templates",
             },
             {
               label: "Task Flows",
-              to: "/task-flows/overview",
+              to: "/task-flows",
             },
             {
               label: "Components",
-              to: "/components/overview",
+              to: "/components",
             },
           ],
         },

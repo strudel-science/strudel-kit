@@ -2,6 +2,17 @@
 
 This is the frontend of the STRUDEL Base App. Read on to learn how to get started, modify pages, and modify components.
 
+## Frontend Tech Stack
+
+- [**TypeScript**](https://www.typescriptlang.org/): A typed superset of JavaScript that compiles to plain JavaScript.
+- [**React**](https://react.dev/): A component-based JavaScript library for building UIs.
+- [**Vite**](https://vite.dev/): A fast, opinionated frontend build tool.
+- [**Material UI**](https://mui.com/material-ui/getting-started/): Open-source React component library based on Google's Material Design.
+- [**TanStack Router**](https://tanstack.com/router/latest): A fully type-safe router with built-in data fetching, first-class search-param APIs, and more.
+- [**Oxlint**](https://oxc.rs/docs/guide/usage/linter): A fast JavaScript and TypeScript linter.
+- [**Oxfmt**](https://oxc.rs/docs/guide/usage/formatter): A fast, Prettier-compatible code formatter.
+- [**Vitest**](https://vitest.dev/): Fast unit and component test runner powered by Vite.
+
 ## Starting the frontend
 
 ### Locally
@@ -45,3 +56,7 @@ Pages, or routes, for the app live in `src/pages`. This app uses Tanstack Router
 ## Components
 
 There are several local components that live in `src/components`. Many components, however, are pulled from our [shared component library](https://github.com/strudel-science/strudel-kit/tree/main/packages/react-components). If you want to make a change to one of the shared components, you will need to modify the code there and submit a pull request.
+
+## Attribution
+
+This project utilized the [strudel-kit](https://github.com/strudel-science/strudel-kit/tree/main) repository. Read more about [STRUDEL](https://strudel.science).
