@@ -1,11 +1,17 @@
-import { createRouter, RouterProvider } from '@tanstack/react-router';
+import {
+  createHashHistory,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 import { ThemeProvider } from '@mui/material';
 import { theme } from '@/theme';
 
+const hashHistory = createHashHistory();
+
 const router = createRouter({
   routeTree,
-  basepath: import.meta.env.BASE_URL,
+  history: hashHistory,
 });
 
 declare module '@tanstack/react-router' {

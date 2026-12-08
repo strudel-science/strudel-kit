@@ -1,12 +1,16 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
-import { getUsersOptions } from '../../api/queries';
+import { createFileRoute, ErrorComponentProps } from '@tanstack/react-router';
 import { Card, CardContent, Container, Typography } from '@mui/material';
+import { getUsersOptions } from '@/api/queries';
+import { RouteError } from '@/components/RouteError';
 
 export const Route = createFileRoute('/users/')({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(getUsersOptions());
   },
+  errorComponent: (props: ErrorComponentProps) => (
+    <RouteError {...props} title="Failed to load users" />
+  ),
   component: UsersPage,
 });
 

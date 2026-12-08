@@ -1,12 +1,21 @@
 import { queryOptions } from '@tanstack/react-query';
-import { client } from '@/api/client';
+import { client, getErrorStatus } from '@/api/client';
 import { User } from '@/api/types';
+
+export const shouldRetryQuery = (failureCount: number, error: Error) => {
+  const status = getErrorStatus(error);
+  if (status !== undefined && status < 500) {
+    return false;
+  }
+  return failureCount < 2;
+};
 
 export const getUsersOptions = () =>
   queryOptions({
     queryKey: ['users'],
-    queryFn: async () => {
-      const { data } = await client.get<User[]>('users');
+    retry: shouldRetryQuery,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.get<User[]>('users', { signal });
       return data;
     },
   });
@@ -14,8 +23,9 @@ export const getUsersOptions = () =>
 export const getUserOptions = (userId: number) =>
   queryOptions({
     queryKey: ['user', userId],
-    queryFn: async () => {
-      const { data } = await client.get<User>(`users/${userId}`);
+    retry: shouldRetryQuery,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.get<User>(`users/${userId}`, { signal });
       return data;
     },
   });
@@ -23,8 +33,9 @@ export const getUserOptions = (userId: number) =>
 export const getCurrentUserOptions = () =>
   queryOptions({
     queryKey: ['me'],
-    queryFn: async () => {
-      const { data } = await client.get<User>('me');
+    retry: shouldRetryQuery,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.get<User>('me', { signal });
       return data;
     },
   });

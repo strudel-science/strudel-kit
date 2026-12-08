@@ -16,4 +16,13 @@ export const theme = createTheme({
   typography: {
     fontFamily: 'Avenir Next, sans-serif, Helvetica, Arial',
   },
+  components: {
+    MuiLink: {
+      styleOverrides: {
+        root: {
+          textDecoration: 'none',
+        },
+      },
+    },
+  },
 });

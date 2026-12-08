@@ -6,17 +6,24 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   createHashHistory,
   createRouter,
-  ErrorComponent,
   RouterProvider,
 } from '@tanstack/react-router';
 import React from 'react';
+import { shouldRetryQuery } from '@/api/queries';
+import { RouteError } from '@/components/RouteError';
 import { routeTree } from '@/routeTree.gen';
 import { theme } from '@/theme';
 
 const hashHistory = createHashHistory();
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: shouldRetryQuery,
+    },
+  },
+});
 
-export const router = createRouter({
+const router = createRouter({
   routeTree,
   defaultPreload: 'intent',
   history: hashHistory,
@@ -24,7 +31,7 @@ export const router = createRouter({
   // This will ensure that the loader is always called when the route is preloaded or visited
   defaultPreloadStaleTime: 0,
   scrollRestoration: true,
-  defaultErrorComponent: ({ error }) => <ErrorComponent error={error} />,
+  defaultErrorComponent: RouteError,
   defaultPendingComponent: () => <CircularProgress size="2rem" />,
   context: {
     queryClient,

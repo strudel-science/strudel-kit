@@ -1,158 +1,70 @@
+import { getNameFromPath, getTopLevelRoutes } from "@/lib/string.utils";
 import {
-  Box,
+  Card,
+  CardActionArea,
+  CardContent,
   Container,
-  Divider,
   Grid,
-  Paper,
-  Stack,
   Typography,
-} from '@mui/material';
-import { createFileRoute } from '@tanstack/react-router';
-import { PropsWithChildren } from 'react';
-import { router } from '../App';
-import { AppLink } from '@/components/AppLink';
-import { ImageWrapper } from '@/components/ImageWrapper';
-import {
-  getNameFromPath,
-  getTopLevelRoutes,
-  getTaskFlowRoutes,
-} from '@/lib/string.utils';
+  Link as MuiLink,
+  Stack,
+  Box,
+} from "@mui/material";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/')({
-  component: Index,
+export const Route = createFileRoute("/")({
+  component: HomePage,
 });
 
-/**
- * Home page component that renders at the root route /
- */
-function Index() {
+function HomePage() {
+  const router = useRouter();
   const topLevelRoutes = getTopLevelRoutes(Object.values(router.routesById));
-  const taskFlowRoutes = getTaskFlowRoutes(Object.values(router.routesById));
-
-  const PaperWithHover: React.FC<PropsWithChildren> = ({ children }) => (
-    <Paper
-      sx={{
-        padding: 2,
-        transition: '0.25s',
-        '&:hover': {
-          backgroundColor: 'grey.200',
-        },
-      }}
-    >
-      {children}
-    </Paper>
-  );
 
   return (
-    <Box>
-      <Box
-        sx={{
-          backgroundColor: 'grey.200',
-          height: '250px',
-        }}
-      >
-        <Container maxWidth="lg" sx={{ height: '100%' }}>
-          <Stack alignItems="center" justifyContent="center" height="100%">
-            <ImageWrapper height={60}>
-              <img src="strudel-logo-icon.png" />
-            </ImageWrapper>
-            <Typography variant="h6" component="h1">
-              You just started an app with STRUDEL!
-            </Typography>
-          </Stack>
-        </Container>
-      </Box>
-      <Container
-        maxWidth="lg"
-        sx={{
-          marginTop: 3,
-          marginBottom: 3,
-        }}
-      >
-        <Stack spacing={3}>
-          <Box>
-            <Grid container spacing={1}>
-              <Grid size={{ sm: 6 }}>
-                <AppLink to="/">
-                  <PaperWithHover>
-                    <Stack>
-                      <Typography
-                        variant="h5"
-                        component="h3"
-                        fontWeight="bold"
-                        color="primary.main"
-                      >
-                        Home
-                      </Typography>
-                      <Box>
-                        <Typography fontSize="small">
-                          <code>{`/src/pages/index.tsx`}</code>
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  </PaperWithHover>
-                </AppLink>
-              </Grid>
-              {topLevelRoutes.map((route) => (
-                <Grid key={route.id} size={{ sm: 6 }}>
-                  <AppLink to={route.fullPath}>
-                    <PaperWithHover>
-                      <Stack>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          fontWeight="bold"
-                          color="primary.main"
-                        >
-                          {getNameFromPath(route.fullPath)}
-                        </Typography>
-                        <Box>
-                          <Typography fontSize="small">
-                            <code>{`/src/pages${route.id}index.tsx`}</code>
-                          </Typography>
-                        </Box>
-                      </Stack>
-                    </PaperWithHover>
-                  </AppLink>
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
-          <Divider />
-          <Box>
-            {taskFlowRoutes.length > 0 && (
-              <Grid container spacing={1}>
-                {taskFlowRoutes.map((route) => (
-                  <Grid key={route.id} size={{ sm: 6 }}>
-                    <AppLink to={route.fullPath}>
-                      <PaperWithHover>
-                        <Stack>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            fontWeight="bold"
-                            color="primary.main"
-                          >
-                            {getNameFromPath(route.fullPath)}
-                          </Typography>
-                          <Box>
-                            <Typography fontSize="small">
-                              <code>{`/src/pages${route.id}index.tsx`}</code>
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </PaperWithHover>
-                    </AppLink>
-                  </Grid>
-                ))}
-              </Grid>
-            )}
-            {taskFlowRoutes.length === 0 && (
-              <Typography>No Task Flows configured in your app.</Typography>
-            )}
-          </Box>
-        </Stack>
-      </Container>
-    </Box>
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Typography variant="h4" gutterBottom fontWeight={600}>
+        STRUDEL App
+      </Typography>
+      <Typography variant="body1" sx={{ mb: 4 }}>
+        You just started up an app with the STRUDEL Kit! Read{" "}
+        <MuiLink
+          href="https://strudel.science/strudel-kit/docs"
+          target="_blank"
+        >
+          the docs
+        </MuiLink>{" "}
+        to learn more.
+      </Typography>
+      <Stack direction="row" spacing={2} sx={{ mb: 4 }}>
+        <Typography variant="body1" sx={{ mb: 4 }}>
+          Add what you need from the STRUDEL registry:
+        </Typography>
+        <Box component="pre" sx={{ color: "success.main" }}>
+          npx shadcn@latest add @strudel/explore-data
+        </Box>
+      </Stack>
+      <Grid container spacing={3}>
+        {topLevelRoutes.map((route) => (
+          <Grid key={route.id} size={{ xs: 12, sm: 6, md: 4 }}>
+            <Card variant="outlined" sx={{ height: "100%" }}>
+              <CardActionArea
+                component={Link}
+                to={route.fullPath}
+                sx={{ height: "100%", alignItems: "flex-start" }}
+              >
+                <CardContent>
+                  <Typography variant="h6" gutterBottom>
+                    {getNameFromPath(route.fullPath)}
+                  </Typography>
+                  <Typography component="pre" color="text.secondary">
+                    src/pages/{route.path}
+                  </Typography>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </Container>
   );
 }
