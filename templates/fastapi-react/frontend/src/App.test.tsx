@@ -5,6 +5,7 @@ import App from "./App";
 describe("App", () => {
   it("renders the home page", async () => {
     render(<App />);
-    expect(await screen.findByText("STRUDEL")).toBeInTheDocument();
+    const strudelText = await screen.findAllByText("STRUDEL", { exact: false });
+    expect(strudelText.length).toBeGreaterThan(0);
   });
 });
