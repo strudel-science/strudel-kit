@@ -1,5 +1,5 @@
 {
-  "name": "@strudel-science/shadcn-components",
+  "name": "@strudel-science/registry",
   "version": "1.0.0",
   "private": true,
   "repository": {
@@ -8,6 +8,7 @@
   },
   "type": "module",
   "scripts": {
+    "start": "vite",
     "dev": "vite",
     "build": "shadcn build",
     "registry:build": "shadcn build",
