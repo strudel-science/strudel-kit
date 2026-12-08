@@ -46,7 +46,7 @@ You can add everything from the registry all at once or only add the pieces you 
 
 ```bash
 npx shadcn@latest add @strudel/all
-npx shadcn@latest add @strudel/all-blocks
+npx shadcn@latest add @strudel/all-task-flows
 ```
 
 - Add an individual task flow:
