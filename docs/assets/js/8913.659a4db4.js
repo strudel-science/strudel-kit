@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkstrudel_docs)?globalThis.webpackChunkstrudel_docs:globalThis.webpackChunkstrudel_docs=[]).push([[8913],{8913(s,l,r){r.r(l)}}]);
