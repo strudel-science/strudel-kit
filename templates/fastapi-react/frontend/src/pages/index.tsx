@@ -1,4 +1,4 @@
-import { getNameFromPath, getTopLevelRoutes } from "@/lib/string.utils";
+import { getNameFromPath, getTopLevelRoutes } from '@/lib/string.utils';
 import {
   Card,
   CardActionArea,
@@ -9,10 +9,10 @@ import {
   Link as MuiLink,
   Stack,
   Box,
-} from "@mui/material";
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+} from '@mui/material';
+import { createFileRoute, Link, useRouter } from '@tanstack/react-router';
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   component: HomePage,
 });
 
@@ -26,31 +26,31 @@ function HomePage() {
         STRUDEL App
       </Typography>
       <Typography variant="body1" sx={{ mb: 4 }}>
-        You just started up an app with the STRUDEL Kit! Read{" "}
+        You just started up an app with the STRUDEL Kit! Read{' '}
         <MuiLink
           href="https://strudel.science/strudel-kit/docs"
           target="_blank"
         >
           the docs
-        </MuiLink>{" "}
+        </MuiLink>{' '}
         to learn more.
       </Typography>
       <Stack direction="row" spacing={2} sx={{ mb: 4 }}>
         <Typography variant="body1" sx={{ mb: 4 }}>
           Add what you need from the STRUDEL registry:
         </Typography>
-        <Box component="pre" sx={{ color: "success.main" }}>
+        <Box component="pre" sx={{ color: 'success.main' }}>
           npx shadcn@latest add @strudel/explore-data
         </Box>
       </Stack>
       <Grid container spacing={3}>
         {topLevelRoutes.map((route) => (
           <Grid key={route.id} size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card variant="outlined" sx={{ height: "100%" }}>
+            <Card variant="outlined" sx={{ height: '100%' }}>
               <CardActionArea
                 component={Link}
                 to={route.fullPath}
-                sx={{ height: "100%", alignItems: "flex-start" }}
+                sx={{ height: '100%', alignItems: 'flex-start' }}
               >
                 <CardContent>
                   <Typography variant="h6" gutterBottom>
