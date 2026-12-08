@@ -38,4 +38,7 @@ export const muiTheme = extendTheme({
       },
     },
   },
+  typography: {
+    fontFamily: 'Avenir Next, Helvetica, Arial, sans-serif',
+  },
 });
