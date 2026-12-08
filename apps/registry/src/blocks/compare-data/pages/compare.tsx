@@ -1,14 +1,14 @@
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Box, Button, Container, Paper, Stack } from '@mui/material';
-import { useEffect } from 'react';
-import { PageHeader } from '@/components/PageHeader';
-import { DataGrid } from '@mui/x-data-grid';
-import { createFileRoute } from '@tanstack/react-router';
-import { AppLink } from '@/components/AppLink';
-import { setComparing } from './-context/actions';
-import { useCompareData } from './-context/ContextProvider';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { Box, Button, Container, Paper, Stack } from "@mui/material";
+import { useEffect } from "react";
+import { PageHeader } from "@/components/PageHeader";
+import { DataGrid } from "@mui/x-data-grid";
+import { createFileRoute } from "@tanstack/react-router";
+import { AppLink } from "@/components/AppLink";
+import { setComparing } from "./-context/actions";
+import { useCompareData } from "./-context/ContextProvider";
 
-export const Route = createFileRoute('/compare-data/compare')({
+export const Route = createFileRoute("/compare-data/compare")({
   component: ScenarioComparison,
 });
 
@@ -29,7 +29,7 @@ function ScenarioComparison() {
     return () => {
       dispatch(setComparing(false));
     };
-  }, []);
+  }, [dispatch]);
 
   return (
     <Box>
@@ -58,7 +58,7 @@ function ScenarioComparison() {
         }
         sx={{
           padding: 2,
-          backgroundColor: 'white',
+          backgroundColor: "white",
         }}
       />
       <Container
@@ -71,12 +71,12 @@ function ScenarioComparison() {
         <Paper
           elevation={0}
           sx={{
-            '& .MuiDataGrid-columnHeader, .MuiDataGrid-cell': {
-              borderRight: '1px solid',
-              borderRightColor: 'divider',
+            "& .MuiDataGrid-columnHeader, .MuiDataGrid-cell": {
+              borderRight: "1px solid",
+              borderRightColor: "divider",
             },
-            '& .compare-data--metric': {
-              fontWeight: 'bold',
+            "& .compare-data--metric": {
+              fontWeight: "bold",
             },
           }}
         >
