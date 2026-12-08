@@ -30,26 +30,13 @@ export const getSubRoutes = (flatRoutes: AnyRoute[], subRouteName: string) => {
   });
 };
 
-export const getTaskFlowRoutes = (flatRoutes: AnyRoute[]) => {
-  return flatRoutes.filter((route: AnyRoute) => {
-    const pathParts = route.fullPath.split('/').filter((d: string) => d);
-    const lastCharacter = route.fullPath[route.fullPath.length - 1];
-    return (
-      pathParts.length === 1 &&
-      pathParts[0] !== 'playground' &&
-      pathParts[0] !== undefined &&
-      lastCharacter === '/'
-    );
-  });
-};
-
 export const getTopLevelRoutes = (flatRoutes: AnyRoute[]) => {
   return flatRoutes.filter((route: AnyRoute) => {
     const pathParts = route.fullPath.split('/').filter((d: string) => d);
     const lastCharacter = route.fullPath[route.fullPath.length - 1];
     return (
       pathParts.length === 1 &&
-      (pathParts[0] === 'playground' || pathParts[0] === undefined) &&
+      pathParts[0] !== undefined &&
       lastCharacter === '/'
     );
   });
