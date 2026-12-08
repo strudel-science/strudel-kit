@@ -1,8 +1,8 @@
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { Button } from "@mui/material";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { Button } from '@mui/material';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 interface TaskFlowPreviewProps {
   /** Live demo URL rendered inside the iframe */
@@ -23,14 +23,14 @@ export default function TaskFlowPreview({
   return (
     <Box
       sx={{
-        display: "flex",
-        flexDirection: "column",
+        display: 'flex',
+        flexDirection: 'column',
         height,
         border: 1,
-        borderColor: "divider",
+        borderColor: 'divider',
         borderRadius: 1,
-        overflow: "hidden",
-        bgcolor: "background.paper",
+        overflow: 'hidden',
+        bgcolor: 'background.paper',
         mb: 3,
       }}
     >
@@ -42,8 +42,8 @@ export default function TaskFlowPreview({
         sx={{
           px: 2,
           borderBottom: 1,
-          borderColor: "divider",
-          bgcolor: "action.hover",
+          borderColor: 'divider',
+          bgcolor: 'action.hover',
           height: HEADER_HEIGHT,
           flexShrink: 0,
         }}
@@ -51,8 +51,8 @@ export default function TaskFlowPreview({
         <Typography
           noWrap
           sx={{
-            color: "text.secondary",
-            fontSize: "0.875rem",
+            color: 'text.secondary',
+            fontSize: '0.875rem',
           }}
         >
           {src}
@@ -65,7 +65,7 @@ export default function TaskFlowPreview({
           rel="noopener noreferrer"
           size="small"
           aria-label={`Open ${title} in new tab`}
-          sx={{ color: "text.secondary" }}
+          sx={{ color: 'text.secondary' }}
         >
           Open in new tab
         </Button>
@@ -76,11 +76,11 @@ export default function TaskFlowPreview({
         title={title}
         loading="lazy"
         sx={{
-          width: "100%",
+          width: '100%',
           flex: 1,
           border: 0,
-          display: "block",
-          bgcolor: "background.default",
+          display: 'block',
+          bgcolor: 'background.default',
         }}
       />
     </Box>
