@@ -23,9 +23,7 @@ import {
 } from '../-context/actions';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 
-export const Route = createFileRoute(
-  '/run-computation/$id/results'
-)({
+export const Route = createFileRoute('/run-computation/$id/results')({
   component: ResultsPage,
 });
 

@@ -41,7 +41,5 @@ const columnsWithArray = [
 ];
 
 export default function ScientificDataGridWithPopovers() {
-  return (
-    <ScientificDataGrid rows={rowsWithArray} columns={columnsWithArray} />
-  );
+  return <ScientificDataGrid rows={rowsWithArray} columns={columnsWithArray} />;
 }

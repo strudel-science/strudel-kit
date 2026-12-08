@@ -44,7 +44,13 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
 
 // Mock react-plotly.js globally so components using Plotly render cleanly in jsdom
 vi.mock('react-plotly.js', () => ({
-  default: ({ data, layout }: { data?: unknown[]; layout?: { title?: string } }) => {
+  default: ({
+    data,
+    layout,
+  }: {
+    data?: unknown[];
+    layout?: { title?: string };
+  }) => {
     const React = require('react');
     return React.createElement('div', {
       className: 'js-plotly-plot',
@@ -59,49 +65,56 @@ vi.mock('react-plotly.js', () => ({
 const blocksDir = path.resolve(process.cwd(), 'src/blocks');
 const originalFetch = globalThis.fetch;
 
-globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-  const urlString =
-    typeof input === 'string'
-      ? input
-      : input instanceof URL
-        ? input.toString()
-        : input.url;
+globalThis.fetch = vi.fn(
+  async (input: RequestInfo | URL, init?: RequestInit) => {
+    const urlString =
+      typeof input === 'string'
+        ? input
+        : input instanceof URL
+          ? input.toString()
+          : input.url;
 
-  const normalizedUrl = urlString.replace(/^https?:\/\/[^/]+/, '');
-  const dummyPrefix = '/dummy-data/';
-  const dummyIndex = normalizedUrl.indexOf(dummyPrefix);
+    const normalizedUrl = urlString.replace(/^https?:\/\/[^/]+/, '');
+    const dummyPrefix = '/dummy-data/';
+    const dummyIndex = normalizedUrl.indexOf(dummyPrefix);
 
-  if (dummyIndex !== -1) {
-    const requestedFile = normalizedUrl
-      .slice(dummyIndex + dummyPrefix.length)
-      .split('?')[0]
-      .replace(/^\/+/, '');
+    if (dummyIndex !== -1) {
+      const requestedFile = normalizedUrl
+        .slice(dummyIndex + dummyPrefix.length)
+        .split('?')[0]
+        .replace(/^\/+/, '');
 
-    if (requestedFile && !requestedFile.includes('..')) {
-      const blockDirs = fs.readdirSync(blocksDir, { withFileTypes: true });
-      for (const entry of blockDirs) {
-        if (!entry.isDirectory()) continue;
-        const candidate = path.join(blocksDir, entry.name, 'data', requestedFile);
-        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-          const content = fs.readFileSync(candidate, 'utf-8');
-          const ext = path.extname(candidate).toLowerCase();
-          const contentType =
-            ext === '.json'
-              ? 'application/json'
-              : ext === '.csv'
-                ? 'text/csv'
-                : ext === '.tsv'
-                  ? 'text/tab-separated-values'
-                  : 'text/plain';
-          return new Response(content, {
-            status: 200,
-            headers: { 'Content-Type': contentType },
-          });
+      if (requestedFile && !requestedFile.includes('..')) {
+        const blockDirs = fs.readdirSync(blocksDir, { withFileTypes: true });
+        for (const entry of blockDirs) {
+          if (!entry.isDirectory()) continue;
+          const candidate = path.join(
+            blocksDir,
+            entry.name,
+            'data',
+            requestedFile
+          );
+          if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+            const content = fs.readFileSync(candidate, 'utf-8');
+            const ext = path.extname(candidate).toLowerCase();
+            const contentType =
+              ext === '.json'
+                ? 'application/json'
+                : ext === '.csv'
+                  ? 'text/csv'
+                  : ext === '.tsv'
+                    ? 'text/tab-separated-values'
+                    : 'text/plain';
+            return new Response(content, {
+              status: 200,
+              headers: { 'Content-Type': contentType },
+            });
+          }
         }
       }
+      return new Response('Not Found', { status: 404 });
     }
-    return new Response('Not Found', { status: 404 });
-  }
 
-  return originalFetch(input, init);
-}) as typeof fetch;
+    return originalFetch(input, init);
+  }
+) as typeof fetch;

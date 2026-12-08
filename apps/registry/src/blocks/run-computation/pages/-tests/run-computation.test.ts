@@ -11,59 +11,53 @@ describe('The Run Computation Task Flow', () => {
     expect(heading).toHaveTextContent('Scenario List');
   });
 
-  it(
-    'runs a new computation',
-    async () => {
-      const user = userEvent.setup();
-      await renderTaskFlow('/run-computation');
+  it('runs a new computation', async () => {
+    const user = userEvent.setup();
+    await renderTaskFlow('/run-computation');
 
-      await user.click(await screen.findByTestId('rnc-new-button'));
-      await user.click(await screen.findByTestId('rnc-create-button'));
+    await user.click(await screen.findByTestId('rnc-new-button'));
+    await user.click(await screen.findByTestId('rnc-create-button'));
 
-      await waitFor(() => {
-        const stepLabels = document.querySelectorAll('.MuiStepLabel-label');
-        expect(stepLabels).toHaveLength(3);
-        expect(stepLabels[0]).toHaveClass('Mui-active');
-        expect(stepLabels[1]).toHaveClass('Mui-disabled');
-        expect(stepLabels[2]).toHaveClass('Mui-disabled');
-      });
+    await waitFor(() => {
+      const stepLabels = document.querySelectorAll('.MuiStepLabel-label');
+      expect(stepLabels).toHaveLength(3);
+      expect(stepLabels[0]).toHaveClass('Mui-active');
+      expect(stepLabels[1]).toHaveClass('Mui-disabled');
+      expect(stepLabels[2]).toHaveClass('Mui-disabled');
+    });
 
-      await user.click(screen.getByTestId('rnc-settings-next-button'));
-      await user.click(await screen.findByTestId('rnc-run-button'));
+    await user.click(screen.getByTestId('rnc-settings-next-button'));
+    await user.click(await screen.findByTestId('rnc-run-button'));
 
-      expect(
-        await screen.findByRole('heading', { level: 2, name: /Running/i })
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: /Running/i })
+    ).toBeInTheDocument();
 
-      const stepLabelsRunning = document.querySelectorAll(
+    const stepLabelsRunning = document.querySelectorAll('.MuiStepLabel-label');
+    expect(stepLabelsRunning[0]).toHaveClass('Mui-completed');
+    expect(stepLabelsRunning[1]).toHaveClass('Mui-active');
+    expect(stepLabelsRunning[2]).toHaveClass('Mui-disabled');
+
+    const resultsButton = await screen.findByTestId(
+      'rnc-results-button',
+      {},
+      { timeout: 5000 }
+    );
+    await user.click(resultsButton);
+
+    await waitFor(() => {
+      const stepLabelsResults = document.querySelectorAll(
         '.MuiStepLabel-label'
       );
-      expect(stepLabelsRunning[0]).toHaveClass('Mui-completed');
-      expect(stepLabelsRunning[1]).toHaveClass('Mui-active');
-      expect(stepLabelsRunning[2]).toHaveClass('Mui-disabled');
+      expect(stepLabelsResults[0]).toHaveClass('Mui-completed');
+      expect(stepLabelsResults[1]).toHaveClass('Mui-completed');
+      expect(stepLabelsResults[2]).toHaveClass('Mui-active');
+    });
 
-      const resultsButton = await screen.findByTestId(
-        'rnc-results-button',
-        {},
-        { timeout: 5000 }
-      );
-      await user.click(resultsButton);
-
-      await waitFor(() => {
-        const stepLabelsResults = document.querySelectorAll(
-          '.MuiStepLabel-label'
-        );
-        expect(stepLabelsResults[0]).toHaveClass('Mui-completed');
-        expect(stepLabelsResults[1]).toHaveClass('Mui-completed');
-        expect(stepLabelsResults[2]).toHaveClass('Mui-active');
-      });
-
-      await waitFor(() => {
-        expect(document.querySelectorAll('.js-plotly-plot')).toHaveLength(2);
-      });
-    },
-    10000
-  );
+    await waitFor(() => {
+      expect(document.querySelectorAll('.js-plotly-plot')).toHaveLength(2);
+    });
+  }, 10000);
 
   it('goes back to the scenario list', async () => {
     const user = userEvent.setup();

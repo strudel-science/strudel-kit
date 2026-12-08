@@ -48,8 +48,6 @@ describe('The Compare Data Task Flow', () => {
     const saveButton = screen.getByTestId('cpd-save-button');
     await user.click(saveButton);
 
-    expect(
-      await screen.findByTestId('cpd-compare-button')
-    ).toBeInTheDocument();
+    expect(await screen.findByTestId('cpd-compare-button')).toBeInTheDocument();
   });
 });

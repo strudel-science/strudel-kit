@@ -76,7 +76,7 @@ function DatasetDetail() {
     queryMode: 'client',
     staticParams: null,
   });
-  const datasetTitle = data ? data.title as string : 'Not Found';
+  const datasetTitle = data ? (data.title as string) : 'Not Found';
   const [dataTabsValue, setDataTabsValue] = React.useState('1');
 
   const handleDataTabsChange = (
@@ -153,7 +153,11 @@ function DatasetDetail() {
                     </Tabs>
                   </Box>
                   <TabPanel value={1} index={0}>
-                    <Stack spacing={2} direction="row" justifyContent="flex-end">
+                    <Stack
+                      spacing={2}
+                      direction="row"
+                      justifyContent="flex-end"
+                    >
                       <Button variant="contained">Download all files</Button>
                     </Stack>
                     <DataGrid

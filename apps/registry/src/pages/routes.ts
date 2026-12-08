@@ -7,5 +7,8 @@ export const routes = rootRoute('pages/__root.tsx', [
   physical('/explore-data', 'blocks/explore-data/pages'),
   physical('/monitor-activities', 'blocks/monitor-activities/pages'),
   physical('/run-computation', 'blocks/run-computation/pages'),
-  physical('/search-data-repositories', 'blocks/search-data-repositories/pages'),
+  physical(
+    '/search-data-repositories',
+    'blocks/search-data-repositories/pages'
+  ),
 ]);

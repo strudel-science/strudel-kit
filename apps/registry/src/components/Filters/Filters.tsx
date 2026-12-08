@@ -11,7 +11,7 @@ import {
   Chip,
   IconButton,
   Stack,
-  Typography
+  Typography,
 } from '@mui/material';
 import React from 'react';
 

@@ -38,7 +38,12 @@ function serveBlockDummyData(): Plugin {
         const blockDirs = fs.readdirSync(blocksDir, { withFileTypes: true });
         for (const entry of blockDirs) {
           if (!entry.isDirectory()) continue;
-          const candidate = path.join(blocksDir, entry.name, 'data', requestedFile);
+          const candidate = path.join(
+            blocksDir,
+            entry.name,
+            'data',
+            requestedFile
+          );
           if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
             const ext = path.extname(candidate).toLowerCase();
             res.setHeader(

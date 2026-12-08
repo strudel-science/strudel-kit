@@ -17,9 +17,7 @@ import { setInputsTableData } from '../-context/actions';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 
-export const Route = createFileRoute(
-  '/run-computation/$id/data-inputs'
-)({
+export const Route = createFileRoute('/run-computation/$id/data-inputs')({
   component: DataInputsPage,
 });
 

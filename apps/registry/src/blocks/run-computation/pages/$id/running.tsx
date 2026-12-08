@@ -14,9 +14,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { AppLink } from '@/components/AppLink';
 
-export const Route = createFileRoute(
-  '/run-computation/$id/running'
-)({
+export const Route = createFileRoute('/run-computation/$id/running')({
   component: RunningComputationPage,
 });
 

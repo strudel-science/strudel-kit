@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
   render: () => <ArrayWithPopoverBasic />,
-  args: { values: []},
+  args: { values: [] },
   parameters: {
     docs: {
       source: {

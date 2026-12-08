@@ -1,4 +1,4 @@
-import { createTheme } from "@mui/material";
+import { createTheme } from '@mui/material';
 
 /**
  * MUI Theme object for setting app-wide and component-wide styles.
@@ -7,13 +7,13 @@ import { createTheme } from "@mui/material";
  */
 export const theme = createTheme({
   palette: {
-    mode: "light",
+    mode: 'light',
     background: {
-      default: "#F5F5F6",
-      paper: "#fff",
+      default: '#F5F5F6',
+      paper: '#fff',
     },
   },
   typography: {
-    fontFamily: "Avenir Next, sans-serif, Helvetica, Arial",
+    fontFamily: 'Avenir Next, sans-serif, Helvetica, Arial',
   },
 });

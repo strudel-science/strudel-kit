@@ -23,11 +23,7 @@ describe('CheckboxList', () => {
     const handleChange = vi.fn();
 
     render(
-      <CheckboxList
-        options={OPTIONS}
-        values={['a']}
-        onChange={handleChange}
-      />
+      <CheckboxList options={OPTIONS} values={['a']} onChange={handleChange} />
     );
 
     await user.click(screen.getByLabelText('Option B'));

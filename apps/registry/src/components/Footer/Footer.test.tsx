@@ -7,7 +7,9 @@ describe('Footer', () => {
   it('renders home link, project description, and STRUDEL logo', async () => {
     renderWithRouter(<Footer />);
 
-    expect(await screen.findByRole('link', { name: 'Home' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('link', { name: 'Home' })
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/Describe your project, place a copyright statement/i)
     ).toBeInTheDocument();

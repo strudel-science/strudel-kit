@@ -14,7 +14,11 @@ function FilterConsumer() {
         onClick={() =>
           dispatch({
             type: 'SET_FILTER',
-            payload: { field: 'category', value: ['A'], operator: 'contains-one-of' },
+            payload: {
+              field: 'category',
+              value: ['A'],
+              operator: 'contains-one-of',
+            },
           })
         }
       >
@@ -24,7 +28,11 @@ function FilterConsumer() {
         onClick={() =>
           dispatch({
             type: 'SET_FILTER',
-            payload: { field: 'category', value: null, operator: 'contains-one-of' },
+            payload: {
+              field: 'category',
+              value: null,
+              operator: 'contains-one-of',
+            },
           })
         }
       >
@@ -69,7 +77,9 @@ describe('FilterContext', () => {
   });
 
   it('throws when useFilters is called outside FilterContext', () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleError = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
     expect(() => render(<FilterConsumer />)).toThrow(
       'useFilters must be used within a FilterContext'
     );

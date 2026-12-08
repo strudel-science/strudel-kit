@@ -17,9 +17,7 @@ describe('PageHeader', () => {
       screen.getByRole('heading', { level: 1, name: 'Explore Data' })
     ).toBeInTheDocument();
     expect(screen.getByText('Explore')).toBeInTheDocument();
-    expect(
-      screen.getByText('Browse and filter datasets.')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Browse and filter datasets.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Export' })).toBeInTheDocument();
   });
 });

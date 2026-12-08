@@ -164,9 +164,7 @@ export const CompareDataProvider: React.FC<CompareDataProviderProps> = (
 export const useCompareData = () => {
   const context = useContext(CompareDataContext);
   if (context === undefined) {
-    throw new Error(
-      'useCompareData must be used within a CompareDataProvider'
-    );
+    throw new Error('useCompareData must be used within a CompareDataProvider');
   }
   return context;
 };

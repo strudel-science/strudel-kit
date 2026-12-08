@@ -84,9 +84,7 @@
       "title": "Chemical Formula",
       "description": "Render chemical formulas with properly formatted subscripts using MUI Typography.",
       "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
-      "registryDependencies": [
-        "@strudel/strudel-utils"
-      ],
+      "registryDependencies": ["@strudel/strudel-utils"],
       "files": [
         {
           "path": "src/components/ChemicalFormula/ChemicalFormula.tsx",
@@ -103,9 +101,7 @@
       "type": "registry:component",
       "title": "Filter Context",
       "description": "React context provider and useFilters hook for managing active filter state.",
-      "registryDependencies": [
-        "@strudel/filter-types"
-      ],
+      "registryDependencies": ["@strudel/filter-types"],
       "files": [
         {
           "path": "src/components/FilterContext/FilterContext.tsx",
@@ -350,9 +346,7 @@
       "description": "Utility functions for building filter URL query parameters and fetching local CSV/TSV/JSON or remote API data.",
       "dependencies": ["d3-fetch"],
       "devDependencies": ["@types/d3-fetch"],
-      "registryDependencies": [
-        "@strudel/filter-types"
-      ],
+      "registryDependencies": ["@strudel/filter-types"],
       "files": [
         {
           "path": "src/lib/query-params.utils.ts",
@@ -366,9 +360,7 @@
       "title": "Filter Utilities",
       "description": "Client-side data filtering utilities for search text and STRUDEL FilterConfig definitions.",
       "dependencies": ["dayjs"],
-      "registryDependencies": [
-        "@strudel/filter-types"
-      ],
+      "registryDependencies": ["@strudel/filter-types"],
       "files": [
         {
           "path": "src/lib/filters.utils.ts",
@@ -412,9 +404,7 @@
       "title": "useDetailQuery Hook",
       "description": "TanStack Query hook for fetching a single detail record by ID in client or server mode.",
       "dependencies": ["@tanstack/react-query"],
-      "registryDependencies": [
-        "@strudel/query-params-utils"
-      ],
+      "registryDependencies": ["@strudel/query-params-utils"],
       "files": [
         {
           "path": "src/hooks/useDetailQuery.ts",
@@ -521,10 +511,7 @@
       "title": "Layout",
       "description": "Basic full-height page layout combining TopBar, main content area, and Footer.",
       "dependencies": ["@mui/material", "@emotion/react", "@emotion/styled"],
-      "registryDependencies": [
-        "@strudel/top-bar",
-        "@strudel/footer"
-      ],
+      "registryDependencies": ["@strudel/top-bar", "@strudel/footer"],
       "files": [
         {
           "path": "src/components/Layout/Layout.tsx",
@@ -560,9 +547,7 @@
       "description": "React hook for fetching local CSV, TSV, or JSON data or external REST API JSON.",
       "dependencies": ["d3-fetch"],
       "devDependencies": ["@types/d3-fetch"],
-      "registryDependencies": [
-        "@strudel/query-params-utils"
-      ],
+      "registryDependencies": ["@strudel/query-params-utils"],
       "files": [
         {
           "path": "src/hooks/useDataFromSource.tsx",

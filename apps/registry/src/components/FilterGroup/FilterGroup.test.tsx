@@ -32,7 +32,9 @@ describe('FilterGroup', () => {
     expect(screen.getByText('Basic Filters')).toBeInTheDocument();
     expect(screen.getByText('1 active')).toBeInTheDocument();
 
-    const summaryButton = screen.getByRole('button', { name: /Basic Filters/i });
+    const summaryButton = screen.getByRole('button', {
+      name: /Basic Filters/i,
+    });
     expect(summaryButton).toHaveAttribute('aria-expanded', 'false');
 
     await user.click(summaryButton);

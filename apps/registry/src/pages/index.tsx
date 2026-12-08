@@ -12,7 +12,8 @@ const BLOCKS = [
   {
     name: 'compare-data',
     title: 'Compare Data',
-    description: 'Select scenarios from a table and compare their metrics side by side.',
+    description:
+      'Select scenarios from a table and compare their metrics side by side.',
     to: '/compare-data',
   },
   {

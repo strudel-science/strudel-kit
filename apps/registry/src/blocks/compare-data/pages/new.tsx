@@ -1,12 +1,12 @@
-import { Box, Button, Container, Paper, Stack } from "@mui/material";
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { AppLink } from "@/components/AppLink";
-import { PageHeader } from "@/components/PageHeader";
-import { useCompareData } from "./-context/ContextProvider";
-import { setComparing } from "./-context/actions";
+import { Box, Button, Container, Paper, Stack } from '@mui/material';
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect } from 'react';
+import { AppLink } from '@/components/AppLink';
+import { PageHeader } from '@/components/PageHeader';
+import { useCompareData } from './-context/ContextProvider';
+import { setComparing } from './-context/actions';
 
-export const Route = createFileRoute("/compare-data/new")({
+export const Route = createFileRoute('/compare-data/new')({
   component: NewScenario,
 });
 
@@ -60,7 +60,7 @@ function NewScenario() {
         }
         sx={{
           padding: 2,
-          backgroundColor: "white",
+          backgroundColor: 'white',
         }}
       />
       <Container
