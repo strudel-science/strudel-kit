@@ -76,15 +76,15 @@ function ReviewDataset() {
           marginTop: 3,
         }}
       >
-        <Stack>
-          <Stack direction="row" justifyContent="space-between">
-            <Stack>
+        <Stack spacing={2}>
+          <Stack spacing={2} direction="row" justifyContent="space-between">
+            <Stack spacing={2}>
               {/* CUSTOMIZE: the review page title */}
               <Typography variant="h6" component="h1">
                 Review your new dataset
               </Typography>
             </Stack>
-            <Stack direction="row">
+            <Stack spacing={2} direction="row">
               <Box>
                 <AppLink to="/contribute-data/new">
                   <Button

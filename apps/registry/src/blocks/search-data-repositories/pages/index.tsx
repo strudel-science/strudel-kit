@@ -115,7 +115,7 @@ function DatasetExplorer() {
           }}
         />
         <Box>
-          <Stack direction="row">
+          <Stack spacing={2} direction="row">
             {showFiltersPanel && (
               <Box
                 sx={{

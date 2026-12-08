@@ -17,7 +17,7 @@ export const ValidationChecks: React.FC = () => {
         padding: 2,
       }}
     >
-      <Stack>
+      <Stack spacing={2}>
         {/* CUSTOMIZE: the validation panel title */}
         <Typography component="h2" variant="h6">
           Validation Checks
@@ -38,7 +38,7 @@ export const ValidationChecks: React.FC = () => {
         </Typography>
         {state.runningChecks && (
           <Box>
-            <Stack sx={{ marginBottom: 2, marginTop: 2 }}>
+            <Stack spacing={2} sx={{ marginBottom: 2, marginTop: 2 }}>
               <LinearProgress />
               <Typography variant="body2">Running validation checks</Typography>
             </Stack>
@@ -46,9 +46,9 @@ export const ValidationChecks: React.FC = () => {
         )}
         {!state.runningChecks && state.checksComplete && (
           <Box>
-            <Stack sx={{ marginBottom: 2, marginTop: 2 }}>
+            <Stack spacing={2} sx={{ marginBottom: 2, marginTop: 2 }}>
               <LinearMeter value={90} />
-              <Stack direction="row">
+              <Stack spacing={2} direction="row">
                 <Typography variant="body2" color="success.main">
                   Passed: 22 checks
                 </Typography>
@@ -61,6 +61,7 @@ export const ValidationChecks: React.FC = () => {
         )}
         <Box>
           <Stack
+            spacing={2}
             direction="row"
             alignItems="center"
             justifyContent="space-between"
@@ -79,6 +80,7 @@ export const ValidationChecks: React.FC = () => {
         </Box>
         <Box>
           <Stack
+            spacing={2}
             direction="row"
             alignItems="center"
             justifyContent="space-between"
@@ -97,6 +99,7 @@ export const ValidationChecks: React.FC = () => {
         </Box>
         <Box>
           <Stack
+            spacing={2}
             direction="row"
             alignItems="center"
             justifyContent="space-between"
@@ -115,6 +118,7 @@ export const ValidationChecks: React.FC = () => {
         </Box>
         <Box>
           <Stack
+            spacing={2}
             direction="row"
             alignItems="center"
             justifyContent="space-between"

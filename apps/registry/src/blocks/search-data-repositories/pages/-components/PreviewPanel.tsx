@@ -77,7 +77,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     >
       <Stack spacing={3}>
         <Stack spacing={1}>
-          <Stack direction="row">
+          <Stack spacing={2} direction="row">
             <Typography variant="h6" component="h3" flex={1}>
               <AppLink
                 to="/search-data-repositories/$id"
@@ -154,7 +154,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             }}
           />
         </Box>
-        <Stack direction="row">
+        <Stack spacing={2} direction="row">
           <AppLink
             to="/search-data-repositories/$id"
             params={{ id: previewItem.id }}

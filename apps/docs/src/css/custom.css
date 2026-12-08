@@ -84,18 +84,10 @@ html[data-theme='dark'] .footer--dark {
   border-radius: var(--ifm-code-border-radius);
 }
 
-.docs-doc-id-examples\/basic-sandbox .container,
-.docs-doc-id-examples\/basic-sandbox .container .row,
-.docs-doc-id-examples\/basic-sandbox .container .row .col,
-.docs-doc-id-examples\/climate-data-analysis-platform .container,
-.docs-doc-id-examples\/climate-data-analysis-platform .container .row,
-.docs-doc-id-examples\/climate-data-analysis-platform .container .row .col,
-/* [class*='docs-doc-id-task-flows/'] .container,
-[class*='docs-doc-id-task-flows/'] .container .row,
-[class*='docs-doc-id-task-flows/'] .container .row .col {
-  max-width: 100% !important;
-} */
-
 .theme-code-block {
   font-size: 0.85rem;
+}
+
+.MuiButtonBase-root p {
+  margin: 0;
 }

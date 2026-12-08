@@ -89,7 +89,7 @@ function SettingsPage() {
         }}
       >
         <Paper sx={{ padding: 3 }}>
-          <Stack>
+          <Stack spacing={2}>
             <Typography variant="h6" component="h2">
               {/* CUSTOMIZE: settings page title */}
               Optimization Settings

@@ -23,6 +23,7 @@ export const TopBar: React.FC = () => {
     >
       <Toolbar>
         <Stack
+          spacing={2}
           direction="row"
           sx={{
             alignItems: 'center',

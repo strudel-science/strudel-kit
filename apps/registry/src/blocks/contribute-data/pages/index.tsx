@@ -42,7 +42,7 @@ function Register() {
               Description
             </Typography>
             {/* CUSTOMIZE: the registration page description */}
-            <Stack>
+            <Stack spacing={2}>
               <Typography>
                 Explain data contribution process in brief, with links to proper
                 documentation of steps, requirements and guidelines if any. Link
@@ -85,7 +85,7 @@ function Register() {
               Registration Form
             </Typography>
             {/* CUSTOMIZE: the registration form inputs */}
-            <Stack>
+            <Stack spacing={2}>
               <TextField
                 id="email"
                 label="Email"

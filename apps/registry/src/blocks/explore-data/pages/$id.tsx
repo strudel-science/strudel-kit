@@ -40,14 +40,14 @@ function DataDetailPage() {
         }}
       />
       <Container maxWidth="xl">
-        <Stack>
+        <Stack spacing={2}>
           {/* CUSTOMIZE: detail page content */}
           <Paper
             sx={{
               padding: 2,
             }}
           >
-            <Stack>
+            <Stack spacing={2}>
               <Typography fontWeight="bold">Planet Name</Typography>
               <Typography>{planetName}</Typography>
             </Stack>

@@ -70,8 +70,9 @@ function ContributorPortal() {
         mt: 4,
       }}
     >
-      <Stack>
+      <Stack spacing={2}>
         <Stack
+          spacing={2}
           direction="row"
           justifyContent="space-between"
           alignItems="center"

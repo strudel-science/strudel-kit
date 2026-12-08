@@ -104,7 +104,7 @@ function DataExplorer() {
           }}
         />
         <Box>
-          <Stack direction="row">
+          <Stack spacing={2} direction="row">
             {showFiltersPanel && (
               <Box
                 sx={{

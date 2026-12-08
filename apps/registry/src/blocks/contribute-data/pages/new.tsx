@@ -21,9 +21,9 @@ function NewDataset() {
         marginTop: 3,
       }}
     >
-      <Stack>
-        <Stack direction="row" justifyContent="space-between">
-          <Stack>
+      <Stack spacing={2}>
+        <Stack spacing={2} direction="row" justifyContent="space-between">
+          <Stack spacing={2}>
             {/* CUSTOMIZE: the new dataset page title */}
             <Typography variant="h6" component="h1">
               Upload a new dataset
@@ -35,7 +35,7 @@ function NewDataset() {
               steps, requirements and guidelines. Link to documentation.
             </Typography>
           </Stack>
-          <Stack direction="row">
+          <Stack spacing={2} direction="row">
             <Box>
               <AppLink to="/contribute-data/portal">
                 <Button

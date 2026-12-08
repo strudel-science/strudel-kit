@@ -25,7 +25,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 }) => {
   return (
     <Paper elevation={0} {...rest}>
-      <Stack direction="row" justifyContent="space-between">
+      <Stack spacing={2} direction="row" justifyContent="space-between">
         <Stack spacing={1}>
           <Breadcrumbs aria-label="breadcrumb">
             <Link underline="hover" color="inherit" href="/">

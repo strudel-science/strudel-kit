@@ -4,6 +4,7 @@ slug: /
 ---
 
 import { Button } from '@mui/material';
+import Link from '@docusaurus/Link';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 <head>
@@ -16,7 +17,14 @@ STRUDEL Kit is a web development starter kit for building web apps and UIs for s
 
 The kit provides project scaffolding, tech stack curation, UI templates, frontend components, and common utilities to help scientific teams jumpstart their web products. Its UX design patterns and flows are based on the [STRUDEL Design System and Task Flows](https://strudel.science/design-system/overview/).
 
-<Button variant="contained" endIcon={<ArrowForwardIcon />}>Get started</Button>
+<Button
+  variant="contained"
+  endIcon={<ArrowForwardIcon />}
+  component={Link}
+  to="installation"
+>
+  Get started
+</Button>
 
 ## How it Works
 
@@ -26,7 +34,7 @@ There are two ways STRUDEL Kit delivers code:
 
 The base template provides the entire project code scaffolding you need to get started with a frontend or fullstack web app. The registry pieces are configured to be plugged in to this base app template and work out of the box.
 
-The template uses a curated tech stack and structure. The registry pieces expect the tech stack and structure that is provided by the template. You can use the registry components, task flows, etc. without using a STRUDEL Kit base template, but it assumes you are using most of the tools in the curated tech stack. See how to integrate STRUDEL Kit pieces into an existing project [TODO: add link].
+The template uses a curated tech stack and structure. The registry pieces expect the tech stack and structure that is provided by the template. You can use the registry components, task flows, etc. without using a STRUDEL Kit base template, but it assumes you are using most of the tools in the curated tech stack. See how to <Link to="installation?method=existing">integrate STRUDEL Kit pieces into an existing project</Link>.
 
 ## Tech Stack
 

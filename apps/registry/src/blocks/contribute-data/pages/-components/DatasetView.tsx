@@ -42,7 +42,7 @@ export const DatasetView: React.FC = () => {
         padding: 2,
       }}
     >
-      <Stack>
+      <Stack spacing={2}>
         {/* CUSTOMIZE: the dataset title */}
         <Typography component="h2" variant="h6">
           My Dataset

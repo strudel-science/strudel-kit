@@ -105,6 +105,7 @@ export const DataListPanel: React.FC<DataListPanelProps> = ({
         </Box>
       </Stack>
       <Stack
+        spacing={2}
         direction="row"
         sx={{
           padding: 2,
@@ -123,12 +124,12 @@ export const DataListPanel: React.FC<DataListPanelProps> = ({
           </Box>
         )}
         {isError && (
-          <Stack flex={1}>
+          <Stack spacing={2} flex={1}>
             <Alert severity="error">{error?.message}</Alert>
           </Stack>
         )}
         {queryMode == 'client' && cards && cards.length > 0 && (
-          <Stack flex={1}>
+          <Stack spacing={2} flex={1}>
             {paginatedCards?.map((item: any) => (
               <DataListCard
                 key={item.id}
@@ -140,7 +141,7 @@ export const DataListPanel: React.FC<DataListPanelProps> = ({
           </Stack>
         )}
         {/* {queryMode == 'server' && cards && cards.length > 0 && (
-          <Stack flex={1}>
+          <Stack spacing={2} flex={1}>
             {cards?.map((item: any) => (
               <DataListCard
                 key={item[taskflow.data.list.idField]}
@@ -152,7 +153,7 @@ export const DataListPanel: React.FC<DataListPanelProps> = ({
           </Stack>
         )} */}
         {cards && cards.length === 0 && (
-          <Stack flex={1}>
+          <Stack spacing={2} flex={1}>
             <Typography>No data matches your search</Typography>
           </Stack>
         )}

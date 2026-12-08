@@ -73,8 +73,8 @@ function ActivityDetail() {
         marginTop: 3,
       }}
     >
-      <Stack>
-        <Stack direction="row" alignItems="center">
+      <Stack spacing={2}>
+        <Stack spacing={2} direction="row" alignItems="center">
           <AppLink to="..">
             <IconButton data-testid="mna-back-button">
               <ArrowBackIcon />
@@ -107,13 +107,13 @@ function ActivityDetail() {
               </Paper>
             </Grid>
             <Grid size={{ md: 6 }}>
-              <Stack>
+              <Stack spacing={2}>
                 <Paper
                   sx={{
                     padding: 2,
                   }}
                 >
-                  <Stack>
+                  <Stack spacing={2}>
                     <Typography variant="h6" component="h2">
                       Notes
                     </Typography>

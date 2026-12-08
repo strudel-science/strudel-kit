@@ -26,6 +26,7 @@ export const DataListCard: React.FC<DataListCardProps> = ({
 
   return (
     <Stack
+      spacing={2}
       className={previewItem?.id === item.id ? 'selected' : ''}
       data-testid="sdr-data-list-card"
       direction="row"

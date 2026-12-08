@@ -9,6 +9,7 @@ import { TopBar } from '@/components/TopBar';
 export const Layout: React.FC<PropsWithChildren> = ({ children }) => {
   return (
     <Stack
+      spacing={2}
       sx={{
         height: '100%',
       }}

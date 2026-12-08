@@ -42,6 +42,7 @@ export const NewScenarioModal: React.FC<Props> = ({
       aria-describedby="modal-modal-description"
     >
       <Stack
+        spacing={2}
         direction="column"
         sx={{
           position: 'absolute' as const,

@@ -102,8 +102,8 @@ function DatasetDetail() {
             <>
               <Grid size={{ md: 8, xs: 12 }}>
                 <Paper sx={{ mb: 1 }}>
-                  <Stack p={2}>
-                    <Stack direction="row">
+                  <Stack spacing={2} p={2}>
+                    <Stack spacing={2} direction="row">
                       <Box>
                         <Typography variant="h6" component="h2" mb={1}>
                           Dates
@@ -153,7 +153,7 @@ function DatasetDetail() {
                     </Tabs>
                   </Box>
                   <TabPanel value={1} index={0}>
-                    <Stack direction="row" justifyContent="flex-end">
+                    <Stack spacing={2} direction="row" justifyContent="flex-end">
                       <Button variant="contained">Download all files</Button>
                     </Stack>
                     <DataGrid
@@ -177,7 +177,7 @@ function DatasetDetail() {
               </Grid>
               <Grid size={{ md: 4, xs: 12 }}>
                 <Paper>
-                  <Stack p={2}>
+                  <Stack spacing={2} p={2}>
                     <Box>
                       <Typography variant="h6" component="h2" mb={1}>
                         Map

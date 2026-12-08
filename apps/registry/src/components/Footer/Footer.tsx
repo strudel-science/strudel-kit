@@ -19,6 +19,7 @@ export const Footer: React.FC = () => {
         <Grid container>
           <Grid size={{ md: 6 }}>
             <Stack
+              spacing={2}
               direction="row"
               useFlexGap
               sx={{
@@ -29,7 +30,7 @@ export const Footer: React.FC = () => {
             </Stack>
           </Grid>
           <Grid size={{ md: 6 }}>
-            <Stack alignItems="center">
+            <Stack spacing={2} alignItems="center">
               <Typography>
                 Describe your project, place a copyright statement, or credit
                 your funding organizations.

@@ -33,7 +33,7 @@ function ComputationLayout() {
           }}
         >
           <Toolbar variant="dense">
-            <Stack direction="row" alignItems="center" sx={{ flexGrow: 1 }}>
+            <Stack spacing={2} direction="row" alignItems="center" sx={{ flexGrow: 1 }}>
               <Breadcrumbs
                 aria-label="breadcrumb"
                 separator={<ChevronRightIcon fontSize="small" />}

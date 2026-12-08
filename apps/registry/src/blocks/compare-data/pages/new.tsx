@@ -36,7 +36,7 @@ function NewScenario() {
         // CUSTOMIZE: the subtitle that displays underneath the title
         description="Description of this app section"
         actions={
-          <Stack direction="row">
+          <Stack spacing={2} direction="row">
             <Box>
               <AppLink to="..">
                 <Button

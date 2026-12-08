@@ -68,7 +68,7 @@ export const MetadataPanel: React.FC = () => {
             padding: 2,
           }}
         >
-          <Stack>
+          <Stack spacing={2}>
             <Stack
               spacing={3}
               sx={{
@@ -132,7 +132,7 @@ export const MetadataPanel: React.FC = () => {
               <Typography color="neutral.dark" fontWeight="bold">
                 Dates
               </Typography>
-              <Stack direction="row">
+              <Stack spacing={2} direction="row">
                 <DatePicker
                   value={startDate}
                   label="Start Date"

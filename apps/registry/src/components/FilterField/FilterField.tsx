@@ -136,7 +136,7 @@ export const FilterField: React.FC<FilterFieldProps> = ({
             : null;
 
         return (
-          <Stack>
+          <Stack spacing={2}>
             <DatePicker
               label="From"
               slotProps={{
