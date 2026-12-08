@@ -25,6 +25,12 @@ First, make sure you are in the `frontend` directory:
 cd frontend
 ```
 
+Use the Node version specified in `.nvmrc` (requires [nvm](https://github.com/nvm-sh/nvm)):
+
+```
+nvm use
+```
+
 Next, install the dependencies:
 
 ```

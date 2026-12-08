@@ -178,9 +178,10 @@ npx shadcn@latest add @strudel/search-data-repositories
 
 ## Development & Building the Registry
 
-Install local development dependencies:
+Use the Node version specified in `.nvmrc` (requires [nvm](https://github.com/nvm-sh/nvm)) and install local development dependencies:
 
 ```bash
+nvm use
 npm install
 ```
 

@@ -4,7 +4,10 @@ This website is built using [Docusaurus](https://docusaurus.io/), a modern stati
 
 ### Installation
 
+Use the Node version specified in `.nvmrc` (requires [nvm](https://github.com/nvm-sh/nvm)) and install dependencies:
+
 ```
+$ nvm use
 $ yarn
 ```
 
