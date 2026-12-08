@@ -133,6 +133,9 @@ export const DataView: React.FC<DataViewProps> = ({
           pagination: { paginationModel: { page, pageSize } },
         }}
         onRowClick={handleRowClick}
+        sx={{
+          border: 0,
+        }}
       />
     </>
   );

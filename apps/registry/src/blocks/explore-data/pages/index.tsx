@@ -99,14 +99,14 @@ function DataExplorer() {
           // CUSTOMIZE: the page description
           description="Description of this app"
           sx={{
-            marginBottom: 1,
             padding: 2,
           }}
         />
-        <Box>
+        <Box sx={{ padding: 2 }}>
           <Stack spacing={2} direction="row">
             {showFiltersPanel && (
-              <Box
+              <Paper
+                elevation={0}
                 sx={{
                   width: '350px',
                 }}
@@ -115,7 +115,7 @@ function DataExplorer() {
                   filterConfigs={filterConfigs}
                   onClose={handleCloseFilters}
                 />
-              </Box>
+              </Paper>
             )}
             <Paper
               elevation={0}

@@ -43,6 +43,7 @@ function DataDetailPage() {
         <Stack spacing={2}>
           {/* CUSTOMIZE: detail page content */}
           <Paper
+            elevation={0}
             sx={{
               padding: 2,
             }}

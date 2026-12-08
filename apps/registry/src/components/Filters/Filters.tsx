@@ -1,21 +1,21 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import CloseIcon from '@mui/icons-material/Close';
-import {
-  Button,
-  Chip,
-  IconButton,
-  Paper,
-  PaperProps,
-  Stack,
-  Typography,
-} from '@mui/material';
-import React from 'react';
 import { FilterState } from '@/components/FilterContext/FilterContext';
 import { useFilters } from '@/components/FilterContext/useFilters';
 import { hasValue } from '@/lib/strudel-utils';
+import CloseIcon from '@mui/icons-material/Close';
+import {
+  Box,
+  BoxProps,
+  Button,
+  Chip,
+  IconButton,
+  Stack,
+  Typography
+} from '@mui/material';
+import React from 'react';
 
-export interface FilterPanelProps extends Omit<PaperProps, 'onChange'> {
+export interface FilterPanelProps extends Omit<BoxProps, 'onChange'> {
   onChange?: (activeFilters: FilterState['activeFilters']) => void;
   onClose?: () => any;
   config?: any;
@@ -62,7 +62,7 @@ export const Filters: React.FC<FilterPanelProps> = ({
   };
 
   return (
-    <Paper elevation={0} variant="outlined" {...rest}>
+    <Box {...rest}>
       <Stack spacing={0}>
         {header && (
           <Stack
@@ -109,6 +109,6 @@ export const Filters: React.FC<FilterPanelProps> = ({
           </Stack>
         )}
       </Stack>
-    </Paper>
+    </Box>
   );
 };
