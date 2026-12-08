@@ -17,6 +17,7 @@ const dirname =
 
 /**
  * Serves `/dummy-data/*` requests directly from `src/blocks/<block>/data/*`
+ * in dev and copies them into `<outDir>/dummy-data/*` during production builds
  * so block pages can be previewed interactively without duplicating data files.
  */
 function serveBlockDummyData(): Plugin {
@@ -57,11 +58,36 @@ function serveBlockDummyData(): Plugin {
         next();
       });
     },
+    writeBundle(options) {
+      const outDir = options.dir
+        ? path.resolve(options.dir)
+        : path.resolve(dirname, 'dist');
+      const dummyDataOutDir = path.join(outDir, 'dummy-data');
+      fs.mkdirSync(dummyDataOutDir, { recursive: true });
+      const blockDirs = fs.readdirSync(blocksDir, { withFileTypes: true });
+      for (const entry of blockDirs) {
+        if (!entry.isDirectory()) continue;
+        const dataDir = path.join(blocksDir, entry.name, 'data');
+        if (!fs.existsSync(dataDir)) continue;
+        for (const file of fs.readdirSync(dataDir, { withFileTypes: true })) {
+          if (!file.isFile()) continue;
+          fs.copyFileSync(
+            path.join(dataDir, file.name),
+            path.join(dummyDataOutDir, file.name)
+          );
+        }
+      }
+    },
   };
 }
 
+const base = process.env.VITE_BASE_URL
+  ? `${process.env.VITE_BASE_URL.replace(/\/+$/, '')}/`
+  : '/';
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  base,
   plugins: [
     tanstackRouter({
       target: 'react',

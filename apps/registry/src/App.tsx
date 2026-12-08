@@ -3,7 +3,10 @@ import { routeTree } from './routeTree.gen';
 import { ThemeProvider } from '@mui/material';
 import { theme } from '@/theme';
 
-const router = createRouter({ routeTree });
+const router = createRouter({
+  routeTree,
+  basepath: import.meta.env.BASE_URL,
+});
 
 declare module '@tanstack/react-router' {
   interface Register {

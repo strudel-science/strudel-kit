@@ -11,6 +11,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "shadcn build",
+    "build:demos": "vite build",
     "registry:build": "shadcn build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
