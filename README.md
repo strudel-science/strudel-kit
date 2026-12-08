@@ -2,7 +2,7 @@
 
 [![All Contributors](https://img.shields.io/github/all-contributors/strudel-science/strudel-kit)](#contributors)
 
-STRUDEL Kit is a web development starter kit for building web apps and UIs for science and research. Built out of a desire to share and streamline best practices in UX design and web development, STRUDEL Kit gives research teams a reliable place to get started and embed solutions and patterns that are specifically geared towards scientific projects. It is an ideal starting point and guardrail for teams that leverage AI assistants to develop their applications.
+[STRUDEL Kit](https://strudel.science/strudel-kit/docs/) is a web development starter kit for building web apps and UIs for science and research. Built out of a desire to share and streamline best practices in UX design and web development, STRUDEL Kit gives research teams a reliable place to get started and embed solutions and patterns that are specifically geared towards scientific projects. It is an ideal starting point and guardrail for teams that leverage AI assistants to develop their applications.
 
 The kit provides project scaffolding, tech stack curation, UI templates, frontend components, and common utilities to help scientific teams jumpstart their web products. Its UX design patterns and flows are based on the [STRUDEL Design System and Task Flows](https://strudel.science/design-system/overview/).
 

@@ -1,6 +1,6 @@
 # STRUDEL Registry
 
-A public [shadcn](https://ui.shadcn.com/docs/registry) registry of React components, task flows, hooks, and utilities for scientific web applications.
+A public [shadcn](https://ui.shadcn.com/docs/registry) registry of React components, task flow templates, hooks, and utilities for scientific web applications.
 
 This registry is **not** published to npm. Instead, code is distributed through the shadcn CLI (`npx shadcn@latest add ...`) and copied directly into your repository so you own and can freely customize the source code.
 
