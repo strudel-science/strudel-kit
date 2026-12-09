@@ -1,6 +1,6 @@
 {
-  "name": "strudel-base-app-frontend",
-  "version": "0.0.1",
+  "name": "my-strudel-base-app-frontend",
+  "version": "0.1.0",
   "private": true,
   "homepage": "https://codytodonnell.github.io/strudel-kit/demo/",
   "type": "module",
