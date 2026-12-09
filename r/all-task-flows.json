@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "all-blocks",
+  "name": "all-task-flows",
   "title": "All Task Flow Blocks",
   "description": "Installs all Task Flow blocks from the @strudel registry.",
   "registryDependencies": [
