@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "name": "all-blocks",
+      "name": "all-task-flows",
       "type": "registry:item",
       "title": "All Task Flow Blocks",
       "description": "Installs all Task Flow blocks from the @strudel registry.",
