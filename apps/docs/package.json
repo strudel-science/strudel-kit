@@ -1,6 +1,6 @@
 {
-  "name": "strudel-docs",
-  "version": "0.1.0",
+  "name": "@strudel-science/docs",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",

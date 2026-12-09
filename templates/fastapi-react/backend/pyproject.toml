@@ -1,19 +1,19 @@
 [project]
-name = "strudel-base-app-backend"
+name = "my-strudel-base-app-backend"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "alembic>=1.17.2",
-    "fastapi[standard]>=0.124.4",
-    "psycopg2-binary>=2.9.11",
-    "sqlalchemy>=2.0.45",
+  "alembic>=1.17.2",
+  "fastapi[standard]>=0.124.4",
+  "psycopg2-binary>=2.9.11",
+  "sqlalchemy>=2.0.45",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "ruff",  # linting
+  "ruff", # linting
 ]
 
 [tool.ruff]
@@ -21,10 +21,10 @@ line-length = 120
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # Pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
+  "E", # pycodestyle errors
+  "W", # pycodestyle warnings
+  "F", # Pyflakes
+  "I", # isort
+  "B", # flake8-bugbear
+  "UP", # pyupgrade
 ]
