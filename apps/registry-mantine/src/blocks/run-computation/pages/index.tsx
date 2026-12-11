@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { NewScenarioModal } from './-components/NewScenarioModal';
 import { useRunComputation } from './-context/ContextProvider';
 import { createFileRoute } from '@tanstack/react-router';
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import { ScientificDataGridV2 } from '@/components/ScientificDataGridV2';
 import classes from './run-computation.module.css';
 
 export const Route = createFileRoute('/run-computation/')({
@@ -63,11 +63,9 @@ function ListPage() {
               setModalOpen={setModalOpen}
             />
           </Group>
-          <ScientificDataGrid
-            rows={state.list.table.data || []}
-            getRowId={(row) => row[state.list.table.dataIdField]}
+          <ScientificDataGridV2
+            data={state.list.table.data || []}
             columns={state.list.table.columns}
-            disableRowSelectionOnClick
             className={classes.borderlessGrid}
           />
         </Paper>

@@ -9,9 +9,9 @@ import {
   Title,
 } from '@mantine/core';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import { createFileRoute } from '@tanstack/react-router';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { AppLink } from '@/components/AppLink';
@@ -22,42 +22,41 @@ export const Route = createFileRoute('/contribute-data/portal')({
 });
 
 // CUSTOMIZE: the columns for the uploads table
-const columns: ScientificDataGridColDef[] = [
+const columns: ScientificColumnDef<Record<string, unknown>>[] = [
   {
-    field: 'title',
-    headerName: 'Dataset Title',
-    width: 200,
+    accessorKey: 'title',
+    header: 'Dataset Title',
+    size: 200,
   },
   {
-    field: 'category',
-    headerName: 'Category',
-    width: 200,
+    accessorKey: 'category',
+    header: 'Category',
+    size: 200,
   },
   {
-    field: 'summary',
-    headerName: 'Summary',
-    width: 200,
+    accessorKey: 'summary',
+    header: 'Summary',
+    size: 200,
   },
   {
-    field: 'doi',
-    headerName: 'DOI',
-    width: 200,
+    accessorKey: 'doi',
+    header: 'DOI',
+    size: 200,
   },
   {
-    field: 'publication_date',
-    headerName: 'Created Date',
-    width: 200,
+    accessorKey: 'publication_date',
+    header: 'Created Date',
+    size: 200,
   },
   {
-    field: 'status',
-    headerName: 'Status',
-    width: 200,
+    accessorKey: 'status',
+    header: 'Status',
+    size: 200,
   },
   {
-    field: 'actions',
-    headerName: 'Actions',
-    type: 'actions',
-    renderCell: () => (
+    id: 'actions',
+    header: 'Actions',
+    cell: () => (
       <Group gap="xs" wrap="nowrap">
         <ActionIcon variant="subtle" color="gray" aria-label="Edit">
           <IconEdit size={16} />
@@ -67,7 +66,6 @@ const columns: ScientificDataGridColDef[] = [
         </ActionIcon>
       </Group>
     ),
-    flex: 1,
   },
 ];
 
@@ -95,13 +93,7 @@ function ContributorPortal() {
           </AppLink>
         </Group>
         <Paper shadow="none">
-          <ScientificDataGrid
-            rows={datasets || []}
-            // CUSTOMIZE: the data ID field
-            getRowId={(row) => row.id}
-            columns={columns}
-            disableRowSelectionOnClick
-          />
+          <ScientificDataGridV2 data={datasets || []} columns={columns} />
         </Paper>
       </Stack>
     </Container>

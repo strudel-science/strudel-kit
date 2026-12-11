@@ -1,34 +1,33 @@
 import { Box, Paper, Stack, Text, Title } from '@mantine/core';
 import React from 'react';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import { files } from './DataFilesPanel';
 import { LabelValueTable } from '@/components/LabelValueTable';
 import classes from '../contribute-data.module.css';
 
 // CUSTOMIZE: columns for the dataset files table
-const columns: ScientificDataGridColDef[] = [
+const columns: ScientificColumnDef<(typeof files)[number]>[] = [
   {
-    field: 'filename',
-    headerName: 'File Name',
-    width: 150,
+    accessorKey: 'filename',
+    header: 'File Name',
+    size: 150,
   },
   {
-    field: 'type',
-    headerName: 'Type',
-    width: 100,
+    accessorKey: 'type',
+    header: 'Type',
+    size: 100,
   },
   {
-    field: 'size',
-    headerName: 'Size',
-    width: 100,
+    accessorKey: 'size',
+    header: 'Size',
+    size: 100,
   },
   {
-    field: 'status',
-    headerName: 'Status',
-    flex: 1,
+    accessorKey: 'status',
+    header: 'Status',
   },
 ];
 
@@ -78,13 +77,10 @@ export const DatasetView: React.FC = () => {
           <Title order={3} size="h5" mb="xs">
             Dataset Files
           </Title>
-          <ScientificDataGrid
+          <ScientificDataGridV2
             // CUSTOMIZE: the data source for the dataset files table
-            rows={files}
-            // CUSTOMIZE: the data id field
-            getRowId={(row) => row.id}
+            data={files}
             columns={columns}
-            disableRowSelectionOnClick
           />
         </Box>
       </Stack>

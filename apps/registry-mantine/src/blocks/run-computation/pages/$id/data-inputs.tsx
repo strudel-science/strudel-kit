@@ -8,7 +8,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useEffect } from 'react';
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import { ScientificDataGridV2 } from '@/components/ScientificDataGridV2';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { useRunComputation } from '../-context/ContextProvider';
 import { setInputsTableData } from '../-context/actions';
@@ -99,11 +99,9 @@ function DataInputsPage() {
         <Box className={classes.mainContent}>
           <Container size="xl" className={classes.listContainer}>
             <Paper shadow="none">
-              <ScientificDataGrid
-                rows={state.inputs.table.data || []}
-                getRowId={(row) => row[state.inputs.table.dataIdField]}
+              <ScientificDataGridV2
+                data={state.inputs.table.data || []}
                 columns={state.inputs.table.columns}
-                disableRowSelectionOnClick
               />
             </Paper>
           </Container>

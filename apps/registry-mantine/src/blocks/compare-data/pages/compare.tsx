@@ -2,7 +2,7 @@ import { IconArrowLeft } from '@tabler/icons-react';
 import { Box, Button, Container, Group, Paper } from '@mantine/core';
 import { useEffect } from 'react';
 import { PageHeader } from '@/components/PageHeader';
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import { ScientificDataGridV2 } from '@/components/ScientificDataGridV2';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 import { setComparing } from './-context/actions';
@@ -65,11 +65,9 @@ function ScenarioComparison() {
       <Container size="xl" className={classes.container}>
         <Paper shadow="none" className={classes.comparisonWrapper}>
           {state.comparing && (
-            <ScientificDataGrid
-              rows={state.comparisonData}
-              getRowId={(row) => String(row.metric ?? '')}
+            <ScientificDataGridV2
+              data={state.comparisonData}
               columns={state.comparisonColumns}
-              disableRowSelectionOnClick
               withColumnBorders
             />
           )}

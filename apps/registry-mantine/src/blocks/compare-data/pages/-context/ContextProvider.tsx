@@ -6,7 +6,7 @@ import {
   setComparisonData,
   setData,
 } from './actions';
-import { GridRowId } from '@/components/ScientificDataGridv1';
+type RowId = string | number;
 
 interface ComparisonRow {
   [key: string]: number | string | null | undefined;
@@ -14,7 +14,7 @@ interface ComparisonRow {
 
 export interface CompareDataState {
   data: any[];
-  selectedRows: GridRowId[];
+  selectedRows: RowId[];
   columns: any[];
   comparisonColumns: any[];
   dataIdField: string;
@@ -118,22 +118,21 @@ export const CompareDataProvider: React.FC<CompareDataProviderProps> = (
       const scenarios = state.data.filter((d) => selectedSet.has(String(d.id)));
       const comparisonColumns: any[] = [
         {
-          field: 'metric',
-          headerName: 'Metric',
-          width: 200,
-          cellClassName: 'compare-data--metric',
+          accessorKey: 'metric',
+          header: 'Metric',
+          size: 200,
         },
       ];
       const comparisonData = metrics.map((m, i) => {
         const row: ComparisonRow = {};
-        row.metric = m.headerName;
+        row.metric = m.header;
         scenarios.forEach((s) => {
-          row[s.name] = s[m.field];
+          row[s.name] = s[m.accessorKey];
           if (i === 0) {
             comparisonColumns.push({
-              field: s.name,
-              headerName: s.name,
-              width: 200,
+              accessorKey: s.name,
+              header: s.name,
+              size: 200,
             });
           }
         });

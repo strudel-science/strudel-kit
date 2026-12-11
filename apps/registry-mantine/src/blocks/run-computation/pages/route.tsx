@@ -28,30 +28,29 @@ function RunComputationLayout() {
               // CUSTOMIZE: index page columns
               columns: [
                 {
-                  field: 'name',
-                  headerName: 'Scenario Name',
-                  width: 200,
+                  accessorKey: 'name',
+                  header: 'Scenario Name',
+                  size: 200,
                 },
                 {
-                  field: 'analysisType',
-                  headerName: 'Analysis Type',
-                  width: 200,
+                  accessorKey: 'analysisType',
+                  header: 'Analysis Type',
+                  size: 200,
                 },
                 {
-                  field: 'createdDate',
-                  headerName: 'Date Created',
-                  width: 200,
+                  accessorKey: 'createdDate',
+                  header: 'Date Created',
+                  size: 200,
                 },
                 {
-                  field: 'status',
-                  headerName: 'Status',
-                  width: 200,
+                  accessorKey: 'status',
+                  header: 'Status',
+                  size: 200,
                 },
                 {
-                  field: 'actions',
-                  headerName: 'Actions',
-                  type: 'actions',
-                  renderCell: () => (
+                  id: 'actions',
+                  header: 'Actions',
+                  cell: () => (
                     <Group gap="xs" wrap="nowrap">
                       <ActionIcon
                         variant="subtle"
@@ -76,7 +75,6 @@ function RunComputationLayout() {
                       </ActionIcon>
                     </Group>
                   ),
-                  flex: 1,
                 },
               ],
             },
@@ -89,30 +87,30 @@ function RunComputationLayout() {
               // CUSTOMIZE: inputs table columns
               columns: [
                 {
-                  field: 'name',
-                  headerName: 'Unit Name',
-                  width: 200,
+                  accessorKey: 'name',
+                  header: 'Unit Name',
+                  size: 200,
                 },
                 {
-                  field: 'unitType',
-                  headerName: 'Unit Type',
-                  width: 200,
+                  accessorKey: 'unitType',
+                  header: 'Unit Type',
+                  size: 200,
                 },
                 {
-                  field: 'constraints',
-                  headerName: 'Constraints',
-                  width: 200,
+                  accessorKey: 'constraints',
+                  header: 'Constraints',
+                  size: 200,
                 },
                 {
-                  field: 'lowerBound',
-                  headerName: 'Lower Bound',
-                  width: 200,
+                  accessorKey: 'lowerBound',
+                  header: 'Lower Bound',
+                  size: 200,
                   type: 'number',
                 },
                 {
-                  field: 'upperBound',
-                  headerName: 'Upper Bound',
-                  width: 200,
+                  accessorKey: 'upperBound',
+                  header: 'Upper Bound',
+                  size: 200,
                   type: 'number',
                 },
               ],
@@ -126,30 +124,30 @@ function RunComputationLayout() {
               // CUSTOMIZE: results table columns
               columns: [
                 {
-                  field: 'name',
-                  headerName: 'Unit Name',
-                  width: 200,
+                  accessorKey: 'name',
+                  header: 'Unit Name',
+                  size: 200,
                 },
                 {
-                  field: 'unitType',
-                  headerName: 'Unit Type',
-                  width: 200,
+                  accessorKey: 'unitType',
+                  header: 'Unit Type',
+                  size: 200,
                 },
                 {
-                  field: 'constraints',
-                  headerName: 'Constraints',
-                  width: 200,
+                  accessorKey: 'constraints',
+                  header: 'Constraints',
+                  size: 200,
                 },
                 {
-                  field: 'lowerBound',
-                  headerName: 'Lower Bound',
-                  width: 200,
+                  accessorKey: 'lowerBound',
+                  header: 'Lower Bound',
+                  size: 200,
                   type: 'number',
                 },
                 {
-                  field: 'upperBound',
-                  headerName: 'Upper Bound',
-                  width: 200,
+                  accessorKey: 'upperBound',
+                  header: 'Upper Bound',
+                  size: 200,
                   type: 'number',
                 },
               ],

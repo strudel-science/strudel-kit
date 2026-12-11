@@ -33,6 +33,7 @@ export interface ScientificDataGridV2Props<TData extends RowData> extends Omit<
 > {
   data: TData[];
   columns: ScientificColumnDef<TData, any>[];
+  onRowClick?: (row: TData) => void;
 }
 
 function formatNumericValue(
@@ -134,6 +135,7 @@ function getScientificColumns<TData extends RowData>(
 export function ScientificDataGridV2<TData extends RowData>({
   data,
   columns,
+  onRowClick,
   ...tableProps
 }: ScientificDataGridV2Props<TData>) {
   const tableColumns = useMemo(() => getScientificColumns(columns), [columns]);
@@ -145,7 +147,7 @@ export function ScientificDataGridV2<TData extends RowData>({
   });
 
   return (
-    <Table highlightOnHover {...tableProps}>
+    <Table role="grid" highlightOnHover {...tableProps}>
       <Table.Thead>
         {table.getHeaderGroups().map((headerGroup) => (
           <Table.Tr key={headerGroup.id}>
@@ -175,7 +177,12 @@ export function ScientificDataGridV2<TData extends RowData>({
       </Table.Thead>
       <Table.Tbody>
         {table.getRowModel().rows.map((row) => (
-          <Table.Tr key={row.id}>
+          <Table.Tr
+            key={row.id}
+            data-testid="scientific-data-grid-row"
+            onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+            style={onRowClick ? { cursor: 'pointer' } : undefined}
+          >
             {row.getAllCells().map((cell) => {
               const isNumeric = Boolean(
                 (cell.column.columnDef.meta as { isNumeric?: boolean })
@@ -185,6 +192,7 @@ export function ScientificDataGridV2<TData extends RowData>({
               return (
                 <Table.Td
                   key={cell.id}
+                  role="gridcell"
                   ta={isNumeric ? 'right' : 'left'}
                   style={size ? { width: size, maxWidth: size } : undefined}
                 >

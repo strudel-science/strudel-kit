@@ -10,7 +10,10 @@ import {
   Title,
 } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import {
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import { AppLink } from '@/components/AppLink';
 import { LabelValueTable } from '@/components/LabelValueTable';
 import classes from '../explore-data.module.css';
@@ -18,26 +21,31 @@ import classes from '../explore-data.module.css';
 /**
  * Placeholder columns for related data table
  */
-const relatedColumns = [
+const relatedColumns: ScientificColumnDef<{
+  id: number;
+  attr1: string;
+  attr2: string;
+  attr3: string;
+}>[] = [
   {
-    field: 'id',
-    headerName: 'ID',
-    width: 50,
+    accessorKey: 'id',
+    header: 'ID',
+    size: 50,
   },
   {
-    field: 'attr1',
-    headerName: 'Attribute 1',
-    width: 100,
+    accessorKey: 'attr1',
+    header: 'Attribute 1',
+    size: 100,
   },
   {
-    field: 'attr2',
-    headerName: 'Attribute 2',
-    width: 100,
+    accessorKey: 'attr2',
+    header: 'Attribute 2',
+    size: 100,
   },
   {
-    field: 'attr3',
-    headerName: 'Attribute 3',
-    width: 100,
+    accessorKey: 'attr3',
+    header: 'Attribute 3',
+    size: 100,
   },
 ];
 
@@ -114,13 +122,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         </Box>
         <Box>
           <Text className={classes.sectionHeading}>Related Data</Text>
-          <ScientificDataGrid
-            rows={relatedRows}
+          <ScientificDataGridV2
+            data={relatedRows.slice(0, 5)}
             columns={relatedColumns}
-            disableRowSelectionOnClick
-            initialState={{
-              pagination: { paginationModel: { pageSize: 5 } },
-            }}
           />
         </Box>
         <Group gap="md">

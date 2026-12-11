@@ -11,9 +11,9 @@ import {
   Title,
 } from '@mantine/core';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import React from 'react';
 import { AppLink } from '@/components/AppLink';
 import { LabelValueTable } from '@/components/LabelValueTable';
@@ -22,17 +22,19 @@ import classes from '../search-data-repositories.module.css';
 /**
  * Placeholder columns for attached files table
  */
-const attachedFilesColumns: ScientificDataGridColDef[] = [
+const attachedFilesColumns: ScientificColumnDef<{
+  file_name: string;
+  file_size: string;
+}>[] = [
   {
-    field: 'file_name',
-    headerName: 'File Name',
-    flex: 1,
+    accessorKey: 'file_name',
+    header: 'File Name',
   },
   {
-    field: 'file_size',
-    headerName: 'Size',
+    accessorKey: 'file_size',
+    header: 'Size',
     type: 'number',
-    width: 150,
+    size: 150,
   },
 ];
 
@@ -138,14 +140,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         )}
         <Box>
           <Text className={classes.sectionHeading}>Attached Files</Text>
-          <ScientificDataGrid
-            getRowId={(row) => row.file_name}
-            rows={attachedFiles}
+          <ScientificDataGridV2
+            data={attachedFiles}
             columns={attachedFilesColumns}
-            disableRowSelectionOnClick
-            initialState={{
-              pagination: { paginationModel: { pageSize: 5 } },
-            }}
           />
         </Box>
         <Group gap="md">

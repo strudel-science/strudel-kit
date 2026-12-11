@@ -1,4 +1,4 @@
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import { ScientificDataGrid } from '@/components/ScientificDataGridV1';
 
 const rows = [
   { id: 1, name: 'Sample A', value: 42, formula: 'H2O' },

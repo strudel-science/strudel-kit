@@ -15,9 +15,9 @@ import {
   Title,
 } from '@mantine/core';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import React from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { useDetailQuery } from '@/hooks/useDetailQuery';
@@ -32,27 +32,24 @@ export const Route = createFileRoute('/search-data-repositories/$id')({
 /**
  * Attached files data configured in-file for prototyping
  */
-const attachedFilesColumns: ScientificDataGridColDef[] = [
+const attachedFilesColumns: ScientificColumnDef<Record<string, unknown>>[] = [
   {
-    field: 'file_name',
-    headerName: 'File Name',
-    flex: 1,
+    accessorKey: 'file_name',
+    header: 'File Name',
   },
   {
-    field: 'description',
-    headerName: 'Description',
-    flex: 1,
+    accessorKey: 'description',
+    header: 'Description',
   },
   {
-    field: 'file_size',
-    headerName: 'Size',
-    width: 150,
+    accessorKey: 'file_size',
+    header: 'Size',
+    size: 150,
   },
   {
-    field: 'actions',
-    headerName: '',
-    type: 'actions',
-    renderCell: () => (
+    id: 'actions',
+    header: '',
+    cell: () => (
       <Group gap="xs" wrap="nowrap">
         <ActionIcon variant="subtle" color="gray" aria-label="Download">
           <IconDownload size={16} />
@@ -62,7 +59,6 @@ const attachedFilesColumns: ScientificDataGridColDef[] = [
         </ActionIcon>
       </Group>
     ),
-    flex: 1,
   },
 ];
 
@@ -149,11 +145,9 @@ function DatasetDetail() {
                         <Group justify="flex-end">
                           <Button variant="filled">Download all files</Button>
                         </Group>
-                        <ScientificDataGrid
-                          rows={data.attached_files || []}
-                          getRowId={(row) => row.file_id}
+                        <ScientificDataGridV2
+                          data={data.attached_files || []}
                           columns={attachedFilesColumns}
-                          disableRowSelectionOnClick
                           className={classes.borderlessGrid}
                         />
                       </Stack>

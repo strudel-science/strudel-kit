@@ -8,7 +8,7 @@ import {
   Stepper,
   Text,
 } from '@mantine/core';
-import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
+import { ScientificDataGridV2 } from '@/components/ScientificDataGridV2';
 import { createFileRoute } from '@tanstack/react-router';
 import type { EChartsOption } from 'echarts';
 import { useEffect, useMemo } from 'react';
@@ -211,11 +211,9 @@ function ResultsPage() {
               </Grid.Col>
               <Grid.Col span={12}>
                 <Paper shadow="none">
-                  <ScientificDataGrid
-                    rows={state.results.table.data || []}
-                    getRowId={(row) => row[state.results.table.dataIdField]}
+                  <ScientificDataGridV2
+                    data={state.results.table.data || []}
                     columns={state.results.table.columns}
-                    disableRowSelectionOnClick
                   />
                 </Paper>
               </Grid.Col>

@@ -1,14 +1,62 @@
-import { Alert, Box, Progress, Skeleton, Stack } from '@mantine/core';
-import React, { useState } from 'react';
+import {
+  Alert,
+  Box,
+  Group,
+  Pagination,
+  Progress,
+  Skeleton,
+  Stack,
+  Text,
+} from '@mantine/core';
+import React, { useMemo, useState } from 'react';
 import { useFilters } from '@/components/FilterContext';
 import {
-  GridPaginationModel,
-  ScientificDataGrid,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import { useListQuery } from '@/hooks/useListQuery';
 import { FilterConfig } from '@/lib/filters.types';
 import { filterData } from '@/lib/filters.utils';
 import classes from '../explore-data.module.css';
+
+// CUSTOMIZE: the table columns
+const columns: ScientificColumnDef<Record<string, unknown>>[] = [
+  {
+    accessorKey: 'Planet Name',
+    header: 'Planet Name',
+    size: 200,
+  },
+  {
+    accessorKey: 'Planet Host',
+    header: 'Planet Host',
+    size: 200,
+  },
+  {
+    accessorKey: 'Discovery Method',
+    header: 'Discovery Method',
+    size: 200,
+  },
+  {
+    accessorKey: 'Orbital Period Days',
+    header: 'Orbital Period',
+    units: 'days',
+    type: 'number',
+    size: 200,
+  },
+  {
+    accessorKey: 'Mass',
+    header: 'Mass',
+    units: 'Earth Mass',
+    type: 'number',
+    size: 200,
+  },
+  {
+    accessorKey: 'Eccentricity',
+    header: 'Eccentricity',
+    type: 'number',
+    size: 200,
+  },
+];
 
 interface DataViewProps {
   filterConfigs: FilterConfig[];
@@ -28,10 +76,8 @@ export const DataView: React.FC<DataViewProps> = ({
 }) => {
   const { activeFilters } = useFilters();
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(25);
-  const [offset, setOffset] = useState(page * pageSize);
-  // CUSTOMIZE: the unique ID field for the data source
-  const dataIdField = 'Id';
+  const pageSize = 25;
+  const offset = page * pageSize;
   // CUSTOMIZE: query mode, 'client' or 'server'
   const queryMode = 'client';
   const { isPending, isFetching, isError, data, error } = useListQuery({
@@ -46,19 +92,19 @@ export const DataView: React.FC<DataViewProps> = ({
     staticParams: null,
   });
 
-  const handleRowClick = (rowData: { row: Record<string, unknown> }) => {
-    setPreviewItem(rowData.row);
-  };
+  const filteredData = useMemo(
+    () => filterData(data ?? [], activeFilters, filterConfigs, searchTerm),
+    [data, activeFilters, filterConfigs, searchTerm]
+  );
 
-  const handlePaginationModelChange = (model: GridPaginationModel) => {
-    // Reset page to first when the page size changes
-    const newPage = model.pageSize !== pageSize ? 0 : model.page;
-    const newPageSize = model.pageSize;
-    const newOffset = newPage * newPageSize;
-    setPage(newPage);
-    setPageSize(newPageSize);
-    setOffset(newOffset);
-  };
+  const pageCount = Math.max(1, Math.ceil(filteredData.length / pageSize));
+  const safePage = Math.min(page, pageCount - 1);
+  const pageRows = filteredData.slice(
+    safePage * pageSize,
+    (safePage + 1) * pageSize
+  );
+  const startRow = filteredData.length === 0 ? 0 : safePage * pageSize + 1;
+  const endRow = Math.min(filteredData.length, (safePage + 1) * pageSize);
 
   // Show a loading skeleton while the initial query is pending
   if (isPending) {
@@ -84,53 +130,25 @@ export const DataView: React.FC<DataViewProps> = ({
   return (
     <>
       {isFetching && <Progress value={100} animated size="xs" />}
-      <ScientificDataGrid
-        rows={filterData(data ?? [], activeFilters, filterConfigs, searchTerm)}
-        paginationMode={queryMode}
-        paginationModel={{ page, pageSize }}
-        onPaginationModelChange={handlePaginationModelChange}
-        getRowId={(row) => String(row[dataIdField])}
-        // CUSTOMIZE: the table columns
-        columns={[
-          {
-            field: 'Planet Name',
-            headerName: 'Planet Name',
-            width: 200,
-          },
-          {
-            field: 'Planet Host',
-            headerName: 'Planet Host',
-            width: 200,
-          },
-          {
-            field: 'Discovery Method',
-            headerName: 'Discovery Method',
-            width: 200,
-          },
-          {
-            field: 'Orbital Period Days',
-            headerName: 'Orbital Period',
-            units: 'days',
-            type: 'number',
-            width: 200,
-          },
-          {
-            field: 'Mass',
-            headerName: 'Mass',
-            units: 'Earth Mass',
-            type: 'number',
-            width: 200,
-          },
-          {
-            field: 'Eccentricity',
-            headerName: 'Eccentricity',
-            type: 'number',
-            width: 200,
-          },
-        ]}
-        onRowClick={handleRowClick}
+      <ScientificDataGridV2
+        data={pageRows}
+        columns={columns}
+        onRowClick={setPreviewItem}
         className={classes.borderlessGrid}
       />
+      <Group justify="space-between" align="center" p="sm">
+        <Text size="xs" c="dimmed">
+          {filteredData.length === 0
+            ? '0 of 0'
+            : `${startRow}–${endRow} of ${filteredData.length}`}
+        </Text>
+        <Pagination
+          size="sm"
+          total={pageCount}
+          value={safePage + 1}
+          onChange={(nextPage) => setPage(nextPage - 1)}
+        />
+      </Group>
     </>
   );
 };

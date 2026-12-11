@@ -3,9 +3,9 @@ import { AppLink } from '@/components/AppLink';
 import { EChart } from '@/components/EChart';
 import { LabelValueTable } from '@/components/LabelValueTable';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { IconArrowLeft, IconPlus } from '@tabler/icons-react';
 import {
@@ -30,28 +30,23 @@ export const Route = createFileRoute('/monitor-activities/detail')({
   component: ActivityDetail,
 });
 
-const dateComparator = (v1: string, v2: string) => {
-  return dayjs(v1).isAfter(dayjs(v2)) ? 1 : -1;
-};
-
 // CUSTOMIZE: events table columns
-const columns: ScientificDataGridColDef[] = [
+const columns: ScientificColumnDef<Record<string, unknown>>[] = [
   {
-    field: 'event_type',
-    headerName: 'Event Type',
-    width: 200,
+    accessorKey: 'event_type',
+    header: 'Event Type',
+    size: 200,
   },
   {
-    field: 'event_time',
-    headerName: 'Event Time',
-    sortComparator: dateComparator,
-    width: 200,
+    accessorKey: 'event_time',
+    header: 'Event Time',
+    size: 200,
   },
   {
-    field: 'confidence',
-    headerName: 'Confidence',
+    accessorKey: 'confidence',
+    header: 'Confidence',
     type: 'number',
-    width: 200,
+    size: 200,
   },
 ];
 
@@ -62,6 +57,14 @@ const columns: ScientificDataGridColDef[] = [
 function ActivityDetail() {
   // CUSTOMIZE: detail data source
   const experiment = useDataFromSource('dummy-data/experiment_detail.json');
+
+  const sortedEvents = useMemo(
+    () =>
+      [...(experiment?.events ?? [])].sort((a: any, b: any) =>
+        dayjs(b.event_time).isAfter(dayjs(a.event_time)) ? 1 : -1
+      ),
+    [experiment]
+  );
 
   const getNoteRows = (notes: any[]) => {
     return notes.map((note) => ({
@@ -112,18 +115,7 @@ function ActivityDetail() {
             <Grid.Col span={{ base: 12, md: 6 }}>
               <Paper shadow="none">
                 {experiment && (
-                  <ScientificDataGrid
-                    rows={experiment.events}
-                    // CUSTOMIZE: events data source unique ID field
-                    getRowId={(row) => row.id}
-                    columns={columns}
-                    initialState={{
-                      sorting: {
-                        sortModel: [{ field: 'event_time', sort: 'desc' }],
-                      },
-                    }}
-                    disableRowSelectionOnClick
-                  />
+                  <ScientificDataGridV2 data={sortedEvents} columns={columns} />
                 )}
               </Paper>
             </Grid.Col>

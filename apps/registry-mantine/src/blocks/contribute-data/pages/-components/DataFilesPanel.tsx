@@ -1,16 +1,10 @@
 import { IconEdit, IconTrash } from '@tabler/icons-react';
-import {
-  ActionIcon,
-  Button,
-  Group,
-  Paper,
-  Title,
-} from '@mantine/core';
+import { ActionIcon, Button, Group, Paper, Title } from '@mantine/core';
 import React from 'react';
 import {
-  ScientificDataGrid,
-  ScientificDataGridColDef,
-} from '@/components/ScientificDataGridv1';
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 import classes from '../contribute-data.module.css';
 
 // CUSTOMIZE: data for the files table
@@ -53,32 +47,31 @@ export const files = [
 ];
 
 // CUSTOMIZE: columns for the files table
-const columns: ScientificDataGridColDef[] = [
+const columns: ScientificColumnDef<(typeof files)[number]>[] = [
   {
-    field: 'filename',
-    headerName: 'File Name',
-    width: 150,
+    accessorKey: 'filename',
+    header: 'File Name',
+    size: 150,
   },
   {
-    field: 'type',
-    headerName: 'Type',
-    width: 100,
+    accessorKey: 'type',
+    header: 'Type',
+    size: 100,
   },
   {
-    field: 'size',
-    headerName: 'Size',
-    width: 100,
+    accessorKey: 'size',
+    header: 'Size',
+    size: 100,
   },
   {
-    field: 'status',
-    headerName: 'Status',
-    width: 100,
+    accessorKey: 'status',
+    header: 'Status',
+    size: 100,
   },
   {
-    field: 'actions',
-    headerName: 'Actions',
-    type: 'actions',
-    renderCell: () => (
+    id: 'actions',
+    header: 'Actions',
+    cell: () => (
       <Group gap="xs" wrap="nowrap">
         <ActionIcon variant="subtle" color="gray" aria-label="Edit">
           <IconEdit size={16} />
@@ -88,7 +81,6 @@ const columns: ScientificDataGridColDef[] = [
         </ActionIcon>
       </Group>
     ),
-    flex: 1,
   },
 ];
 
@@ -110,13 +102,7 @@ export const DataFilesPanel: React.FC = () => {
         </Title>
         <Button variant="filled">Add Files</Button>
       </Group>
-      <ScientificDataGrid
-        rows={files}
-        // CUSTOMIZE: data id field
-        getRowId={(row) => row.id}
-        columns={columns}
-        disableRowSelectionOnClick
-      />
+      <ScientificDataGridV2 data={files} columns={columns} />
     </Paper>
   );
 };
