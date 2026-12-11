@@ -1,0 +1,10 @@
+.root {
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--mantine-color-dark-8);
+}
+
+.section {
+  border-radius: 5px;
+  background-color: var(--mantine-color-green-5);
+}

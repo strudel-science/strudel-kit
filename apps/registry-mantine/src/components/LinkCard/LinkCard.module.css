@@ -1,0 +1,23 @@
+.card {
+  background: none;
+  border: 1px solid var(--mantine-color-gray-4);
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card:hover {
+  text-decoration: none;
+  background-color: var(--mantine-color-gray-0);
+}
+
+.imageBox {
+  height: 40px;
+  position: relative;
+}
+
+.imageBox img {
+  height: 100%;
+  width: auto;
+}

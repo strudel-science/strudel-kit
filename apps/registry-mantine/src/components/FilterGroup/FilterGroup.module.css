@@ -1,0 +1,28 @@
+.accordion {
+  border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.accordion:first-of-type {
+  border-top: none;
+}
+
+.item {
+  border-bottom: none;
+}
+
+.control {
+  padding-top: var(--mantine-spacing-sm);
+  padding-bottom: var(--mantine-spacing-sm);
+}
+
+.chevron {
+  transition: transform 200ms ease;
+}
+
+.chevron[data-rotate] {
+  transform: rotate(90deg);
+}
+
+.label {
+  font-size: var(--mantine-font-size-lg);
+}

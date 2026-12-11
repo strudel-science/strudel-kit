@@ -1,0 +1,16 @@
+.wrapper {
+  height: 100%;
+}
+
+.target {
+  height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown {
+  pointer-events: none;
+  max-width: 300px;
+  padding: var(--mantine-spacing-md);
+}

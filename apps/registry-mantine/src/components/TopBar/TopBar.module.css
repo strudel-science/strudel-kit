@@ -1,0 +1,19 @@
+.nav {
+  background-color: var(--mantine-color-white);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-lg);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.brandGroup {
+  flex-grow: 1;
+}
+
+.brandTitle {
+  font-weight: 700;
+}

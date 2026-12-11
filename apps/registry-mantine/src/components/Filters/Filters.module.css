@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.headerTitle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  flex: 1;
+}
+
+.resetButton {
+  margin-right: var(--mantine-spacing-xs);
+}
+
+.ungroupedBody {
+  padding: var(--mantine-spacing-md);
+}

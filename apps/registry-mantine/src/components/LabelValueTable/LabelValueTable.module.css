@@ -1,0 +1,17 @@
+.row {
+  border: 0;
+}
+
+.labelCell {
+  border: 0;
+  color: var(--mantine-color-dark-8);
+  padding-left: 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.valueCell {
+  border: 0;
+  padding-left: 0;
+  text-align: left;
+}

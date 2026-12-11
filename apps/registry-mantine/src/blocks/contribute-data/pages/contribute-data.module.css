@@ -1,0 +1,94 @@
+.registerContainer {
+  margin-top: var(--mantine-spacing-xl);
+  margin-bottom: var(--mantine-spacing-xl);
+}
+
+.registerPaper {
+  padding: var(--mantine-spacing-md);
+}
+
+.sectionHeading {
+  font-weight: 500;
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.formHeading {
+  font-weight: 500;
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.pageContainer {
+  margin-top: var(--mantine-spacing-lg);
+  margin-bottom: var(--mantine-spacing-lg);
+}
+
+.portalContainer {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.nowrapButton {
+  white-space: nowrap;
+}
+
+.alert {
+  padding-left: var(--mantine-spacing-lg);
+  padding-right: var(--mantine-spacing-lg);
+}
+
+.panelFullHeight {
+  height: 100%;
+}
+
+.panelPadded {
+  height: 100%;
+  padding: var(--mantine-spacing-md);
+}
+
+.panelHeader {
+  padding: var(--mantine-spacing-md);
+}
+
+.metadataHeader {
+  padding: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.metadataBody {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.metadataAside {
+  border-right: 1px solid var(--mantine-color-gray-3);
+  width: 150px;
+  flex-shrink: 0;
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+}
+
+.metadataContent {
+  padding: var(--mantine-spacing-md);
+  flex: 1;
+}
+
+.metadataSection {
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  padding-bottom: var(--mantine-spacing-md);
+}
+
+.validationStatus {
+  margin-top: var(--mantine-spacing-md);
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.meterContainer {
+  width: 60%;
+}
+
+.passedText {
+  color: var(--mantine-color-green-7);
+}
+
+.warningText {
+  color: var(--mantine-color-dark-8);
+}

@@ -1,0 +1,127 @@
+.listContainer {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.listHeader {
+  padding: var(--mantine-spacing-md);
+}
+
+.flexOne {
+  flex: 1;
+}
+
+.borderlessGrid {
+  border: 0;
+}
+
+.modalActions {
+  text-align: right;
+}
+
+.computationLayout {
+  min-height: 100vh;
+}
+
+.subHeader {
+  background-color: var(--mantine-color-white);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.stepperBar {
+  background-color: var(--mantine-color-white);
+  padding: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.stepper {
+  max-width: 850px;
+}
+
+.stepLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bodyRow {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+.sidebar {
+  background-color: var(--mantine-color-white);
+  list-style: none;
+  margin: 0;
+  padding: var(--mantine-spacing-xl);
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.sidebarTitle {
+  font-weight: 700;
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.sidebarItem {
+  padding: 1rem 2rem;
+  margin-left: -2rem;
+  margin-right: -2rem;
+}
+
+.sidebarItemActive {
+  background-color: #d9eefe;
+  border-right: 4px solid var(--mantine-color-blue-6);
+}
+
+.mainContent {
+  flex: 1;
+  overflow: hidden;
+  padding-bottom: 72px;
+}
+
+.settingsContainer {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.settingsPaper {
+  padding: var(--mantine-spacing-lg);
+}
+
+.runButton {
+  margin-top: var(--mantine-spacing-xl);
+}
+
+.runningPaper {
+  padding: 3rem;
+  text-align: center;
+}
+
+.runningProgress {
+  height: 10px;
+}
+
+.chartPaper {
+  padding: var(--mantine-spacing-md);
+}
+
+.fixedFooterRight {
+  background-color: var(--mantine-color-white);
+  border-top: 1px solid var(--mantine-color-gray-3);
+  bottom: 0;
+  padding: var(--mantine-spacing-md);
+  position: fixed;
+  text-align: right;
+  width: 100%;
+  left: 0;
+}
+
+.fixedFooterLeft {
+  background-color: var(--mantine-color-white);
+  border-top: 1px solid var(--mantine-color-gray-3);
+  bottom: 0;
+  padding: var(--mantine-spacing-md);
+  position: fixed;
+  width: 100%;
+  left: 0;
+}

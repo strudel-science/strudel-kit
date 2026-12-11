@@ -1,0 +1,24 @@
+.wrapper {
+  height: 100%;
+}
+
+.target {
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  overflow: hidden;
+}
+
+.dropdown {
+  pointer-events: none;
+  max-width: 300px;
+  padding: var(--mantine-spacing-md);
+}
+
+.popoverList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}

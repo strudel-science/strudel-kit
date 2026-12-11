@@ -1,0 +1,25 @@
+.container {
+  padding-top: var(--mantine-spacing-xl);
+  padding-bottom: var(--mantine-spacing-xl);
+}
+
+.heading {
+  margin-bottom: var(--mantine-spacing-xs);
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-bottom: var(--mantine-spacing-xl);
+}
+
+.card {
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.card:hover {
+  background-color: var(--mantine-color-gray-0);
+  border-color: var(--mantine-color-blue-4);
+}

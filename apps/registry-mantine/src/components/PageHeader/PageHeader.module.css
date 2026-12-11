@@ -1,0 +1,9 @@
+.root {
+  background-color: var(--mantine-color-white);
+}
+
+.breadcrumbLink {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+}

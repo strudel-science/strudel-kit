@@ -1,0 +1,15 @@
+{
+  "xAxis": [1, 2, 3, 4],
+  "series": [
+    {
+      "name": "Series 1",
+      "type": "line",
+      "data": [10, 15, 13, 17]
+    },
+    {
+      "name": "Series 2",
+      "type": "line",
+      "data": [16, 5, 11, 9]
+    }
+  ]
+}

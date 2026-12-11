@@ -1,0 +1,70 @@
+.pageHeader {
+  padding: var(--mantine-spacing-md);
+}
+
+.detailHeader {
+  padding: var(--mantine-spacing-md);
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.body {
+  padding: var(--mantine-spacing-md);
+}
+
+.layoutRow {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mantine-spacing-md);
+  align-items: flex-start;
+}
+
+.filtersPaper {
+  width: 350px;
+  flex-shrink: 0;
+}
+
+.tablePaper {
+  flex: 1;
+  min-height: 600px;
+  min-width: 0;
+}
+
+.previewWrapper {
+  min-width: 400px;
+  flex-shrink: 0;
+}
+
+.detailPaper {
+  padding: var(--mantine-spacing-md);
+}
+
+.dataViewHeader {
+  overflow: hidden;
+  padding: var(--mantine-spacing-md);
+}
+
+.headerTitle {
+  flex: 1;
+}
+
+.skeletonBox {
+  padding: var(--mantine-spacing-md);
+}
+
+.borderlessGrid {
+  border: 0;
+}
+
+.previewPaper {
+  height: 100%;
+  padding: var(--mantine-spacing-md);
+}
+
+.previewTitle {
+  flex: 1;
+}
+
+.sectionHeading {
+  font-weight: 500;
+  margin-bottom: var(--mantine-spacing-xs);
+}

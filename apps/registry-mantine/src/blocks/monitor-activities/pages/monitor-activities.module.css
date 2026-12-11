@@ -1,0 +1,18 @@
+.container {
+  margin-top: var(--mantine-spacing-lg);
+  margin-bottom: var(--mantine-spacing-lg);
+}
+
+.paperPadded {
+  padding: var(--mantine-spacing-md);
+}
+
+.noteInputWrapper {
+  position: relative;
+}
+
+.addNoteButton {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+}

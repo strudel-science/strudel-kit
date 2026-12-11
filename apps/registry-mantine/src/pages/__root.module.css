@@ -1,0 +1,48 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: var(--mantine-color-dark-8);
+  color: var(--mantine-color-white);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding: 4px var(--mantine-spacing-md);
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+  margin-right: var(--mantine-spacing-xs);
+  font-size: var(--mantine-font-size-md);
+}
+
+.navLinks {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.navButton {
+  color: var(--mantine-color-white);
+  font-weight: 500;
+}
+
+.navButton:hover {
+  background-color: var(--mantine-color-dark-6);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

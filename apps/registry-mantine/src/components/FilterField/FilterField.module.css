@@ -1,0 +1,47 @@
+.field {
+  padding-bottom: var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.field:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.headerWrapper {
+  display: inline-block;
+}
+
+.header {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  cursor: default;
+}
+
+.headerActive {
+  cursor: pointer;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.labelActive {
+  color: var(--mantine-color-blue-6);
+}
+
+.labelTooltip {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.25rem;
+}
+
+.units {
+  color: var(--mantine-color-gray-7);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.cancelIcon {
+  color: var(--mantine-color-blue-6);
+}

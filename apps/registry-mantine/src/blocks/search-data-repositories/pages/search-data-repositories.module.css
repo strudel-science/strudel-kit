@@ -1,0 +1,164 @@
+.pageHeader {
+  padding: var(--mantine-spacing-md);
+}
+
+.detailHeader {
+  padding: var(--mantine-spacing-md);
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.body {
+  padding: var(--mantine-spacing-md);
+}
+
+.layoutRow {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mantine-spacing-md);
+  align-items: flex-start;
+}
+
+.filtersPaper {
+  width: 350px;
+  flex-shrink: 0;
+}
+
+.listWrapper {
+  border: none;
+  flex: 1;
+  min-height: 600px;
+  min-width: 0;
+}
+
+.previewWrapper {
+  max-width: 600px;
+  min-width: 400px;
+  flex-shrink: 0;
+}
+
+.listToolbar {
+  padding: var(--mantine-spacing-md);
+}
+
+.listContent {
+  padding: var(--mantine-spacing-md);
+  display: flex;
+  flex-direction: row;
+  gap: var(--mantine-spacing-md);
+  align-items: flex-start;
+}
+
+.flexOne {
+  flex: 1;
+  min-width: 0;
+}
+
+.skeletonBox {
+  flex: 1;
+  padding: var(--mantine-spacing-md);
+}
+
+.mapPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mantine-color-gray-5);
+  height: 700px;
+  width: 400px;
+  flex-shrink: 0;
+}
+
+.detailMapPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mantine-color-gray-5);
+  height: 300px;
+}
+
+.pagination {
+  padding: var(--mantine-spacing-md);
+}
+
+.card {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-xs);
+  transition: background-color 0.25s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.cardSelected {
+  background-color: var(--mantine-color-blue-0);
+}
+
+.cardImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mantine-color-gray-5);
+  height: 70px;
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  color: var(--mantine-color-blue-6);
+  font-weight: 700;
+}
+
+.cardSummary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cardTags {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-style: italic;
+  overflow: hidden;
+}
+
+.tagItem {
+  font-size: var(--mantine-font-size-xs);
+  margin-right: 4px;
+}
+
+.tagItemLast {
+  font-size: var(--mantine-font-size-xs);
+}
+
+.previewPaper {
+  height: 100%;
+  padding: var(--mantine-spacing-md);
+}
+
+.sectionHeading {
+  font-weight: 500;
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.detailCard {
+  margin-bottom: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-md);
+}
+
+.detailSideCard {
+  padding: var(--mantine-spacing-md);
+}
+
+.tabPanel {
+  padding: var(--mantine-spacing-md);
+}
+
+.borderlessGrid {
+  border: none;
+}

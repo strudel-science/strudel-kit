@@ -1,0 +1,17 @@
+.pageHeader {
+  padding: var(--mantine-spacing-md);
+  background-color: var(--mantine-color-white);
+}
+
+.container {
+  padding-top: var(--mantine-spacing-md);
+  padding-bottom: var(--mantine-spacing-md);
+}
+
+.formPaper {
+  padding: var(--mantine-spacing-md);
+}
+
+.comparisonWrapper :global(.compare-data--metric) {
+  font-weight: 700;
+}
