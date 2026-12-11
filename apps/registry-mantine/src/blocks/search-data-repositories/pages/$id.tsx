@@ -17,7 +17,7 @@ import {
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import React from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { useDetailQuery } from '@/hooks/useDetailQuery';

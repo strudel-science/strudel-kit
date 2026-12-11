@@ -13,7 +13,7 @@ import {
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import React from 'react';
 import { AppLink } from '@/components/AppLink';
 import { LabelValueTable } from '@/components/LabelValueTable';

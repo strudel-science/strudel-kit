@@ -8,7 +8,7 @@ import {
   Text,
 } from '@mantine/core';
 import { useEffect } from 'react';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { useRunComputation } from '../-context/ContextProvider';
 import { setInputsTableData } from '../-context/actions';

@@ -5,7 +5,7 @@ import { LabelValueTable } from '@/components/LabelValueTable';
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { IconArrowLeft, IconPlus } from '@tabler/icons-react';
 import {

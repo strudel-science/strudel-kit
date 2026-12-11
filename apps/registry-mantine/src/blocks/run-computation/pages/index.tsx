@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { NewScenarioModal } from './-components/NewScenarioModal';
 import { useRunComputation } from './-context/ContextProvider';
 import { createFileRoute } from '@tanstack/react-router';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import classes from './run-computation.module.css';
 
 export const Route = createFileRoute('/run-computation/')({

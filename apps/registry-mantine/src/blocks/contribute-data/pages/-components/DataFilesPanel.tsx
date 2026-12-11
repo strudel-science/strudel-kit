@@ -10,7 +10,7 @@ import React from 'react';
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import classes from '../contribute-data.module.css';
 
 // CUSTOMIZE: data for the files table

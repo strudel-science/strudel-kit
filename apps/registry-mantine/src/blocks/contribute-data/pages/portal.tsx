@@ -11,7 +11,7 @@ import {
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import { createFileRoute } from '@tanstack/react-router';
 import { useDataFromSource } from '@/hooks/useDataFromSource';
 import { AppLink } from '@/components/AppLink';

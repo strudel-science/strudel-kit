@@ -5,7 +5,7 @@ import { useDataFromSource } from '@/hooks/useDataFromSource';
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import classes from './monitor-activities.module.css';
 
 export const Route = createFileRoute('/monitor-activities/')({

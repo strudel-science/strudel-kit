@@ -3,7 +3,7 @@ import React from 'react';
 import {
   ScientificDataGrid,
   ScientificDataGridColDef,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import { files } from './DataFilesPanel';
 import { LabelValueTable } from '@/components/LabelValueTable';
 import classes from '../contribute-data.module.css';

@@ -6,7 +6,7 @@ import {
   setComparisonData,
   setData,
 } from './actions';
-import { GridRowId } from '@/components/ScientificDataGrid';
+import { GridRowId } from '@/components/ScientificDataGridv1';
 
 interface ComparisonRow {
   [key: string]: number | string | null | undefined;

@@ -4,7 +4,7 @@ import { useFilters } from '@/components/FilterContext';
 import {
   GridPaginationModel,
   ScientificDataGrid,
-} from '@/components/ScientificDataGrid';
+} from '@/components/ScientificDataGridv1';
 import { useListQuery } from '@/hooks/useListQuery';
 import { FilterConfig } from '@/lib/filters.types';
 import { filterData } from '@/lib/filters.utils';

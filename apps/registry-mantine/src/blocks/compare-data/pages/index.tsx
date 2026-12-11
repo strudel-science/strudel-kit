@@ -4,7 +4,7 @@ import { AppLink } from '@/components/AppLink';
 import { createFileRoute } from '@tanstack/react-router';
 import { useCompareData } from './-context/ContextProvider';
 import { setSelectedRows } from './-context/actions';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import classes from './compare-data.module.css';
 
 export const Route = createFileRoute('/compare-data/')({

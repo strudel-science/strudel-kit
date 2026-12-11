@@ -1,6 +1,16 @@
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import {
+  ScientificColumnDef,
+  ScientificDataGridV2,
+} from '@/components/ScientificDataGridV2';
 
-const rowsWithArray = [
+interface SampleWithArray {
+  id: number;
+  name: string;
+  value: string[] | null;
+  description: string;
+}
+
+const data: SampleWithArray[] = [
   {
     id: 1,
     name: 'Sample A',
@@ -29,17 +39,17 @@ const rowsWithArray = [
   },
 ];
 
-const columnsWithArray = [
-  { field: 'name', headerName: 'Name', width: 150 },
+const columns: ScientificColumnDef<SampleWithArray>[] = [
+  { accessorKey: 'name', header: 'Name', size: 150 },
   {
-    field: 'description',
-    headerName: 'Description',
-    width: 200,
+    accessorKey: 'description',
+    header: 'Description',
+    size: 200,
     hasPopover: true,
   },
-  { field: 'value', headerName: 'Value', width: 100, hasPopover: true },
+  { accessorKey: 'value', header: 'Value', size: 100, hasPopover: true },
 ];
 
-export default function ScientificDataGridWithPopovers() {
-  return <ScientificDataGrid rows={rowsWithArray} columns={columnsWithArray} />;
+export default function ScientificDataGridV2WithPopovers() {
+  return <ScientificDataGridV2 data={data} columns={columns} />;
 }

@@ -2,7 +2,7 @@ import { IconArrowLeft } from '@tabler/icons-react';
 import { Box, Button, Container, Group, Paper } from '@mantine/core';
 import { useEffect } from 'react';
 import { PageHeader } from '@/components/PageHeader';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import { createFileRoute } from '@tanstack/react-router';
 import { AppLink } from '@/components/AppLink';
 import { setComparing } from './-context/actions';

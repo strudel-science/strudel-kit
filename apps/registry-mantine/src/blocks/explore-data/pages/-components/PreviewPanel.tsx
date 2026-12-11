@@ -10,7 +10,7 @@ import {
   Title,
 } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import { AppLink } from '@/components/AppLink';
 import { LabelValueTable } from '@/components/LabelValueTable';
 import classes from '../explore-data.module.css';

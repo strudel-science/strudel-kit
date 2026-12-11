@@ -8,7 +8,7 @@ import {
   Stepper,
   Text,
 } from '@mantine/core';
-import { ScientificDataGrid } from '@/components/ScientificDataGrid';
+import { ScientificDataGrid } from '@/components/ScientificDataGridv1';
 import { createFileRoute } from '@tanstack/react-router';
 import type { EChartsOption } from 'echarts';
 import { useEffect, useMemo } from 'react';
