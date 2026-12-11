@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunk_strudel_science_docs)?globalThis.webpackChunk_strudel_science_docs:globalThis.webpackChunk_strudel_science_docs=[]).push([[416],{416(s,c,e){e.r(c)}}]);

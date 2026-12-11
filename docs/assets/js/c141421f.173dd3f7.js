@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunk_strudel_science_docs)?globalThis.webpackChunk_strudel_science_docs:globalThis.webpackChunk_strudel_science_docs=[]).push([[957],{936(s){s.exports=JSON.parse('{"name":"docusaurus-theme-search-algolia","id":"default"}')}}]);
