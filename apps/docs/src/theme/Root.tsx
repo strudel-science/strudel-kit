@@ -1,17 +1,15 @@
-import {
-  Experimental_CssVarsProvider as CssVarsProvider,
-  getInitColorSchemeScript,
-} from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import React from 'react';
 import { muiTheme } from './muiTheme';
 
 function Root({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {getInitColorSchemeScript({ defaultMode: 'dark' })}
-      <CssVarsProvider theme={muiTheme} defaultMode="dark">
+      <InitColorSchemeScript defaultMode="dark" />
+      <ThemeProvider theme={muiTheme} defaultMode="dark">
         {children}
-      </CssVarsProvider>
+      </ThemeProvider>
     </>
   );
 }

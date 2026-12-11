@@ -12,5 +12,10 @@
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn"
   },
-  "ignorePatterns": ["dist", "storybook-static", "public/r"]
+  "ignorePatterns": [
+    "dist",
+    "storybook-static",
+    "public/r",
+    "src/routeTree.gen.ts"
+  ]
 }
