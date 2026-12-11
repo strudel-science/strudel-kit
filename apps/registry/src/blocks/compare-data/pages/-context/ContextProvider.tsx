@@ -152,7 +152,7 @@ export const CompareDataProvider: React.FC<CompareDataProviderProps> = (
       });
       dispatch(setComparisonData(comparisonData, comparisonColumns));
     }
-  }, [state.comparing]);
+  }, [state.comparing, state.selectedRows.ids, state.columns, state.data]);
 
   return (
     <CompareDataContext.Provider value={value}>

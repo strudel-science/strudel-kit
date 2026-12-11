@@ -47,7 +47,7 @@ function ResultsPage() {
     if (!state.results.table.data || state.results.table.data.length === 0) {
       dispatch(setResultsTableData(tableData));
     }
-  }, [tableData]);
+  }, [tableData, dispatch, state.results.table.data]);
 
   /**
    * Set data for the results line chart when the data loads
@@ -59,7 +59,7 @@ function ResultsPage() {
     ) {
       dispatch(setResultsLineChartData(lineData));
     }
-  }, [lineData]);
+  }, [lineData, dispatch, state.results.lineChart.data]);
 
   /**
    * Set data for the results bar chart when the data loads
@@ -71,7 +71,7 @@ function ResultsPage() {
     ) {
       dispatch(setResultsBarChartData(barData));
     }
-  }, [barData]);
+  }, [barData, dispatch, state.results.barChart.data]);
 
   return (
     <Stack spacing={0} flex={1}>

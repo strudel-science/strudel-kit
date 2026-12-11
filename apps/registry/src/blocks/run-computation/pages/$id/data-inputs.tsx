@@ -38,7 +38,7 @@ function DataInputsPage() {
     if (!state.inputs.table.data || state.inputs.table.data.length === 0) {
       dispatch(setInputsTableData(inputsData));
     }
-  }, [inputsData]);
+  }, [inputsData, dispatch, state.inputs.table.data]);
 
   return (
     <Stack spacing={0} flex={1}>
