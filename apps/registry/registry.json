@@ -541,6 +541,23 @@
       ]
     },
     {
+      "name": "echart",
+      "type": "registry:component",
+      "title": "EChart",
+      "description": "Lightweight wrapper to integrate Apache ECharts with React.",
+      "dependencies": ["echarts"],
+      "files": [
+        {
+          "path": "src/components/EChart/EChart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/EChart/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "use-data-from-source",
       "type": "registry:hook",
       "title": "useDataFromSource Hook",
@@ -767,14 +784,13 @@
         "@emotion/styled",
         "@tanstack/react-router",
         "dayjs",
-        "plotly.js",
-        "react-plotly.js"
+        "echarts"
       ],
-      "devDependencies": ["@types/react-plotly.js"],
       "registryDependencies": [
         "@strudel/app-link",
         "@strudel/label-value-table",
-        "@strudel/use-data-from-source"
+        "@strudel/use-data-from-source",
+        "@strudel/echart"
       ],
       "files": [
         {
@@ -820,7 +836,8 @@
       ],
       "registryDependencies": [
         "@strudel/app-link",
-        "@strudel/use-data-from-source"
+        "@strudel/use-data-from-source",
+        "@strudel/echart"
       ],
       "files": [
         {
@@ -857,11 +874,6 @@
           "path": "src/blocks/run-computation/pages/$id/results.tsx",
           "type": "registry:page",
           "target": "~/src/pages/run-computation/$id/results.tsx"
-        },
-        {
-          "path": "src/blocks/run-computation/pages/-components/EChart.tsx",
-          "type": "registry:component",
-          "target": "~/src/pages/run-computation/-components/EChart.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",
@@ -989,7 +1001,8 @@
         "@strudel/top-bar",
         "@strudel/footer",
         "@strudel/layout",
-        "@strudel/tab-panel"
+        "@strudel/tab-panel",
+        "@strudel/echart"
       ]
     },
     {
