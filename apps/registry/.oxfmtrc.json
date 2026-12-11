@@ -12,6 +12,7 @@
     "storybook-static",
     "public/r",
     "package-lock.json",
-    "*.mdx"
+    "*.mdx",
+    "src/routeTree.gen.ts"
   ]
 }
