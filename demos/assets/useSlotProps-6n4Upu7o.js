@@ -1,1 +1,0 @@
-import{r as i,m,a as P}from"./mergeSlotProps-DZETrv8Y.js";import{i as S}from"./index-ud-gHk6c.js";function g(o){const{elementType:s,externalSlotProps:t,ownerState:e,skipResolvingSlotProps:p=!1,...n}=o,r=p?{}:i(t,e),{props:l,internalRef:a}=m({...n,externalSlotProps:r}),f=S(a,r?.ref,o.additionalProps?.ref);return P(s,{...l,ref:f},e)}export{g as u};
