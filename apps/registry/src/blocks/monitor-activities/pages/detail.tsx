@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import AddIcon from '@mui/icons-material/Add';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { AppLink } from "@/components/AppLink";
+import { EChart } from "@/components/EChart";
+import { LabelValueTable } from "@/components/LabelValueTable";
+import { ScientificDataGrid } from "@/components/ScientificDataGrid";
+import { useDataFromSource } from "@/hooks/useDataFromSource";
+import AddIcon from "@mui/icons-material/Add";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import {
   Box,
   Button,
@@ -11,16 +16,14 @@ import {
   Stack,
   TextField,
   Typography,
-} from '@mui/material';
-import { DataGrid, GridColDef, GridComparatorFn } from '@mui/x-data-grid';
-import dayjs from 'dayjs';
-import Plot from 'react-plotly.js';
-import { createFileRoute } from '@tanstack/react-router';
-import { useDataFromSource } from '@/hooks/useDataFromSource';
-import { AppLink } from '@/components/AppLink';
-import { LabelValueTable } from '@/components/LabelValueTable';
+} from "@mui/material";
+import { GridColDef, GridComparatorFn } from "@mui/x-data-grid";
+import { createFileRoute } from "@tanstack/react-router";
+import dayjs from "dayjs";
+import { EChartsOption } from "echarts";
+import { useMemo } from "react";
 
-export const Route = createFileRoute('/monitor-activities/detail')({
+export const Route = createFileRoute("/monitor-activities/detail")({
   component: ActivityDetail,
 });
 
@@ -31,20 +34,20 @@ const dateComparator: GridComparatorFn<string> = (v1, v2) => {
 // CUSTOMIZE: events table columns
 const columns: GridColDef[] = [
   {
-    field: 'event_type',
-    headerName: 'Event Type',
+    field: "event_type",
+    headerName: "Event Type",
     width: 200,
   },
   {
-    field: 'event_time',
-    headerName: 'Event Time',
+    field: "event_time",
+    headerName: "Event Time",
     sortComparator: dateComparator,
     width: 200,
   },
   {
-    field: 'confidence',
-    headerName: 'Confidence',
-    type: 'number',
+    field: "confidence",
+    headerName: "Confidence",
+    type: "number",
     width: 200,
   },
 ];
@@ -55,7 +58,7 @@ const columns: GridColDef[] = [
  */
 function ActivityDetail() {
   // CUSTOMIZE: detail data source
-  const experiment = useDataFromSource('dummy-data/experiment_detail.json');
+  const experiment = useDataFromSource("dummy-data/experiment_detail.json");
 
   const getNoteRows = (notes: any[]) => {
     return notes.map((note) => {
@@ -64,6 +67,23 @@ function ActivityDetail() {
       return note;
     });
   };
+
+  const lineChartOption = useMemo<EChartsOption>(
+    () => ({
+      tooltip: {
+        trigger: "axis",
+      },
+      xAxis: {
+        type: "category",
+        data: experiment?.line_chart_data?.xAxis,
+      },
+      yAxis: {
+        type: "value",
+      },
+      series: experiment?.line_chart_data?.series,
+    }),
+    [experiment],
+  );
 
   return (
     <Container
@@ -90,14 +110,14 @@ function ActivityDetail() {
             <Grid size={{ md: 6 }}>
               <Paper elevation={0}>
                 {experiment && (
-                  <DataGrid
+                  <ScientificDataGrid
                     rows={experiment.events}
                     // CUSTOMIZE: events data source unique ID field
                     getRowId={(row) => row.id}
                     columns={columns}
                     initialState={{
                       sorting: {
-                        sortModel: [{ field: 'event_time', sort: 'desc' }],
+                        sortModel: [{ field: "event_time", sort: "desc" }],
                       },
                     }}
                     disableColumnSelector
@@ -126,7 +146,7 @@ function ActivityDetail() {
                     )}
                     <Box
                       sx={{
-                        position: 'relative',
+                        position: "relative",
                       }}
                     >
                       <TextField fullWidth multiline minRows={2} />
@@ -134,9 +154,9 @@ function ActivityDetail() {
                         variant="contained"
                         endIcon={<AddIcon />}
                         sx={{
-                          position: 'absolute',
-                          bottom: '0.5rem',
-                          right: '0.5rem',
+                          position: "absolute",
+                          bottom: "0.5rem",
+                          right: "0.5rem",
                         }}
                       >
                         Add
@@ -150,24 +170,7 @@ function ActivityDetail() {
                     padding: 2,
                   }}
                 >
-                  <Plot
-                    // CUSTOMIZE: plot data
-                    data={[
-                      {
-                        x: [1, 2, 3, 4],
-                        y: [10, 15, 13, 17],
-                        type: 'scatter',
-                      },
-                      {
-                        x: [1, 2, 3, 4],
-                        y: [16, 5, 11, 9],
-                        type: 'scatter',
-                      },
-                    ]}
-                    layout={{ height: 450 }}
-                    useResizeHandler={true}
-                    style={{ width: '100%' }}
-                  />
+                  <EChart option={lineChartOption} />
                 </Paper>
               </Stack>
             </Grid>

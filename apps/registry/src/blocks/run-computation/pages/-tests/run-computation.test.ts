@@ -55,7 +55,10 @@ describe('The Run Computation Task Flow', () => {
     });
 
     await waitFor(() => {
-      expect(document.querySelectorAll('.js-plotly-plot')).toHaveLength(2);
+      const charts = screen.getAllByTestId('echarts-chart');
+      expect(charts).toHaveLength(2);
+      expect(charts[0]).toHaveAttribute('data-series-count', '2');
+      expect(charts[1]).toHaveAttribute('data-series-count', '2');
     });
   }, 10000);
 

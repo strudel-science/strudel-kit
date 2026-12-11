@@ -61,6 +61,21 @@ vi.mock('react-plotly.js', () => ({
   },
 }));
 
+// Mock echarts globally so components using Apache ECharts render cleanly in jsdom
+vi.mock('echarts', () => ({
+  init: vi.fn((container: HTMLElement) => ({
+    setOption: vi.fn((option?: { series?: unknown[] }) => {
+      if (container && option) {
+        container.dataset.seriesCount = String(
+          Array.isArray(option.series) ? option.series.length : 0
+        );
+      }
+    }),
+    resize: vi.fn(),
+    dispose: vi.fn(),
+  })),
+}));
+
 // Intercept /dummy-data/* fetch requests and serve local files from src/blocks/*/data/*
 const blocksDir = path.resolve(process.cwd(), 'src/blocks');
 const originalFetch = globalThis.fetch;

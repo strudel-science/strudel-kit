@@ -2,6 +2,17 @@
 import React, { useContext, useReducer } from 'react';
 import { RunComputationAction, RunComputationActionType } from './actions';
 
+export interface ChartSeries {
+  name: string;
+  type: 'line' | 'bar';
+  data: number[];
+}
+
+export interface ChartData {
+  xAxis: (string | number)[];
+  series: ChartSeries[];
+}
+
 export interface RunComputationState {
   list: {
     table: {
@@ -24,10 +35,10 @@ export interface RunComputationState {
       dataIdField: string;
     };
     lineChart: {
-      data: any[];
+      data: ChartData;
     };
     barChart: {
-      data: any[];
+      data: ChartData;
     };
   };
   selectedItem?: any;
@@ -75,10 +86,16 @@ const initialState: RunComputationState = {
       dataIdField: 'id',
     },
     lineChart: {
-      data: [],
+      data: {
+        xAxis: [],
+        series: [],
+      },
     },
     barChart: {
-      data: [],
+      data: {
+        xAxis: [],
+        series: [],
+      },
     },
   },
 };

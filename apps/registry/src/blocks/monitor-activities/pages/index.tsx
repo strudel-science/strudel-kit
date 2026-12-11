@@ -1,10 +1,11 @@
-import { Container, Paper, Stack, Typography } from '@mui/material';
-import { DataGrid, GridColDef, GridComparatorFn } from '@mui/x-data-grid';
-import dayjs from 'dayjs';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useDataFromSource } from '@/hooks/useDataFromSource';
+import { Container, Paper, Stack, Typography } from "@mui/material";
+import { GridColDef, GridComparatorFn } from "@mui/x-data-grid";
+import dayjs from "dayjs";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useDataFromSource } from "@/hooks/useDataFromSource";
+import { ScientificDataGrid } from "@/components/ScientificDataGrid";
 
-export const Route = createFileRoute('/monitor-activities/')({
+export const Route = createFileRoute("/monitor-activities/")({
   component: ActivityList,
 });
 
@@ -15,24 +16,24 @@ const dateComparator: GridComparatorFn<string> = (v1, v2) => {
 // CUSTOMIZE: list view table columns
 const columns: GridColDef[] = [
   {
-    field: 'experiment_name',
-    headerName: 'Experiment Name',
+    field: "experiment_name",
+    headerName: "Experiment Name",
     width: 200,
   },
   {
-    field: 'start_time',
-    headerName: 'Start Time',
+    field: "start_time",
+    headerName: "Start Time",
     sortComparator: dateComparator,
     width: 200,
   },
   {
-    field: 'end_time',
-    headerName: 'End Time',
+    field: "end_time",
+    headerName: "End Time",
     width: 200,
   },
   {
-    field: 'status',
-    headerName: 'Status',
+    field: "status",
+    headerName: "Status",
     width: 200,
   },
 ];
@@ -42,7 +43,7 @@ const columns: GridColDef[] = [
  */
 function ActivityList() {
   // CUSTOMIZE: list view data source
-  const experiments = useDataFromSource('dummy-data/experiments.json');
+  const experiments = useDataFromSource("dummy-data/experiments.json");
   const navigate = useNavigate();
 
   return (
@@ -65,7 +66,7 @@ function ActivityList() {
           </Typography>
         </Stack>
         <Paper elevation={0}>
-          <DataGrid
+          <ScientificDataGrid
             rows={experiments || []}
             // CUSTOMIZE: data source unique ID field
             getRowId={(row) => row.id}
@@ -73,10 +74,10 @@ function ActivityList() {
             // CUSTOMIZE: initial sort field
             initialState={{
               sorting: {
-                sortModel: [{ field: 'start_time', sort: 'desc' }],
+                sortModel: [{ field: "start_time", sort: "desc" }],
               },
             }}
-            onRowClick={() => navigate({ to: '/monitor-activities/detail' })}
+            onRowClick={() => navigate({ to: "/monitor-activities/detail" })}
             disableColumnSelector
             disableRowSelectionOnClick
           />

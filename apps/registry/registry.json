@@ -808,7 +808,7 @@
       "name": "run-computation",
       "type": "registry:block",
       "title": "Run Computation Task Flow",
-      "description": "STRUDEL Run Computation Task Flow with optimization scenario list, data inputs, settings, running status, Plotly results views, and sample datasets.",
+      "description": "STRUDEL Run Computation Task Flow with optimization scenario list, data inputs, settings, running status, Apache ECharts results views, and sample datasets.",
       "dependencies": [
         "@mui/material",
         "@mui/icons-material",
@@ -816,10 +816,8 @@
         "@emotion/react",
         "@emotion/styled",
         "@tanstack/react-router",
-        "plotly.js",
-        "react-plotly.js"
+        "echarts"
       ],
-      "devDependencies": ["@types/react-plotly.js"],
       "registryDependencies": [
         "@strudel/app-link",
         "@strudel/use-data-from-source"
@@ -859,6 +857,11 @@
           "path": "src/blocks/run-computation/pages/$id/results.tsx",
           "type": "registry:page",
           "target": "~/src/pages/run-computation/$id/results.tsx"
+        },
+        {
+          "path": "src/blocks/run-computation/pages/-components/EChart.tsx",
+          "type": "registry:component",
+          "target": "~/src/pages/run-computation/-components/EChart.tsx"
         },
         {
           "path": "src/blocks/run-computation/pages/-components/NewScenarioModal.tsx",
